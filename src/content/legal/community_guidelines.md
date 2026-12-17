@@ -1,13 +1,17 @@
 ---
 # Migrated verbatim from lockstep.uk/community_guidelines on 2026-10-06. Headings changed to sentence case only.
+# Updated 2026-12-17 at Andrew's request, for events, messaging, comments, share links and group Bar Routes
+# (checked against the LockstepUK code): new sections on messages and comments, on hosting and going to events,
+# and on staying safe in person; moderation now covers reports from conversations, the review of public events,
+# the automatic crisis-language report, and restrictions on messaging and events.
 title: "Community Guidelines"
 description: "How we expect people to treat each other and the platform in the Lockstep community, and how moderation works."
-updated: "09/04/2026"
+updated: "17/12/2026"
 ---
 
 Lockstep exists to help people manage their relationship with gambling in a healthier and more positive manner.
 
-For many, gambling is not just a financial issue. It brings isolation, secrecy, and a gradual detachment from other people. Over time, this can make it harder to speak openly, ask for help, or feel understood. Lockstep is designed to address that directly. The platform combines practical tools with structured community features to support what is widely recognised as positive behavioural change in a more grounded and consistent way. Users can take part in small, focused group meetings, share posts and experiences, and form connections with others on a similar path.
+For many, gambling is not just a financial issue. It brings isolation, secrecy, and a gradual detachment from other people. Over time, this can make it harder to speak openly, ask for help, or feel understood. Lockstep is designed to address that directly. The platform combines practical tools with structured community features to support what is widely recognised as positive behavioural change in a more grounded and consistent way. Users can take part in small, focused group meetings, share posts and experiences, message each other, create and join events, and form connections with others on a similar path.
 
 Lockstep can be used anonymously. There is no requirement to share your real identity. This is intentional. Gambling often carries stigma and shame, and many people find it difficult to open up, even to themselves. Anonymity lowers that barrier and allows people to engage honestly, without fear of judgement or exposure. At the same time, we encourage users to be open where they feel able to. Gambling-related problems are not something to be ashamed of. The industry is highly sophisticated and heavily marketed, with significant resources invested in influencing behaviour at scale. As a result, more people are affected than is often recognised. Acknowledging the problem, whether privately or openly, is a step forward.
 
@@ -34,6 +38,50 @@ Lockstep is specifically designed to move people away from harmful gambling beha
 Users should also avoid creating pressure or comparison. Lockstep is not a competitive environment. Progress will look different for different people, and interactions should reflect that. In meetings, these expectations apply equally. Do not interrupt, dominate discussions, or disrupt the session. Everyone should be able to participate without feeling uncomfortable or pressured. If you feel uncomfortable interacting with another user, you can use in-app tools such as blocking to manage your experience without needing to submit a report.
 
 Ultimately, users are responsible for how they show up here. The expectation is simple: act in a way that supports your own progress without negatively affecting someone else’s.
+
+## Messages and Comments
+
+Everything in these guidelines applies to direct messages, event group chats and comments, just as it does to posts and meetings.
+
+Only message people who want to hear from you. If someone does not reply, or asks you to stop, stop. Do not send unwanted sexual content, romantic or sexual advances that have not been welcomed, or repeated messages to someone who has not responded. Do not use messages to ask for money, loans, gifts, bank or card details, or to sell anything.
+
+What someone tells you in a private conversation is theirs. Do not screenshot, copy or share another member’s messages outside the conversation, except when you report them to Lockstep.
+
+Lockstep does not read messages. If someone in a conversation breaks these guidelines, report them from the conversation. You can include copies of up to 20 of their messages from it, so our moderators can see what was said. You can also block them, which ends a direct conversation and hides their messages in a group chat.
+
+Comments are short and public to anyone who can see the post. Keep them supportive. Do not use comments to argue, pile on, or draw attention to yourself or anything you are promoting.
+
+## Hosting and Going to Events
+
+Members can create events, in person or online, for others to join. Events exist to give people good things to do instead of gambling, and to help them connect. Every event must fit that purpose.
+
+Events must not involve gambling in any form. This includes betting, sweepstakes, card or dice games played for money, games of chance for money, and “friendly” bets, even small ones. Events must not be held at gambling venues, such as betting shops, casinos, bingo halls or adult gaming centres, and must not be about watching or following anything in order to bet on it.
+
+If you host an event, you must:
+
+- describe it honestly, including where and when it is, what it costs, and anything people should know before they go, such as whether alcohol is likely to be involved;
+- keep its details up to date, and cancel it in the app if it is not going ahead;
+- only charge what the event genuinely costs, shared between the people going, never for profit;
+- not use it to advertise, sell or promote any business, product or service, or to recruit people for anything;
+- use a photo you have the right to use, which follows these guidelines;
+- look out for the people going, and take anyone off the event whose behaviour makes others unsafe or uncomfortable.
+
+If you go to an event, treat the host and everyone else with respect, follow the host’s reasonable requests, and leave if you are asked to.
+
+Public events are checked by a member of the Lockstep team before they go live, and again if their name, description, photo, place, time, price or type changes. We may turn down any event that does not follow these guidelines, and we will tell the host why. Events shared only with connections or with invited people are not checked, but must follow these guidelines just the same. Anyone can report an event.
+
+Share links let you bring friends who are not on Lockstep yet. Only share links with people you know. Do not post links to events meant only for connections or invited people anywhere public, and do not send invites or links to people who have not asked for them.
+
+## Staying Safe in Person
+
+Lockstep does not check who members are. When you meet someone from Lockstep in person, take the same care you would with anyone you have not met before.
+
+- Meet in a public place, and tell someone you trust where you are going and when you expect to be back.
+- Arrange your own travel, and keep your phone charged.
+- Never lend money, pay someone you have not met, or share your bank or card details.
+- On a group Bar Route, only share your live location with people you are comfortable with, and turn it off whenever you like. If drinking is not right for you today, sit it out: there will be other nights.
+- Leave if you feel uncomfortable, and report anyone who makes you feel unsafe.
+- If anyone is in immediate danger, call 999.
 
 ## Respect Lockstep
 
@@ -63,11 +111,11 @@ Lockstep will continue to evolve. As new risks or behaviours emerge, we may upda
 
 Lockstep uses a combination of user reporting and manual review to maintain a safe and focused environment.
 
-Users can report posts, users, and interactions, including behaviour within meetings. Reports are reviewed by a member of the Lockstep team. We do not use automated systems to make final decisions. Each report is assessed based on the content, the context, and any previous behaviour associated with the account. Not all reports will result in action. Where appropriate, reports may be dismissed if no clear violation has occurred. Where a breach is identified, action will be taken in line with the guidelines.
+Users can report posts, comments, events, users, and interactions, including behaviour within meetings, messages and events. A report from a conversation can include copies of up to 20 of the reported person’s messages from it, chosen by the person reporting. Reports are reviewed by a member of the Lockstep team. We do not use automated systems to make final decisions. The one automatic check is a safety net: a post or comment that uses clear language about suicide, self-harm or wanting to die is still published, but is automatically reported to the top of our queue so that a person can check on it. The author is shown where to get help straight away. Each report is assessed based on the content, the context, and any previous behaviour associated with the account. Not all reports will result in action. Where appropriate, reports may be dismissed if no clear violation has occurred. Where a breach is identified, action will be taken in line with the guidelines.
 
 Lockstep applies a progressive approach to enforcement. In less serious cases, a warning may be issued. Warnings are recorded against an account and are used to identify repeated behaviour. Continued violations after a warning may result in stronger action.
 
-Where necessary, content may be removed. This typically applies to posts or interactions that do not meet the standards outlined in these guidelines. In more serious or repeated cases, access to parts of the platform may be restricted. This can include temporary suspension from posting, connecting with other users, or participating in meetings. Suspension periods may vary depending on the severity of the behaviour. For severe or persistent violations, accounts may be permanently banned. A banned account will lose access to Lockstep and may not create or use additional accounts to bypass this restriction.
+Where necessary, content may be removed. This typically applies to posts or interactions that do not meet the standards outlined in these guidelines. In more serious or repeated cases, access to parts of the platform may be restricted. This can include temporary suspension from posting, commenting, messaging, connecting with other users, participating in meetings, or hosting, joining or inviting people to events. Lockstep may also hide, change or cancel an event, or take someone off it. Suspension periods may vary depending on the severity of the behaviour. For severe or persistent violations, accounts may be permanently banned. A ban also cancels the events the member is hosting that have not finished, and takes them off any events they are going to. A banned account will lose access to Lockstep and may not create or use additional accounts to bypass this restriction.
 
 Moderators may record internal notes on user accounts. These notes are used to provide context around previous reports, behaviour, or decisions, and may be considered when reviewing future reports. These notes are not visible to other users.
 
