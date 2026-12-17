@@ -3,9 +3,14 @@
 # Updated 2026-10-13 at Andrew's request: Lockstep Ltd and its company details added.
 # Updated 2026-10-16 at Andrew's request: 18+ requirement added (the app asks people to confirm it), and
 # "early-access basis" replaced now that the app is live on the App Store.
+# Updated 2026-12-17 at Andrew's request, for events, messaging, comments, share links and group Bar Routes
+# (checked against the LockstepUK code): new sections on accounts, member content, events hosted by members,
+# Bar Route and location sharing, invites and share links, moderation and suspension, and changes to these
+# Terms; liability now covers members' conduct and events, keeping the exclusions the law doesn't allow.
+# TODO: Andrew (or a lawyer) to confirm the event rules on prices (costs only, no profit) and commercial events.
 title: "Terms of Use"
 description: "The terms that govern access to and use of the Lockstep website, app and related services."
-updated: "16/10/2026"
+updated: "17/12/2026"
 ---
 
 These Terms of Use govern access to and use of the Lockstep website, mobile application, and any related services or platforms operated by Lockstep Ltd (“Lockstep”), a company registered in England and Wales (company number 17328022), whose registered office is at Lingcroft, Pyrford Road, West Byfleet, KT14 6QS. By accessing or using the Service, you agree to these Terms. If you do not agree, you should not use the Service. Subject to your compliance with these Terms, Lockstep grants you a limited, non-exclusive, non-transferable, revocable licence to access and use the Service for personal, non-commercial purposes.
@@ -18,11 +23,61 @@ Lockstep does not diagnose conditions, prescribe actions, or direct user behavio
 
 You must be 18 or over to create an account and use the Lockstep app.
 
+## Your Account
+
+You must give accurate information when you create your account and keep it up to date. You may hold only one account. You are responsible for keeping your sign-in details secure and for everything done through your account. Tell us straight away at [legal@lockstep.uk](mailto:legal@lockstep.uk) if you think someone else has used it. You may use a display name rather than your real name, but you must not pretend to be someone else.
+
+The [Community Guidelines](/community_guidelines/) form part of these Terms. By using Lockstep’s community features, including posts, comments, reactions, messages, meetings and events, you agree to follow them.
+
 ## Responsible Use
 
 Use of Lockstep is voluntary and remains under the control of the user at all times. Users are responsible for how they engage with the Service and for any decisions they make as a result of using it. Outcomes will vary between individuals, and Lockstep makes no guarantees regarding changes in behaviour, financial outcomes, or personal circumstances.
 
 Lockstep is not designed for emergency or crisis situations. If you are experiencing acute distress, financial crisis, or feel unable to keep yourself or others safe, you should seek appropriate professional or emergency support rather than relying on the Service.
+
+## Your Content
+
+You are responsible for everything you post, send or upload through the Service, including posts, comments, reactions, messages, event details, event photos, profile photos and invite notes (“your content”). Your content must follow these Terms and the Community Guidelines, and must not break the law or anyone else’s rights.
+
+You must only upload photos you have the right to use. Do not upload photos in which other people can be identified unless they have agreed, and never upload photos of anyone under 18.
+
+You keep ownership of your content. You give Lockstep a non-exclusive, royalty-free licence, for as long as your content is on the Service, to store, copy, adapt (for example, resizing a photo) and display it within the Service and in the link previews described in our [Privacy Policy](/privacy_policy/), only so that we can run the Service. The licence ends when your content is deleted, except for copies kept as part of a report or where the law requires us to keep them, as our Privacy Policy explains.
+
+Lockstep does not check messages or private events before they are sent or shared, and does not read messages. Content from other members is their responsibility, not Lockstep’s. Lockstep may review, refuse, hide or remove any content that breaks these Terms or the Community Guidelines.
+
+## Events Hosted by Members
+
+Members can create events, in person or online, and invite others to them. These events are organised by members, not by Lockstep. Lockstep provides the tools to create, share and join them, and is not the organiser, host, promoter, venue or ticket seller of any event, or a party to any arrangement between members.
+
+Lockstep checks public events before they go live, and again when their details change. This check is limited to whether the event’s listing follows the Community Guidelines. It is not a check of the host, the people going, the venue or its suitability, safety, legality or accessibility, and it does not mean that the event will go ahead as described. Events shared only with connections or with invited people are not checked.
+
+If you host an event, you must:
+
+- give accurate and complete details, including where and when it is, what it costs and anything people need to know before they go, and keep them up to date;
+- cancel the event in the app promptly if it is not going ahead;
+- make sure the event is lawful and that you have any permission it needs, for example from a venue;
+- make sure the event does not involve gambling in any form, including betting, sweepstakes, games of chance for money and “friendly” bets, and is not held at a gambling venue such as a betting shop, casino, bingo hall or adult gaming centre;
+- not use the event to advertise, sell or promote any business, product or service, or to recruit people for anything;
+- not charge for the event for profit: any price must only cover genuine costs shared between the people going, such as tickets, food or venue hire;
+- treat the people going with care, and take anyone off the event whose behaviour puts others at risk.
+
+If you go to an event, you do so at your own risk and must use your own judgement. Lockstep does not verify the identity of members or check their backgrounds. Meet in public places, tell someone you trust where you are going, arrange your own way home, and leave if you feel uncomfortable. Report anyone who behaves in a way that breaks the Community Guidelines.
+
+Lockstep does not take, hold or process any payment for events. Any payment is arranged directly between members, at their own risk. Lockstep is not responsible for payments, refunds, cancellations or disputes between members. Never send money to someone you have not met, and never share your bank or card details through Lockstep.
+
+The join link of an online event takes you to a service run by someone else, whose own terms and policies apply.
+
+Lockstep may change, hide or cancel any event, take anyone off an event, and stop any member from hosting or joining events, where it is needed to protect members or to enforce these Terms or the Community Guidelines.
+
+## Bar Route and Location Sharing
+
+Bar Route suggests bars and walking routes using information from Google. Lockstep does not check or endorse any venue. Opening times, routes and other details may be wrong or out of date, and a route may not be safe to walk at every time of day. Check details for yourself and take care when walking, especially at night. Bar Route is not encouragement to drink. Drink only within your limits and within the law. To protect members, Bar Route is hidden from some members, as our Privacy Policy explains.
+
+On a group Bar Route, you can choose to share your live location with the people on it. Only share it if you are comfortable with them seeing where you are. You can stop at any time. Location sharing is not a safety or emergency service and must not be relied on as one. In an emergency, call 999.
+
+## Invites and Share Links
+
+You may invite your connections to events and meetings, and share links to them. Only send invites and links to people you know and who are likely to want them. Do not post links to events shared only with connections or with invited people anywhere public, and do not use invites or links to send unwanted messages to many people. A link shows your first name to anyone who has it, as our Privacy Policy explains.
 
 ## Personalisation and Recommendations
 
@@ -31,6 +86,12 @@ Lockstep may tailor how tools, content, real-world alternatives, or meetings are
 ## Third-Party Services and Links
 
 The Service may include outbound links to third-party websites, services, or resources. Some of these links may be affiliate links. Lockstep does not control third-party content, availability, advertising practices, or outcomes once a user chooses to leave the Service. Engagement with third-party services is at the user’s discretion and subject to the third party’s own terms and policies. Lockstep is not responsible for losses, issues, or disputes arising from third-party interactions.
+
+## Moderation, Suspension and Termination
+
+Lockstep may remove content, issue warnings, and restrict, suspend or permanently close an account that breaks these Terms or the Community Guidelines, as the Community Guidelines describe. A restriction can stop you posting, commenting, messaging, connecting with others, hosting or joining events, or taking part in meetings. A permanent ban also cancels the events you are hosting that have not finished and takes you off the events you are going to. We may act without warning where someone’s behaviour puts others at risk. If you think we have made a mistake, contact [moderation@lockstep.uk](mailto:moderation@lockstep.uk).
+
+You may stop using Lockstep and delete your account at any time in the app’s Settings.
 
 ## Availability and Changes
 
@@ -42,7 +103,11 @@ All content, branding, and materials made available through the Service are owne
 
 ## Liability & Governing Law
 
-To the fullest extent permitted by law, Lockstep is not liable for any loss or harm arising from use of the Service. This includes, but is not limited to, decisions made by users, reliance on information provided through the platform, or interactions with third-party services. Nothing in these Terms limits liability where it cannot be excluded under applicable law. These Terms are governed by the laws of England and Wales. Any disputes arising in connection with the Service will be subject to the exclusive jurisdiction of the courts of England and Wales.
+To the fullest extent permitted by law, Lockstep is not liable for any loss or harm arising from use of the Service. This includes, but is not limited to, decisions made by users, reliance on information provided through the platform, or interactions with third-party services. It also includes the content or conduct of any member, online or in person, and anything that happens at or in connection with an event or a Bar Route, including injury, loss, theft, damage, payments or disputes between members. Nothing in these Terms excludes or limits Lockstep’s liability for death or personal injury caused by its negligence, for fraud, or for anything else that cannot be excluded or limited under applicable law. These Terms are governed by the laws of England and Wales. Any disputes arising in connection with the Service will be subject to the exclusive jurisdiction of the courts of England and Wales.
+
+## Changes to These Terms
+
+We may update these Terms as the Service changes. When we make a material change, we will update the date at the top of this page and, where we can, let you know in the app or by email. If you keep using the Service after a change takes effect, the updated Terms will apply.
 
 ## Contact
 

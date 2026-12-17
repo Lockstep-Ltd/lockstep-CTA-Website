@@ -12,11 +12,22 @@
 # details now ask for the part of the UK you live in instead of nationality, and contact preferences are gone; Sign
 # in with Apple and Google is live, so the out-of-date "if, in future" sentence is replaced; new "Emails and
 # Notifications" subsection (meeting invite emails, opt-in update emails, iPhone push notifications); Apple Push
-# Notification service and Sentry (error reporting, on in the live app) added to the providers.
+# Notification service and Sentry (error reporting, on in the live app) added to the providers. Follow-ups the
+# same day: the meeting relevance score uses UK region instead of nationality (PR #66); Group Meetings points to
+# the new subsection instead of contact preferences; transfers name Sentry (DPF UK Extension, EU data region) and
+# Apple (standard contractual clauses, per Apple's privacy policy).
+# Updated 2026-12-17 at Andrew's request, checked against the LockstepUK code (main at PR #187): events members
+# create (visibility, admin review, attendees, invites, prices, photos); share links and their previews; direct
+# messages and event group chats (not read or scanned; copies only in reports); comments and reactions; the
+# crisis-language safety net on posts and comments; group Bar Routes and live location (opt-in, deleted within 12
+# hours); device location; the Bar Route safeguard using triggers, stage and urge levels; push notifications for
+# events and messages; lawful bases and retention set out per activity; Download My Data; Google (Places, Routes,
+# Maps) and Spotify added to the providers, and Mapbox's venue search. Also includes the 2026-10-20 follow-up
+# (region in the relevance score, invite emails, Sentry and Apple transfers), which missed PR #20's merge.
 # TODO: confirm Daily's data processing addendum (available from Daily on request) covers UK transfers.
 title: "Privacy Policy"
 description: "What information Lockstep collects, how it is used, and the choices available to you."
-updated: "20/10/2026"
+updated: "17/12/2026"
 ---
 
 Lockstep (“we”, “our”, “us”) respects your privacy and is committed to handling personal data responsibly and transparently. This Privacy Policy explains what information we collect, how it is used, and the choices available to you concerning our practices. Lockstep is a UK-based digital platform designed to help people manage their gambling behaviour through practical tools, community access, and real-world alternatives. It is not a gambling service, advertising platform, or therapeutic provider.
@@ -41,7 +52,9 @@ We may collect limited information about how the platform is used, such as inter
 
 ### Information About Your Gambling
 
-To provide the service, the app stores information you give it about your gambling. This includes your current relationship with gambling (your “stage”), daily check-ins (such as your urge level, mood, triggers and a short journal note), your answers to the self-check and its result, figures you enter into money calculators, and the personal reminders you save, such as images, videos and links. Information about gambling can be health information, which UK data protection law treats as special category data. We therefore only store it with your explicit consent, which you give when you create your account. This consent is needed to use the app. You can withdraw it at any time by deleting your account in the app’s Settings, which permanently deletes your account and the information you have shared.
+To provide the service, the app stores information you give it about your gambling. This includes your current relationship with gambling (your “stage”), daily check-ins (such as your urge level, mood, triggers and a short journal note), your answers to the self-check and its result, figures you enter into money calculators, and the personal reminders you save, such as images, videos and links. If you search for a song or podcast to add to a personal reminder, only the words you search for are sent to Spotify, to find it. Information about gambling can be health information, which UK data protection law treats as special category data. We therefore only store it with your explicit consent, which you give when you create your account. This consent is needed to use the app. You can withdraw it at any time by deleting your account in the app’s Settings, which permanently deletes your account and the information you have shared.
+
+We also use some of this information to protect you. If alcohol is one of your triggers, if your stage is one where nights out at bars aren’t suggested, or if you logged an urge of 7 or more today or yesterday, the app hides Bar Route and group bar routes from you. This check happens automatically inside Lockstep. Nobody else is told, and the result isn’t stored or shared.
 
 ### Communications and Feedback
 
@@ -63,9 +76,65 @@ If you suggest an article through the form on the Lockstep website, we collect t
 
 When you search for events or real-world alternatives in the app, such as through Swap the Night, you may enter a postcode or place name. This is converted into approximate map coordinates using postcodes.io or Mapbox. The coordinates, together with your chosen search radius, dates, and type of event, are then sent to Skiddle and Ticketmaster to find events near you. Your name, email address, and account details are not sent to these services. If you choose to follow a link to buy tickets, your purchase is handled by that provider under its own terms and privacy policy. Links to buy tickets from Skiddle are affiliate links, and Lockstep may earn a commission on purchases, as explained in our [Affiliate Disclosure](/affiliate_disclosure/).
 
+When you search for a venue for an event you’re creating, the words you type and an approximate point to search near (your location, if you have allowed it, or the area you last searched) are sent to Mapbox. When you plan a Bar Route, the point you search from is sent to Google Places to find bars nearby, and the map points of the stops you choose are sent to Google’s Routes service to work out the walking route. The Bar Route map is shown using Google Maps, which loads in the app, so Google receives your device’s IP address and the area of the map you view. None of these services receive your name, email address or account details.
+
+### Your Device’s Location
+
+The app only uses your device’s location if you allow it, and only while you are using the app: it stops following your location when the app is closed or in the background. Your location is used on your device to show how near events, places and meetings are, and as the starting point for searches, in which case only map coordinates are sent, as described above. Your location is stored by Lockstep in only two cases, both of which you choose: when you use your current location as the place of an event you create (the event’s place is then stored and shown to people who can see the event), and when you share your live location on a group Bar Route, as described below. You can withdraw location permission at any time in your phone’s or browser’s settings.
+
 ### Group Meetings
 
-Video and audio for Lockstep meetings are provided by Daily, a video calling service. When you join a meeting, your display name, an account identifier, and the audio and video you choose to share are processed by Daily so that other participants can see and hear you. Lockstep does not record meetings. If you are invited to a meeting, we may send you an email invitation using Resend, in line with your contact preferences.
+Video and audio for Lockstep meetings are provided by Daily, a video calling service. When you join a meeting, your display name, an account identifier, and the audio and video you choose to share are processed by Daily so that other participants can see and hear you. Lockstep does not record meetings. If another member invites you to a private meeting, we may email you using Resend, as explained under “Emails and Notifications” below.
+
+### Events You Create or Join
+
+Members can create events, in person or online, and invite others to them. When you create an event, we store what you enter: its name, its type (and your own name for the type, if you choose “Something else”), its description, an optional photo, when it starts and ends, its place (a venue name, an address and a point on the map) or, for an online event, its join link, what it costs, who can see it and how many people can join. For a group Bar Route, we also store its stops and the walking route between them. Photos are stored privately and shown only to people who can see the event, and in the event’s link preview described below.
+
+Who can see an event depends on the choice its host makes:
+
+- **Public:** anyone on Lockstep, once a Lockstep admin has checked it. Before a public event goes live, an admin sees everything about it, including its join link, photo, place and price, to check that it meets our [Community Guidelines](/community_guidelines/). If the host later changes what a public event says or shows, it is checked again. If an event is turned down, the admin’s reason is stored and shown only to its host.
+- **Connections:** everyone the host is connected with.
+- **Pick people:** only the connections the host invites.
+
+Nobody sees an event, or anyone going to it, if they and the host have blocked each other. The host and the people going can see each other’s display names and profile photos, except between people who have blocked each other. The join link of an online event is shown only to its host and the people going. The host can see everyone who has joined, including anyone they have taken off the event.
+
+When you join an event, we store that you are going and when you joined. If the host takes you off an event, we store that too, and you can’t rejoin it. When you invite someone, we store who you invited, to which event, and any short note you add. If a host cancels an event, everyone going is told.
+
+Lockstep does not organise, attend or check events beyond the review of public events described above, and does not take or process payments for them. If an event has a price, any payment is arranged directly between members, and Lockstep receives no payment details.
+
+### Share Links and Invites
+
+You can share an event or a meeting with a link, for example by WhatsApp or by copying it. Each link contains a long random code. We store which member created it and for which event or meeting.
+
+Anyone who has the link can see a short preview without signing in: the first name of the member who shared it, the title, the time and, for events, the event’s picture. Chat apps such as WhatsApp show this preview when the link is sent, and they handle it under their own privacy policies. The preview never shows who else is going or anything else about the member who shared it. A link stops working once the event or meeting has ended or been cancelled, and a link to a public event only works once an admin has checked the event.
+
+If someone signs up or opens the link while signed in, it becomes an invite from the member who shared it, and we store it as one. You choose who you send a link to. Please only share links with people you know.
+
+### Messages
+
+Members can send each other direct messages, and every event has a group chat. You can message another member directly while you are connected with each other, or while one of you is hosting an event the other is going to. An event’s group chat is open to its host and everyone going, until the event is cancelled. When you can no longer message someone, both of you keep the conversation’s history, but neither can add to it.
+
+We store the messages you send, who sent them and when, and when you last read each conversation, to show unread messages. Messages are stored on our servers so they can be delivered and kept for you. They are not end-to-end encrypted.
+
+Lockstep does not read or scan messages, and our moderators have no way to view conversations. Moderators only see messages if a member reports someone from a conversation and chooses to include copies of up to 20 of that person’s messages from it. Those copies are kept with the report, as described under “Community and Other Users” below.
+
+If you block someone, a direct conversation between you ends, and in a group chat their messages are hidden from you. Everyone you share a conversation with can see your display name and profile photo.
+
+### Comments and Reactions
+
+You can comment on community posts and react to them with an emoji. We store your comments and reactions, and when you made them. They can be seen by anyone who can see the post. Comments can’t be edited, and are moderated in the same way as posts.
+
+### Safety Checks on Posts and Comments
+
+Posts and comments are checked automatically for clear language about suicide, self-harm or wanting to die. If a post or comment uses such language, it is still published, because stopping someone from reaching out could do more harm. The app shows the author where to get help straight away, and Lockstep automatically reports the post or comment to our moderators, at the top of their queue, so that a person can check on it. The check uses a short, fixed list of phrases. It is not used for anything else, and messages are not checked. We do this on the basis of our legitimate interests and, where the law allows, to protect someone’s vital interests.
+
+### Group Bar Routes and Live Location
+
+A Bar Route can become a group event that its host invites connections to, or makes public. Its stops, with their names, addresses and map points, are shown to the people who can see the route, as for any other event. On the night, the host starts the route, moves everyone on from stop to stop, and ends it.
+
+While a route is on, each person on it can choose to share their live location with the others. Sharing is off until you turn it on, and you can turn it off at any time. When you share, we store your position, how accurate your phone says it is, and when it was taken, updated at most every 4 seconds while the app is open. Your live location is shown only to the host and the people going, only while the route is on, and never to anyone you have blocked or who has blocked you.
+
+Live locations are deleted as soon as they are no longer needed: when you turn sharing off, when you leave or are taken off the route, when the route ends or is cancelled, and in every case no later than 12 hours after the route started. We keep no history of where you have been, and live locations are not used for anything else or shared with anyone outside the route. We process your live location only with your consent, which you give by turning sharing on and withdraw by turning it off.
 
 ### Cookies & Analytics
 
@@ -75,9 +144,17 @@ For more information about cookies, please visit <https://allaboutcookies.org/> 
 
 ## How we use information
 
-Lockstep uses information in a limited and intentional way to operate the service, improve its usefulness, and ensure that facets of the service remain relevant to each user. We process personal data on the basis of user consent, performance of the service, and legitimate interests where appropriate. Information about your gambling is processed only with your explicit consent, as described above. Information provided by users, such as stated interests, preferences, and interactions with tools, may be used to tailor how content, real-world alternatives, and available meetings are ordered and presented within the Service. This may include the use of relevance scores to surface meetings that are more likely to be more suitable, based on shared characteristics or interests. A meeting’s relevance score is worked out by comparing your age range, nationality, stage, interests and goals with those the meeting is aimed at. The score is shown only to you, and it changes the order in which meetings are listed, not whether you can join them. This personalisation is designed to improve relevance and usability within Lockstep and is not used for advertising, cross-site tracking, or third-party profiling. Lockstep may also use information in aggregated and anonymised form to understand how the platform is used overall, to assess the effectiveness of features, and to guide future improvements. Aggregated data does not identify individual users and may be shared at a high level with partners or stakeholders, for example as general usage statistics.
+Lockstep uses information in a limited and intentional way to operate the service, improve its usefulness, and ensure that facets of the service remain relevant to each user. We process personal data on the basis of user consent, performance of the service, and legitimate interests where appropriate. Information about your gambling is processed only with your explicit consent, as described above. Information provided by users, such as stated interests, preferences, and interactions with tools, may be used to tailor how content, real-world alternatives, and available meetings are ordered and presented within the Service. This may include the use of relevance scores to surface meetings that are more likely to be more suitable, based on shared characteristics or interests. A meeting’s relevance score is worked out by comparing your age range, the part of the UK you live in, stage, interests and goals with those the meeting is aimed at. The score is shown only to you, and it changes the order in which meetings are listed, not whether you can join them. This personalisation is designed to improve relevance and usability within Lockstep and is not used for advertising, cross-site tracking, or third-party profiling. Lockstep may also use information in aggregated and anonymised form to understand how the platform is used overall, to assess the effectiveness of features, and to guide future improvements. Aggregated data does not identify individual users and may be shared at a high level with partners or stakeholders, for example as general usage statistics.
 
 If you contact Lockstep directly, information you provide may be used to respond to enquiries, provide support, or communicate important service-related updates. If you opt in, we may also send occasional non-promotional updates about Lockstep, such as changes to the service or new features. You can opt out of non-essential communications at any time, including in the app’s Settings. Where outbound links are shown within the Service, some may be affiliate links. These do not affect the price paid by the user. Recommendations are prioritised based on relevance and suitability rather than commercial relationships. Lockstep does not sell personal data and does not share personal data with advertisers for behavioural or cross-site targeting.
+
+The lawful bases we rely on are as follows:
+
+- **To provide the service you ask for** (performance of our agreement with you): your account, profile, posts, comments and reactions, connections, meetings, events, invites, share links, messages, Bar Routes and searches.
+- **Your consent:** sharing your live location, push notifications, optional update emails and the pilot evaluation. You can withdraw consent at any time, as described in each section.
+- **Your explicit consent:** information about your gambling, as described under “Information About Your Gambling”.
+- **Our legitimate interests:** keeping the community safe, including reviewing public events, handling reports, the safety checks on posts and comments and the Bar Route safeguard; service emails; preventing misuse; and error reporting to keep the app working. We have balanced these interests against your rights, and you can object to this processing by contacting us.
+- **Legal obligations:** where the law requires us to keep or disclose information.
 
 ### Emails and Notifications
 
@@ -85,7 +162,17 @@ When another member invites you to a private meeting, we email you to let you kn
 
 Occasional update emails about Lockstep are separate from these service messages. We only send them if you choose to receive them by ticking the box when you create your account, which is unticked by default.
 
-If you use the Lockstep iPhone app, we send push notifications only if you allow them on your phone. To send them, we store a device token linked to your account, and we delete it when you log out or the app is removed. We send push notifications for meeting invites, when someone joins your meeting, for connection requests and when someone accepts yours, and as a reminder 15 minutes before a meeting you are going to. Notifications never mention gambling or meeting titles. You can turn them off at any time in your phone’s settings.
+If you use the Lockstep iPhone app, we send push notifications only if you allow them on your phone. To send them, we store a device token linked to your account, and we delete it when you log out or the app is removed. We send push notifications for meeting invites, when someone joins your meeting, for connection requests and when someone accepts yours, and as a reminder 15 minutes before a meeting you are going to. We also send them:
+
+- for event invites, which name the member who invited you but not the event or their note;
+- when someone joins an event you are hosting or going to;
+- when an event you are going to changes or is cancelled;
+- when a group Bar Route you are on starts or moves on to its next stop;
+- when a public event you created, a change to it or its share link has been checked;
+- for new messages, without the message itself;
+- and when someone comments on your post.
+
+Notifications about an event you are hosting or going to can include the event’s name, as its host wrote it. Apart from that, notifications never mention gambling or meeting titles. You can turn most kinds off in the app’s Settings. Notifications about the check of an event you created can’t be turned off. You can turn them off at any time in your phone’s settings.
 
 ## Affiliate & outbound links
 
@@ -106,9 +193,11 @@ The service providers we currently use are:
 - **Cloudflare**: hosting for the Lockstep app.
 - **Resend**: delivery of emails, such as meeting invitations and article suggestions sent through the website.
 - **Daily**: video and audio for group meetings.
-- **Mapbox** and **postcodes.io**: converting a postcode or place name into approximate map coordinates for event searches.
+- **Mapbox** and **postcodes.io**: converting a postcode or place name into approximate map coordinates for event searches, and Mapbox for finding venues when you create an event. They receive only what you type and map coordinates.
+- **Google Places**, **Google Routes** and **Google Maps**: finding bars, working out walking routes and showing the map for Bar Route. Google receives map coordinates, and your device’s IP address when the map loads.
 - **Skiddle** and **Ticketmaster**: finding events near a location you search for. These services receive search details only, not your account details.
 - **Google Fonts**: the fonts used in the app. Google receives your device’s IP address when the app loads them.
+- **Spotify**: finding a song or podcast you search for to add to a personal reminder. Spotify receives only the words you search for.
 - **Apple Push Notification service**: delivering notifications to iPhones. Apple receives the device token and the notification text.
 - **Sentry**: error and crash reporting for the app. When something goes wrong, Sentry receives a technical report of the error, and it also receives performance timings from a sample of page loads. Reports identify you only by your account ID. They leave out your IP address, cookies, the content of requests and anything shown in the app’s console, and Sentry does not record your screen.
 
@@ -116,7 +205,7 @@ The service providers we currently use are:
 
 Certain information may be visible to other users where this is necessary to support participation in meetings, community features, or shared spaces within the Service. This may include a display name, limited profile information, or content that a user chooses to share with others. Users control what information they choose to share within the community. Any content or information that a user voluntarily makes visible to others may be accessed, collected, or used by those users.
 
-In the community, the app stores the posts you share, your connections with other users, and anyone you block. If you report a post or another user, we store your report and the reason you give. Reports are reviewed by Lockstep’s moderators, who may record the outcome, any warnings, and internal notes against the accounts involved, as explained in our [Community Guidelines](/community_guidelines/). These notes are not visible to other users. If you invite a sponsor, we store the email address you give us for them.
+In the community, the app stores the posts you share, your connections with other users, and anyone you block. If you report a post, a comment, an event or another user, we store your report and the reason you give. A report about someone in a conversation can include copies of up to 20 of their messages from it, chosen by you. Reports are reviewed by Lockstep’s moderators, who may record the outcome, any warnings, and internal notes against the accounts involved, as explained in our [Community Guidelines](/community_guidelines/). These notes are not visible to other users. A post or comment that is deleted while it is reported is kept for the moderators to review. If you invite a sponsor, we store the email address you give us for them.
 
 ### Business Transfers
 
@@ -130,17 +219,22 @@ We may disclose personal data where required to do so by law or where we reasona
 
 Lockstep takes reasonable steps to protect personal data against unauthorised access, loss, misuse, or alteration. Data is stored and processed using reputable third-party infrastructure providers that apply industry-standard security measures. App data, including account details, is stored by Supabase, which provides the database, sign-in, and server infrastructure for the Lockstep app. The website is hosted by Vercel, and the app by Cloudflare. These providers are responsible for maintaining the underlying technical, physical, and network security of their platforms.
 
-Lockstep is responsible for how personal data is used within the application, including access controls, configuration, and internal handling. Access to administrative systems is restricted to authorised individuals only, and reasonable measures are taken to ensure that personal data is accessed solely where necessary for legitimate operational purposes. Personal data is retained only for as long as necessary to provide the Service and to meet legitimate operational, legal, or compliance requirements. Retention periods vary depending on the type of data and the purpose for which it is used. Data may be deleted or anonymised when it is no longer required, or upon user request, subject to applicable obligations.
+Lockstep is responsible for how personal data is used within the application, including access controls, configuration, and internal handling. Access to administrative systems is restricted to authorised individuals only, and reasonable measures are taken to ensure that personal data is accessed solely where necessary for legitimate operational purposes. Personal data is retained only for as long as necessary to provide the Service and to meet legitimate operational, legal, or compliance requirements. Retention periods vary depending on the type of data and the purpose for which it is used. Data may be deleted or anonymised when it is no longer required, or upon user request, subject to applicable obligations. In particular:
+
+- **Live locations** on a group Bar Route are deleted within 12 hours of the route starting at the latest, as described above.
+- **Events you host**, including past and cancelled ones, their invites, share links and group chats, are kept until you delete your account or the event is deleted.
+- **Messages, comments and reactions** are kept until you delete them, where the app lets you, or delete your account. Deleting your account deletes the messages you have sent, including from other people’s conversations.
+- **Reports**, including any copies of messages, posts or comments in them, are kept for as long as we need them to deal with the report and to protect users from repeated behaviour.
 
 No method of transmission or storage is completely secure. While Lockstep works to protect personal data, absolute security cannot be guaranteed. Users are encouraged to take appropriate steps to protect their own devices and account credentials.
 
-Some of our service providers are based in, or process data in, countries outside the UK, including the United States. Where personal data is transferred outside the UK, we rely on appropriate safeguards recognised under UK data protection law, such as the UK International Data Transfer Addendum or the UK Extension to the EU-US Data Privacy Framework. Vercel, Cloudflare, Resend, Mapbox and Google are certified under the UK Extension to the EU-US Data Privacy Framework. Supabase’s data processing terms include the UK International Data Transfer Addendum to the EU standard contractual clauses.
+Some of our service providers are based in, or process data in, countries outside the UK, including the United States. Where personal data is transferred outside the UK, we rely on appropriate safeguards recognised under UK data protection law, such as the UK International Data Transfer Addendum or the UK Extension to the EU-US Data Privacy Framework. Vercel, Cloudflare, Resend, Mapbox, Google and Sentry are certified under the UK Extension to the EU-US Data Privacy Framework, and Sentry stores Lockstep’s error reports in the EU. Apple’s transfers of personal data from the UK are governed by standard contractual clauses. Supabase’s data processing terms include the UK International Data Transfer Addendum to the EU standard contractual clauses. Spotify is based in Sweden, and the UK recognises the European Economic Area as providing adequate protection for personal data.
 
 ## Your rights
 
 Under applicable data protection laws, including UK GDPR, you have certain rights in relation to your personal data. These include the right to request access to the personal data we hold about you, to request correction of inaccurate or incomplete information, and to request deletion of your personal data where appropriate. You may also have the right to restrict or object to certain types of processing. Where processing is based on your consent, you may withdraw that consent at any time. Exercising your rights will not affect the lawfulness of processing carried out before the withdrawal.
 
-You can delete your account at any time in the app’s Settings. This permanently deletes your account and the information you have shared, and cannot be undone. Other requests can be made by contacting Lockstep using the contact details provided in this policy. We may need to verify your identity before responding. We will respond to requests in accordance with applicable legal requirements.
+You can download a copy of everything Lockstep holds about you at any time, using “Download My Data” in the app’s Settings. You can delete your account at any time in the app’s Settings. This permanently deletes your account and the information you have shared, and cannot be undone. Other requests can be made by contacting Lockstep using the contact details provided in this policy. We may need to verify your identity before responding. We will respond to requests in accordance with applicable legal requirements.
 
 If you are unhappy with how we have handled your personal data, you have the right to complain to the Information Commissioner’s Office (ICO), the UK data protection regulator, at <https://ico.org.uk/make-a-complaint/>. We would appreciate the chance to address your concerns first, so please contact us before approaching the ICO.
 
