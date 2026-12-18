@@ -36,7 +36,7 @@ The logo (a padlock with steps, plus the "Lockstep" wordmark) and the app icon a
 
 ### Typography
 
-- **Headings:** Geist, a sans-serif in the style of Revolut's headings (switched from Newsreader at Andrew's request on 2026-12-18). The articles section keeps **Newsreader** serif headings for a newspaper feel like the Financial Times: those pages import `@fontsource-variable/newsreader/opsz.css` and pass `serifHeadings` to `BaseLayout`, and their share images use it too. **Body and interface text:** Inter. Both are open-licensed (OFL).
+- **Headings:** Geist, a sans-serif in the style of Revolut's headings (switched from Newsreader at Andrew's request on 2026-12-18). The articles section keeps **Newsreader** serif headings for a newspaper feel like the Financial Times: those pages import `@fontsource-variable/newsreader/opsz.css` and pass `serifHeadings` to `BaseLayout`, and their share images use it too. The articles section on the home page uses it as well, via the `serif-section` class. **Body and interface text:** Inter. Both are open-licensed (OFL).
 - Self-hosted through `@fontsource-variable` packages, so they're bundled at build time with no third-party font requests.
 - Change them via `--font-heading` / `--font-body` in `tokens.css`.
 

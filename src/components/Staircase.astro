@@ -330,10 +330,16 @@ const { steps, headingLevel: Heading = 'h3' } = Astro.props;
     4%, 100% { transform: translateY(-180%); }
   }
 
-  /* Up the side, round the corner and along the top in one smooth run */
+  /* One continuous light across the whole staircase. The band's position along
+     the edge is x - y, and the next step's edge starts (100cqw + 100cqh + 3px)
+     further on in those terms. The band moves that far in exactly one step's
+     share of the loop (20%), at a steady speed with no pause, so as the light
+     leaves the end of one step's top it is already at the foot of the next
+     step's side: it flows up, round the corner and on without stopping.
+     It starts 3rem before the side (off the edge) and keeps going well past the end. */
   @keyframes sweep-edge {
-    0%, 3% { transform: translate(-4rem, calc(100cqh + 4rem)) rotate(-45deg); }
-    19%, 100% { transform: translate(calc(100cqw + 4rem), -4rem) rotate(-45deg); }
+    0% { transform: translateX(calc(-100cqh - 3rem)) rotate(-45deg); }
+    60%, 100% { transform: translateX(calc(300cqw + 200cqh + 9px - 3rem)) rotate(-45deg); }
   }
 
   @keyframes sweep-along {

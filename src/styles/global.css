@@ -70,17 +70,22 @@ h4 { font-size: var(--text-lg); }
 
 /* The articles section keeps the original Newsreader serif for its headings,
    for a newspaper feel like the Financial Times (Andrew, 2026-12-18).
-   Only the page content: the menu bar and footer stay in Geist. */
-.serif-headings main {
+   Only the page content: the menu bar and footer stay in Geist. A section on
+   another page (e.g. the articles on the home page) can opt in with .serif-section;
+   that page must also import '@fontsource-variable/newsreader/opsz.css'. */
+.serif-headings main,
+.serif-section {
   --font-heading: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
 }
 
-.serif-headings main :is(h1, h2, h3, h4) {
+.serif-headings main :is(h1, h2, h3, h4),
+.serif-section :is(h1, h2, h3, h4) {
   font-weight: 600;
   letter-spacing: -0.005em;
 }
 
-.serif-headings main h1 { letter-spacing: -0.015em; }
+.serif-headings main h1,
+.serif-section h1 { letter-spacing: -0.015em; }
 
 p,
 li {

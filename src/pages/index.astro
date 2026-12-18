@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import LockMark from '../components/LockMark.astro';
 import Staircase from '../components/Staircase.astro';
 import SwapDeck from '../components/SwapDeck.astro';
+// Newsreader for the articles section's headings, matching the articles pages (Andrew, 2026-12-18; see .serif-section)
+import '@fontsource-variable/newsreader/opsz.css';
 import ArticleCard from '../components/ArticleCard.astro';
 import { getArticles } from '../lib/articles';
 import { about, commitments, heroNote, status, steps, tagline } from '../data/product';
@@ -112,7 +114,7 @@ const [latest, ...recent] = await getArticles();
   </section>
 
   {latest && (
-    <section class="section" aria-labelledby="articles-heading">
+    <section class="section serif-section" aria-labelledby="articles-heading">
       <div class="container">
         <div class="section-head reveal">
           <div class="stack">
