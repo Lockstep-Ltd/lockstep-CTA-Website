@@ -1,4 +1,6 @@
 ---
+// Newsreader for the headings in the articles section (see serifHeadings)
+import '@fontsource-variable/newsreader/opsz.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { getArticles } from '../../lib/articles';
@@ -11,7 +13,7 @@ const rest = older.slice(0, 3);
 const hasMore = articles.length > rest.length + 1;
 ---
 
-<BaseLayout
+<BaseLayout serifHeadings
   title="Articles & insights"
   description="Practical ideas, research and stories around gambling, habits and regaining control, from the Lockstep team."
 >

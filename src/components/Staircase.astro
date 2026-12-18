@@ -21,6 +21,7 @@ const { steps, headingLevel: Heading = 'h3' } = Astro.props;
         <i class="stair__glow"></i>
         <i class="stair__rim stair__rim--top"><i></i></i>
         {i > 0 && <i class="stair__rim stair__rim--side"><i></i></i>}
+        <i class="stair__edge"><i></i></i>
         <span>{String(i + 1).padStart(2, '0')}</span>
       </div>
     </li>
@@ -68,7 +69,6 @@ const { steps, headingLevel: Heading = 'h3' } = Astro.props;
     border-radius: var(--radius-md);
     background:
       linear-gradient(to left, rgb(0 0 0 / 0.14), transparent 1rem),
-      linear-gradient(to bottom, color-mix(in srgb, var(--riser) 82%, white) 0, color-mix(in srgb, var(--riser) 90%, white) 0.4rem, transparent 0.4rem),
       linear-gradient(to bottom, color-mix(in srgb, var(--riser) 94%, white), var(--riser) 60%);
     color: var(--color-cream);
     font-family: var(--font-heading);
@@ -123,6 +123,10 @@ const { steps, headingLevel: Heading = 'h3' } = Astro.props;
   }
 
   .stair__rim--side {
+    display: none;
+  }
+
+  .stair__edge {
     display: none;
   }
 
@@ -198,13 +202,69 @@ const { steps, headingLevel: Heading = 'h3' } = Astro.props;
       transform: translateY(110%);
     }
 
-    .stair:first-child .stair__riser {
+    /* Every step's exposed top corner is rounded the same, so the staircase reads as one shape */
+    .stair__riser {
       border-top-left-radius: var(--radius-lg);
-      border-bottom-left-radius: var(--radius-lg);
     }
 
-    .stair:first-child .stair__rim--top {
+    .stair__rim--top {
       left: var(--radius-lg);
+    }
+
+    .stair__rim--side {
+      top: var(--radius-lg);
+      height: calc(3.5rem - var(--radius-lg));
+    }
+
+    /* The lit edge of each step is one shape: along the top, round the corner and
+       down the exposed side, ending exactly where it meets the top of the step
+       before. It's a thin ring cut out with a mask, so the corner is a true curve, and
+       the moving light is one diagonal band sliding through it. Lines where
+       x - y is constant meet the side and the top at the same speed, so the light
+       runs up the side, round the corner and along the top without a jump. */
+    .stair__rim {
+      display: none;
+    }
+
+    .stair__edge {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(3.5rem + 3px);
+      padding: 3px 0 0 3px;
+      overflow: hidden;
+      border-top-left-radius: var(--radius-lg);
+      background: color-mix(in srgb, var(--lit) 40%, transparent);
+      container-type: size;
+      pointer-events: none;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    }
+
+    .stair:first-child .stair__edge {
+      padding-left: 0;
+    }
+
+    .stair:last-child .stair__edge {
+      border-top-right-radius: var(--radius-lg);
+    }
+
+    .stair__edge > i {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4rem;
+      height: 40rem;
+      margin: -20rem 0 0 -2rem;
+      background: linear-gradient(to right, transparent, var(--lit) 40%, var(--lit) 60%, transparent);
+      transform: translate(-4rem, calc(100cqh + 4rem)) rotate(-45deg);
+    }
+
+    .stair:first-child .stair__riser {
+      border-bottom-left-radius: var(--radius-lg);
     }
 
     .stair:last-child .stair__riser {
@@ -247,6 +307,10 @@ const { steps, headingLevel: Heading = 'h3' } = Astro.props;
       animation: sweep-up var(--loop) linear var(--at) infinite;
     }
 
+    :global(.js-motion) .stairs.is-visible .stair__edge > i {
+      animation: sweep-edge var(--loop) linear var(--at) infinite;
+    }
+
     :global(.js-motion) .stairs.is-visible .stair__riser span {
       animation: settle 700ms var(--ease-out) calc(var(--delay) + 420ms) backwards;
     }
@@ -266,6 +330,12 @@ const { steps, headingLevel: Heading = 'h3' } = Astro.props;
     4%, 100% { transform: translateY(-180%); }
   }
 
+  /* Up the side, round the corner and along the top in one smooth run */
+  @keyframes sweep-edge {
+    0%, 3% { transform: translate(-4rem, calc(100cqh + 4rem)) rotate(-45deg); }
+    19%, 100% { transform: translate(calc(100cqw + 4rem), -4rem) rotate(-45deg); }
+  }
+
   @keyframes sweep-along {
     0%, 3% { transform: translateX(-110%); }
     19%, 100% { transform: translateX(300%); }
@@ -283,12 +353,15 @@ const { steps, headingLevel: Heading = 'h3' } = Astro.props;
     34%, 100% { transform: scaleX(0); transform-origin: right; }
   }
 
+  /* The clip leaves room below and to the sides for the riser's shadow, which fades in
+     as it grows, so the shadow doesn't pop in once the riser has finished */
   @keyframes grow-up {
     from {
-      clip-path: inset(100% 0 0 0);
+      clip-path: inset(100% -1rem -4rem -1rem);
+      box-shadow: 0 28px 40px -30px transparent;
     }
     to {
-      clip-path: inset(0 0 0 0);
+      clip-path: inset(0 -1rem -4rem -1rem);
     }
   }
 

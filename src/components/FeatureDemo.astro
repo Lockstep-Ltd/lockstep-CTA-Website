@@ -1,0 +1,717 @@
+---
+// A small animated mock-up of one app feature, drawn in HTML and CSS (no images, no
+// script). Used beside the feature lists on the How it works page. Decorative only:
+// the feature's real description is in the list next to it, so this is aria-hidden.
+// TODO: Andrew to approve the example text in these mock-ups (added 2026-12-18).
+import SwapDeck from './SwapDeck.astro';
+
+interface Props {
+  kind: string;
+}
+const { kind } = Astro.props;
+// Swap the Night and Hold Your Reward use the same swipe deck as the home page
+const deck = kind === 'swap' ? 'swap' : kind === 'reward' ? 'reward' : undefined;
+---
+
+{deck ? (
+  <div class="demo demo--deck" aria-hidden="true"><SwapDeck variant={deck} compact /></div>
+) : (
+<div class:list={['demo', `demo--${kind}`]} aria-hidden="true">
+
+  {kind === 'toolbox' && (
+    <div class="rows">
+      <div class="row" style="--r: 0"><span class="dot"></span><span><b>Reminder</b><small>Why I’m doing this</small></span></div>
+      <div class="row" style="--r: 1"><span class="dot dot--alt"></span><span><b>From future me</b><small>“You’ll be glad you waited.”</small></span></div>
+      <div class="row" style="--r: 2"><span class="thumbs"><i></i><i></i><i></i></span><span><b>My photos</b><small>Moments worth it</small></span></div>
+      <div class="row" style="--r: 3"><span class="eq"><i></i><i></i><i></i><i></i></span><span><b>My playlist</b><small>Songs that help</small></span></div>
+    </div>
+  )}
+
+
+  {kind === 'meetings' && (
+    <>
+      <span class="label">Meetings for you</span>
+      <div class="rows">
+        <div class="row" style="--r: 0"><span><b>Weekly check-in</b><small>Online · Tue 19:00</small></span><span class="pct">94%</span></div>
+        <div class="row" style="--r: 1"><span><b>Walk and talk</b><small>In person · Sat 10:00</small></span><span class="pct">87%</span></div>
+        <div class="row" style="--r: 2"><span><b>Evening support group</b><small>Online · Thu 20:00</small></span><span class="pct">72%</span></div>
+      </div>
+    </>
+  )}
+
+  {kind === 'events' && (
+    <>
+      <div class="event">
+        <span class="date"><small>Sat</small><b>14</b></span>
+        <span><b>Walk and coffee</b><small>In person · Free</small></span>
+      </div>
+      <div class="faces"><i></i><i></i><i></i><i></i><span>+5 going</span></div>
+      <span class="btn btn--wide">Join</span>
+    </>
+  )}
+
+  {kind === 'messages' && (
+    <div class="chat">
+      <span class="bubble" style="--r: 0">Still on for Saturday?</span>
+      <span class="bubble bubble--me" style="--r: 1">Yes! See you at 11</span>
+      <span class="bubble" style="--r: 2">Meeting by the café</span>
+      <span class="typing" style="--r: 3"><i></i><i></i><i></i></span>
+    </div>
+  )}
+
+  {kind === 'challenges' && (
+    <>
+      <span class="label">Today</span>
+      <div class="rows">
+        <div class="row check" style="--r: 0"><span class="box"></span><span>Go for a walk</span></div>
+        <div class="row check" style="--r: 1"><span class="box"></span><span>Note how you feel</span></div>
+        <div class="row check" style="--r: 2"><span class="box"></span><span>Message a friend</span></div>
+      </div>
+    </>
+  )}
+
+  {kind === 'blockers' && (
+    <div class="rows">
+      <div class="row" style="--r: 0"><span>Payment blocker</span><span class="toggle"></span></div>
+      <div class="row" style="--r: 1"><span>Self-exclusion</span><span class="toggle"></span></div>
+      <div class="row" style="--r: 2"><span>Gambling sites</span><span class="toggle"></span></div>
+    </div>
+  )}
+
+  {kind === 'calculator' && (
+    <>
+      <span class="label">The true cost this year</span>
+      <div class="costs">
+        <div class="cost"><small>Money</small><b>£1,240</b><span class="cost__bar"><i style="--p: 0.8"></i></span><small>About £24 a week</small></div>
+        <div class="cost"><small>Time</small><b>96 hours</b><span class="cost__bar"><i style="--p: 0.55"></i></span><small>Four whole days</small></div>
+      </div>
+      <span class="chip chip--solid">That’s a weekend away</span>
+    </>
+  )}
+
+  {kind === 'milestones' && (
+    <>
+      <span class="label">Progress</span>
+      <div class="streak">{Array.from({ length: 7 }, (_, i) => <i style={`--r: ${i}`}></i>)}</div>
+      <span class="chip chip--solid badge">Milestone reached</span>
+    </>
+  )}
+
+  {kind === 'posting' && (
+    <div class="post">
+      <div class="post__head"><span class="avatar">S</span><span><b>Sam</b><small>Public · 2h</small></span></div>
+      <p class="post__text">Three months today. Spent the money on dinner with friends instead.</p>
+      <div class="pair pair--split"><span class="heart">♥ <b>12</b></span><small>3 comments</small></div>
+      <span class="bubble bubble--small" style="--r: 1"><b>Jo</b> Proud of you!</span>
+    </div>
+  )}
+
+  {kind === 'recommendations' && (
+    <>
+      <span class="label">For you</span>
+      <div class="recs"><i style="--r: 0">Climbing</i><i style="--r: 1">Cooking class</i><i style="--r: 2">5-a-side</i></div>
+    </>
+  )}
+
+  {kind === 'share' && (
+    <>
+      <div class="link"><span>Invite link</span><span class="btn btn--small">Copy</span></div>
+      <span class="toast">Link copied</span>
+      <div class="faces faces--small"><i></i><i></i><i></i></div>
+    </>
+  )}
+
+  {kind === 'download' && (
+    <>
+      <span class="file">
+        <!-- The usual download symbol: an arrow dropping into a tray -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g class="file__arrow"><path d="M12 3v11" /><path d="m7 9.5 5 5 5-5" /></g>
+          <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+        </svg>
+      </span>
+      <b>Your data</b>
+      <div class="meter meter--thin"><i></i></div>
+      <small class="done">Ready to download</small>
+    </>
+  )}
+</div>
+)}
+
+<style>
+  /* The phone-like screen every demo sits on */
+  .demo {
+    --ink: var(--color-green);
+    --soft: color-mix(in srgb, var(--color-green) 8%, var(--color-white));
+    --line: color-mix(in srgb, var(--color-green) 14%, var(--color-white));
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.9em;
+    padding: 1.5em;
+    border-radius: var(--radius-xl);
+    background: var(--color-white);
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(0 0 0 / 0.04);
+    color: var(--color-charcoal);
+    /* Everything inside is sized in em, so the whole demo scales with its stage */
+    font-size: clamp(0.875rem, 3.9cqi, 1.125rem);
+    line-height: 1.3;
+    text-align: left;
+  }
+  .demo--deck {
+    display: block;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .demo b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .demo small {
+    display: block;
+    color: var(--color-charcoal);
+    font-size: 0.75em;
+  }
+  .label {
+    justify-self: start;
+    color: var(--color-emerald);
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .chip {
+    padding: 0.35em 0.8em;
+    border-radius: var(--radius-pill);
+    background: var(--soft);
+    color: var(--ink);
+    font-size: 0.75em;
+    font-weight: 600;
+  }
+  .chip--solid {
+    background: var(--color-green);
+    color: var(--color-cream);
+  }
+  .btn {
+    padding: 0.5em 1em;
+    border-radius: var(--radius-pill);
+    background: var(--color-green);
+    color: var(--color-cream);
+    font-size: 0.8em;
+    font-weight: 600;
+    text-align: center;
+  }
+  .btn--ghost {
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .btn--wide {
+    justify-self: stretch;
+  }
+  .btn--small {
+    padding: 0.3em 0.7em;
+    font-size: 0.75em;
+  }
+  .pair {
+    display: flex;
+    gap: 0.5em;
+  }
+  .pair--split {
+    justify-self: stretch;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .rows {
+    display: grid;
+    gap: 0.55em;
+    width: 100%;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75em;
+    padding: 0.7em 0.8em;
+    border-radius: var(--radius-md);
+    background: var(--soft);
+  }
+  .row > span:last-child:not(.pct, .toggle) {
+    flex: 1;
+  }
+  .dot {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2em;
+    height: 2em;
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+  }
+  .dot::after {
+    content: '';
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: var(--color-emerald);
+  }
+  .dot--alt::after {
+    border-radius: 0.15em;
+  }
+  .meter {
+    justify-self: stretch;
+    height: 0.75em;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: var(--soft);
+  }
+  .meter i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-emerald);
+    transform: scaleX(0.72);
+    transform-origin: left;
+  }
+  .meter--thin {
+    height: 0.5em;
+  }
+
+  /* Recovery Toolbox */
+  .eq {
+    display: flex;
+    align-items: end;
+    gap: 3px;
+    flex: none;
+    width: 2em;
+    height: 1.25em;
+    padding-inline: 0.3em;
+  }
+  .eq i {
+    flex: 1;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--color-emerald);
+    transform-origin: bottom;
+    transform: scaleY(0.5);
+  }
+
+  /* A small photo gallery: three overlapping pictures */
+  .thumbs {
+    position: relative;
+    flex: none;
+    width: 2em;
+    height: 2em;
+  }
+  .thumbs i {
+    position: absolute;
+    inset: 0.2em;
+    border: 2px solid var(--color-white);
+    border-radius: 0.3em;
+    background: linear-gradient(160deg, var(--color-sage-strong) 0 45%, var(--color-emerald) 45%);
+  }
+  .thumbs i:nth-child(1) {
+    transform: rotate(-12deg) translateX(-0.2em);
+    background: var(--color-sage-strong);
+  }
+  .thumbs i:nth-child(2) {
+    transform: rotate(8deg) translateX(0.2em);
+    background: var(--color-green);
+  }
+
+  /* Relevant Meetings */
+  .pct {
+    flex: none;
+    padding: 0.3em 0.6em;
+    border-radius: var(--radius-pill);
+    background: var(--color-green);
+    color: var(--color-cream);
+    font-size: 0.75em;
+    font-weight: 600;
+  }
+
+  /* Events */
+  .event {
+    display: flex;
+    gap: 0.8em;
+    align-items: center;
+    width: 100%;
+    padding: 0.8em;
+    border-radius: var(--radius-lg);
+    background: var(--soft);
+  }
+  .date {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 3em;
+    height: 3.25em;
+    border-radius: var(--radius-md);
+    background: var(--color-green);
+  }
+  .date small,
+  .date b {
+    color: var(--color-cream);
+  }
+  .date b {
+    font-size: 1.2em;
+  }
+  .faces {
+    display: flex;
+    align-items: center;
+  }
+  .faces i {
+    width: 2em;
+    height: 2em;
+    margin-left: -0.5em;
+    border: 2px solid var(--color-white);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--color-emerald) calc(40% + var(--f, 0) * 15%), var(--color-white));
+  }
+  .faces i:nth-child(1) { --f: 0; margin-left: 0; }
+  .faces i:nth-child(2) { --f: 1; }
+  .faces i:nth-child(3) { --f: 2; }
+  .faces i:nth-child(4) { --f: 3; }
+  .faces span {
+    margin-left: 0.6em;
+    color: var(--ink);
+    font-size: 0.75em;
+    font-weight: 600;
+  }
+
+  /* Messages */
+  .chat {
+    display: grid;
+    gap: 0.5em;
+    width: 100%;
+  }
+  .bubble {
+    justify-self: start;
+    max-width: 80%;
+    padding: 0.55em 0.85em;
+    border-radius: 1em 1em 1em 0.3em;
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .bubble--me {
+    justify-self: end;
+    border-radius: 1em 1em 0.3em 1em;
+    background: var(--color-green);
+    color: var(--color-cream);
+  }
+  .bubble--small {
+    font-size: 0.8em;
+  }
+  .typing {
+    display: flex;
+    gap: 4px;
+    justify-self: start;
+    padding: 0.7em 0.85em;
+    border-radius: 1em;
+    background: var(--soft);
+  }
+  .typing i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-emerald);
+  }
+
+  /* Daily challenges */
+  .check {
+    justify-content: start;
+  }
+  .box {
+    position: relative;
+    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+    border: 2px solid var(--color-emerald);
+    border-radius: 0.4em;
+  }
+  .box::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: var(--color-emerald) no-repeat center / 0.7em
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1' fill='none' stroke='%23fbf6e8' stroke-width='2'/%3E%3C/svg%3E");
+    transform: scale(0);
+  }
+
+  /* Financial blockers */
+  .toggle {
+    position: relative;
+    flex: none;
+    width: 2.4em;
+    height: 1.4em;
+    border-radius: var(--radius-pill);
+    background: var(--line);
+  }
+  .toggle::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-emerald);
+    opacity: 0;
+  }
+  .toggle::after {
+    content: '';
+    position: absolute;
+    top: 0.2em;
+    left: 0.2em;
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+    background: var(--color-white);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  }
+
+  /* Calculators */
+  .costs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6em;
+    width: 100%;
+  }
+  .cost {
+    display: grid;
+    gap: 0.35em;
+    padding: 0.8em;
+    border-radius: var(--radius-md);
+    background: var(--soft);
+  }
+  .cost b {
+    font-family: var(--font-heading);
+    font-size: 1.35em;
+    line-height: 1.1;
+  }
+  .cost__bar {
+    height: 0.4em;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: var(--line);
+  }
+  .cost__bar i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-emerald);
+    transform: scaleX(var(--p));
+    transform-origin: left;
+  }
+
+  /* Milestones */
+  .streak {
+    display: flex;
+    gap: 0.45em;
+  }
+  .streak i {
+    width: 1.6em;
+    height: 1.6em;
+    border-radius: 50%;
+    background: var(--line);
+  }
+  .streak i::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-emerald);
+    transform: scale(0);
+  }
+
+  /* Community posting */
+  .post {
+    display: grid;
+    gap: 0.8em;
+    width: 100%;
+    padding: 1em;
+    border-radius: var(--radius-lg);
+    background: var(--soft);
+  }
+  .post__head {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+  }
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: 2.1em;
+    height: 2.1em;
+    border-radius: 50%;
+    background: var(--color-emerald);
+    color: var(--color-cream);
+    font-weight: 600;
+  }
+  .post__text {
+    color: var(--ink);
+    font-size: 0.85em;
+    line-height: 1.4;
+  }
+  .post .bubble {
+    background: var(--color-white);
+  }
+  .heart {
+    color: var(--color-emerald);
+    font-weight: 600;
+  }
+
+  /* Recommendations */
+  .recs {
+    display: grid;
+    gap: 0.5em;
+    width: 100%;
+  }
+  .recs i {
+    padding: 0.8em 0.9em;
+    border-radius: var(--radius-md);
+    background: var(--soft);
+    color: var(--ink);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* Share links */
+  .link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.5em 0.5em 0.5em 0.9em;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .toast {
+    padding: 0.4em 0.9em;
+    border-radius: var(--radius-pill);
+    background: var(--color-green);
+    color: var(--color-cream);
+    font-size: 0.75em;
+    font-weight: 600;
+    opacity: 0;
+  }
+  .faces--small i {
+    width: 1.6em;
+    height: 1.6em;
+  }
+
+  /* Download data */
+  .file {
+    display: grid;
+    place-items: center;
+    width: 3.5em;
+    height: 4.25em;
+    border-radius: 0.6em;
+    background: var(--soft);
+    color: var(--color-emerald);
+  }
+  .file svg {
+    width: 2em;
+    height: 2em;
+  }
+  .done {
+    opacity: 0;
+  }
+
+  /* Each demo's own little loop: transform and opacity only */
+  @media (prefers-reduced-motion: no-preference) {
+    .row { animation: pop-in 4s var(--ease-out) infinite; animation-delay: calc(var(--r) * 0.25s); }
+    .demo--blockers .row,
+    .demo--challenges .row { animation: none; }
+    .eq i { animation: eq 0.9s ease-in-out infinite alternate; }
+    .eq i:nth-child(2) { animation-delay: -0.3s; }
+    .eq i:nth-child(3) { animation-delay: -0.6s; }
+    .eq i:nth-child(4) { animation-delay: -0.15s; }
+    .meter i { animation: fill 4s var(--ease-out) infinite; }
+    .bubble, .typing { animation: pop-in 4s var(--ease-out) infinite both; animation-delay: calc(var(--r) * 0.45s); }
+    .typing i { animation: blink 1s ease-in-out infinite; }
+    .typing i:nth-child(2) { animation-delay: 0.15s; }
+    .typing i:nth-child(3) { animation-delay: 0.3s; }
+    .faces i { animation: pop-in 4s var(--ease-out) infinite both; animation-delay: calc(var(--f, 0) * 0.2s); }
+    .btn--wide { animation: pulse 2s ease-in-out infinite; }
+    .box::after { animation: tick 4s var(--ease-out) infinite; }
+    .check:nth-child(2) .box::after { animation-delay: 0.5s; }
+    .check:nth-child(3) .box::after { animation-delay: 1s; }
+    .toggle::before { animation: toggle-bg 4s var(--ease-out) infinite; }
+    .toggle::after { animation: toggle-knob 4s var(--ease-out) infinite; }
+    .row:nth-child(2) .toggle::before, .row:nth-child(2) .toggle::after { animation-delay: 0.4s; }
+    .row:nth-child(3) .toggle::before, .row:nth-child(3) .toggle::after { animation-delay: 0.8s; }
+    .cost__bar i { animation: fill-to 4s var(--ease-out) infinite; }
+    .cost:nth-child(2) .cost__bar i { animation-delay: 0.3s; }
+    .streak i::after { animation: tick 4s var(--ease-out) infinite; animation-delay: calc(var(--r) * 0.25s); }
+    .badge { animation: pop-in 4s var(--ease-out) infinite both; animation-delay: 1.8s; }
+    .heart { display: inline-block; animation: pulse 1.6s ease-in-out infinite; }
+    .recs i { animation: slide-in 4s var(--ease-out) infinite both; animation-delay: calc(var(--r) * 0.3s); }
+    .toast { animation: toast 3s var(--ease-out) infinite; }
+    .done { animation: toast 4s var(--ease-out) infinite; animation-delay: 1.5s; }
+    .file__arrow { animation: drop 1.6s ease-in-out infinite; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .box::after, .streak i::after { transform: none; }
+    .toggle::before, .toast, .done { opacity: 1; }
+    .toggle::after { transform: translateX(1em); }
+  }
+
+  @keyframes pop-in {
+    0% { opacity: 0; transform: translateY(0.6em) scale(0.96); }
+    12%, 88% { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: none; }
+  }
+  @keyframes slide-in {
+    0% { opacity: 0; transform: translateX(-1em); }
+    12%, 88% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+  }
+  @keyframes eq {
+    from { transform: scaleY(0.25); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes fill {
+    0% { transform: scaleX(0.05); }
+    60%, 100% { transform: scaleX(0.72); }
+  }
+  @keyframes fill-to {
+    0% { transform: scaleX(0.02); }
+    55%, 100% { transform: scaleX(var(--p)); }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+  @keyframes tick {
+    0%, 10% { transform: scale(0); }
+    25%, 90% { transform: scale(1); }
+    100% { transform: scale(0); }
+  }
+  @keyframes toggle-bg {
+    0%, 15% { opacity: 0; }
+    30%, 90% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes toggle-knob {
+    0%, 15% { transform: none; }
+    30%, 90% { transform: translateX(1em); }
+    100% { transform: none; }
+  }
+  @keyframes toast {
+    0%, 20% { opacity: 0; transform: translateY(0.4em); }
+    35%, 80% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+  }
+  @keyframes drop {
+    0%, 100% { transform: translateY(-1.5px); }
+    50% { transform: translateY(1.5px); }
+  }
+</style>

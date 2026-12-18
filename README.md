@@ -36,13 +36,13 @@ The logo (a padlock with steps, plus the "Lockstep" wordmark) and the app icon a
 
 ### Typography
 
-- **Headings:** Newsreader (serif). **Body and interface text:** Inter. These are Lockstep's brand fonts, carried over from the original site. Both are open-licensed (OFL).
+- **Headings:** Geist, a sans-serif in the style of Revolut's headings (switched from Newsreader at Andrew's request on 2026-12-18). The articles section keeps **Newsreader** serif headings for a newspaper feel like the Financial Times: those pages import `@fontsource-variable/newsreader/opsz.css` and pass `serifHeadings` to `BaseLayout`, and their share images use it too. **Body and interface text:** Inter. Both are open-licensed (OFL).
 - Self-hosted through `@fontsource-variable` packages, so they're bundled at build time with no third-party font requests.
 - Change them via `--font-heading` / `--font-body` in `tokens.css`.
 
 ### Motion
 
-- **Mostly CSS.** The one exception is a tiny inline script, `src/scripts/reveal.js`, put into every page by `BaseLayout.astro` (allowed by Andrew on 2026-10-11). It only notes when a `.reveal` element or the staircase scrolls into view and adds `.is-visible`; CSS does all the animating. It works the same in every browser, including Safari on iPhone, and sends nothing anywhere.
+- **Mostly CSS.** The exceptions are two tiny inline scripts put into every page by `BaseLayout.astro`. `src/scripts/reveal.js` (allowed by Andrew on 2026-10-11) only notes when a `.reveal` element or the staircase scrolls into view and adds `.is-visible`; CSS does all the animating. `src/scripts/header.js` (allowed by Andrew on 2026-12-18) adds `.header-hidden` to `<html>` while scrolling down and removes it on scrolling up, so the menu bar slides out of the way. Both work the same in every browser, including Safari on iPhone, and send nothing anywhere. How it works adds a third, `src/scripts/opening.js` (allowed by Andrew on 2026-12-18): in the opening (the phone that grows into the four steps) each swipe or scroll moves exactly one stop (first screen, steps, then each "Inside the app" card where they stack, or the start of that section on phones), however hard it is; past that the page scrolls normally. It scrolls the page and sets two classes on `<html>` (`.opening-timed`, `.opening-open`) that the CSS in `how-it-works.astro` animates from; it does nothing with reduced motion.
 - **Page fades:** the browser's cross-document View Transitions.
 - **Scroll reveals:** sections fade up as they come into view, and items arriving together are slightly staggered.
 - **Staircase:** each step grows up from the floor in turn (a `clip-path` reveal, so the numbers aren't squashed), then its number and text settle in.
@@ -83,7 +83,7 @@ The logo (a padlock with steps, plus the "Lockstep" wordmark) and the app icon a
 | SEO | `@astrojs/sitemap`, Open Graph tags, JSON-LD structured data, `robots.txt` | Search engines and link previews (see "Search engines" below) |
 | Hosting | [Vercel](https://vercel.com) | Chosen by the founder. Note: Vercel's free Hobby plan is for non-commercial use, so a Pro plan may be needed for Lockstep Ltd |
 | Deployment | GitHub Actions → Vercel | Pushes to `main` deploy automatically; pull requests are build-checked |
-| Fonts | Newsreader + Inter via `@fontsource` | Brand fonts, self-hosted (no requests to Google) |
+| Fonts | Geist + Inter via `@fontsource` (Newsreader on the articles pages) | Self-hosted (no requests to Google) |
 | Content | Astro content collections (Markdown) | Articles and legal pages are plain text files |
 | Article editor | [Keystatic](https://keystatic.com) (local only, uses React) | Edit articles in the browser at `/keystatic` during `npm run dev`; never shipped to visitors |
 | Social images | `astro-og-canvas` | Sharing images generated at build time |
@@ -289,7 +289,7 @@ Measured with Lighthouse (simulated mid-range phone on slow 4G) on 2026-10-11: p
 
 - **Pages are static HTML** with the stylesheet inlined (`build.inlineStylesheets: 'always'`), so nothing blocks the first paint.
 - **JavaScript:** small inline scripts in `src/scripts/` (scroll reveals, and tapping the home page lock to replay it). No libraries.
-- **Fonts:** self-hosted woff2, by far the largest download (about 177 KB). Newsreader includes optical sizing (132 KB); the weight-only file is 58 KB but makes large headlines look narrower and lighter.
+- **Fonts:** self-hosted woff2, by far the largest download (about 177 KB). Geist is a single variable file covering every weight.
 - **Form function:** `/api/suggest-article` runs in London (`regions` in `vercel.json`). The unused `sharp` image library is left out of it (`excludeFiles` in `astro.config.mjs`), shrinking it from 23 MB to 3.4 MB for quicker cold starts.
 - **Caching:** files in `/_astro/` have content hashes and are cached for a year (set by the Vercel adapter).
 

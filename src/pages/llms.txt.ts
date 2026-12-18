@@ -44,7 +44,7 @@ ${about.paragraphs.join('\n\n')}
 ## Inside the app
 
 ${features.cards.map((card) => `- ${card.title}: ${card.text}`).join('\n')}
-${features.more.map((item) => `- ${item}`).join('\n')}
+${features.more.map((item) => `- ${item.text}`).join('\n')}
 
 ## ${chromeExtension.name} (Chrome extension)
 

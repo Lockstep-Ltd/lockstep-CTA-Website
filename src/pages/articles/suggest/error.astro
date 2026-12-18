@@ -1,11 +1,13 @@
 ---
+// Newsreader for the headings in the articles section (see serifHeadings)
+import '@fontsource-variable/newsreader/opsz.css';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 // Fallback address if the form can't send (also used if the email service is down).
 const to = 'articles@lockstep.uk';
 ---
 
-<BaseLayout title="We couldn't send your suggestion" description="Something went wrong sending your article suggestion." noindex>
+<BaseLayout serifHeadings title="We couldn't send your suggestion" description="Something went wrong sending your article suggestion." noindex>
   <section class="section">
     <div class="container stack">
       <h1>Sorry, we couldn't send your suggestion</h1>

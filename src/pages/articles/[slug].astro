@@ -1,5 +1,7 @@
 ---
 import { render } from 'astro:content';
+// Newsreader for the headings in the articles section (see serifHeadings)
+import '@fontsource-variable/newsreader/opsz.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { formatDate, getArticles, isExternal, relatedArticles, teamName, titleTransition, type Article } from '../../lib/articles';
@@ -30,7 +32,7 @@ const credit = authorRole ? `${authorRole}, ${author}` : author;
 const originalSite = watchUrl && new URL(watchUrl).hostname.replace(/^www\./, '');
 ---
 
-<BaseLayout
+<BaseLayout serifHeadings
   title={title}
   description={description}
   ogType="article"

@@ -2,6 +2,8 @@
 // Every published article, newest first. Linked from "See all articles" on /articles/.
 // The "Sorted by date" switch is a checkbox styled as a switch. CSS (:has) turns the two-column
 // grid into one column, newest at the top. No JavaScript: the list is already in date order.
+// Newsreader for the headings in the articles section (see serifHeadings)
+import '@fontsource-variable/newsreader/opsz.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
@@ -10,7 +12,7 @@ import { getArticles } from '../../lib/articles';
 const articles = await getArticles();
 ---
 
-<BaseLayout
+<BaseLayout serifHeadings
   title="All articles"
   description="Every article from Lockstep, newest first: practical ideas, research and stories around gambling, habits and regaining control."
 >
