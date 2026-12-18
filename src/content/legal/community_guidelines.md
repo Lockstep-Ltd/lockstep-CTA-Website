@@ -4,9 +4,11 @@
 # (checked against the LockstepUK code): new sections on messages and comments, on hosting and going to events,
 # and on staying safe in person; moderation now covers reports from conversations, the review of public events,
 # the automatic crisis-language report, and restrictions on messaging and events.
+# Updated 2026-12-18 at Andrew's request: the screenshot rule approved; event cost rule clarified (honest, transparent,
+# not for profit, and what ticket sellers or venues charge is their own business).
 title: "Community Guidelines"
 description: "How we expect people to treat each other and the platform in the Lockstep community, and how moderation works."
-updated: "17/12/2026"
+updated: "18/12/2026"
 ---
 
 Lockstep exists to help people manage their relationship with gambling in a healthier and more positive manner.
@@ -61,7 +63,7 @@ If you host an event, you must:
 
 - describe it honestly, including where and when it is, what it costs, and anything people should know before they go, such as whether alcohol is likely to be involved;
 - keep its details up to date, and cancel it in the app if it is not going ahead;
-- only charge what the event genuinely costs, shared between the people going, never for profit;
+- be honest and open about what it costs, and never run it for profit: only ask people to pay genuine costs, such as tickets, food or venue hire, at what you actually pay. What a ticket seller or venue charges is up to them, but you must not add anything on top;
 - not use it to advertise, sell or promote any business, product or service, or to recruit people for anything;
 - use a photo you have the right to use, which follows these guidelines;
 - look out for the people going, and take anyone off the event whose behaviour makes others unsafe or uncomfortable.

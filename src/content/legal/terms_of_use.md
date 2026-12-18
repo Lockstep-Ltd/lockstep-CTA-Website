@@ -7,10 +7,12 @@
 # (checked against the LockstepUK code): new sections on accounts, member content, events hosted by members,
 # Bar Route and location sharing, invites and share links, moderation and suspension, and changes to these
 # Terms; liability now covers members' conduct and events, keeping the exclusions the law doesn't allow.
-# TODO: Andrew (or a lawyer) to confirm the event rules on prices (costs only, no profit) and commercial events.
+# Updated 2026-12-18 at Andrew's request: the event price and no-promotion rules confirmed. Member events must be honest,
+# transparent and not for profit; what ticket sellers and venues such as Skiddle or Ticketmaster charge is their own
+# business, and events found through the app's event search are not member events.
 title: "Terms of Use"
 description: "The terms that govern access to and use of the Lockstep website, app and related services."
-updated: "17/12/2026"
+updated: "18/12/2026"
 ---
 
 These Terms of Use govern access to and use of the Lockstep website, mobile application, and any related services or platforms operated by Lockstep Ltd (“Lockstep”), a company registered in England and Wales (company number 17328022), whose registered office is at Lingcroft, Pyrford Road, West Byfleet, KT14 6QS. By accessing or using the Service, you agree to these Terms. If you do not agree, you should not use the Service. Subject to your compliance with these Terms, Lockstep grants you a limited, non-exclusive, non-transferable, revocable licence to access and use the Service for personal, non-commercial purposes.
@@ -58,12 +60,14 @@ If you host an event, you must:
 - make sure the event is lawful and that you have any permission it needs, for example from a venue;
 - make sure the event does not involve gambling in any form, including betting, sweepstakes, games of chance for money and “friendly” bets, and is not held at a gambling venue such as a betting shop, casino, bingo hall or adult gaming centre;
 - not use the event to advertise, sell or promote any business, product or service, or to recruit people for anything;
-- not charge for the event for profit: any price must only cover genuine costs shared between the people going, such as tickets, food or venue hire;
+- be honest and open about any cost, and not run the event for profit: any price must only cover genuine costs, such as tickets, food or venue hire, passed on at what you actually pay. What a ticket seller or venue charges is up to them, and their profit is their own business, but you must not add anything on top;
 - treat the people going with care, and take anyone off the event whose behaviour puts others at risk.
 
 If you go to an event, you do so at your own risk and must use your own judgement. Lockstep does not verify the identity of members or check their backgrounds. Meet in public places, tell someone you trust where you are going, arrange your own way home, and leave if you feel uncomfortable. Report anyone who behaves in a way that breaks the Community Guidelines.
 
 Lockstep does not take, hold or process any payment for events. Any payment is arranged directly between members, at their own risk. Lockstep is not responsible for payments, refunds, cancellations or disputes between members. Never send money to someone you have not met, and never share your bank or card details through Lockstep.
+
+Events found through the app’s event search, such as through Swap the Night, are listed by ticket sellers such as Skiddle and Ticketmaster. They are run by those sellers and their organisers, not by members or by Lockstep, and the rules for member events above do not apply to them. Buying tickets is between you and the seller, under its own terms, as our [Affiliate Disclosure](/affiliate_disclosure/) explains.
 
 The join link of an online event takes you to a service run by someone else, whose own terms and policies apply.
 
