@@ -4,6 +4,9 @@
 // is moderated. The answers were drafted from wording already published on the site and in the
 // legal pages (product.ts, how-it-works, the community guidelines, privacy policy, terms and
 // affiliate disclosure). They add no new claims.
+// Updated 2026-12-18 at Andrew's request: a new "Events and invites" group, and the moderation and
+// data answers brought up to date with the legal pages of 2026-12-17/18 (events, messages, share links,
+// live location, Download My Data). Drafted only from those pages; no new claims.
 // TODO: Andrew to approve the FAQ wording before launch.
 //
 // Answers are trusted HTML written here (links only). Keep each answer short: two to four sentences.
@@ -66,7 +69,8 @@ export const faqGroups: FaqGroup[] = [
       {
         id: 'is-it-moderated',
         question: 'Is the Lockstep community moderated?',
-        answer: `<p>Yes. You can report posts, people and behaviour in meetings straight from the app. Every report is reviewed by a member of the Lockstep team, and no automated system makes the final decision.</p>
+        answer: `<p>Yes. You can report posts, comments, events, people and behaviour in meetings, messages and events straight from the app. Every report is reviewed by a member of the Lockstep team, and no automated system makes the final decision.</p>
+<p>Public events are checked by a member of the team before they go live, and again if their details change.</p>
 <p>When someone breaks our <a href="/community_guidelines/">Community Guidelines</a>, we take action, from a warning up to a permanent ban.</p>`,
       },
       {
@@ -90,6 +94,36 @@ export const faqGroups: FaqGroup[] = [
     ],
   },
   {
+    id: 'events',
+    title: 'Events and invites',
+    items: [
+      {
+        id: 'organise-events',
+        question: 'Can I organise my own events?',
+        answer: `<p>Yes. You can create events, in person or online, for others to join. They're there to give people good things to do instead of gambling, so they must never involve gambling in any form or be held at a gambling venue.</p>
+<p>Be honest about what an event costs: any price can only cover genuine costs, never a profit, and events can't be used to promote a business. Events are organised by members, not by Lockstep. <a href="/community_guidelines/">Read the rules for hosting</a>.</p>`,
+      },
+      {
+        id: 'who-sees-events',
+        question: 'Who can see my events?',
+        answer: `<p>You choose when you create it. A public event can be seen by anyone on Lockstep, once a member of our team has checked it. You can also share an event with all your connections, or only with the connections you pick.</p>
+<p>Nobody you've blocked, or who has blocked you, can see your events. The join link for an online event is only shown to you and the people going.</p>`,
+      },
+      {
+        id: 'invite-friends',
+        question: "Can I invite friends who aren't on Lockstep?",
+        answer: `<p>Yes. You can share an event or a meeting with a link, for example on WhatsApp. Anyone with the link sees a short preview: your first name, the title, the time and, for events, its picture. If they sign up through it, it becomes an invite from you.</p>
+<p>Only share links with people you know, and don't post links to events meant only for connections or invited people anywhere public.</p>`,
+      },
+      {
+        id: 'location',
+        question: 'Does Lockstep share my location?',
+        answer: `<p>Only if you choose to. The app only uses your location if you allow it, and only while you're using it, to show how near events, places and meetings are.</p>
+<p>On a group route you can choose to share your live location with the host and the people going. It's off until you turn it on, and it's deleted when you stop sharing or the route ends, and always within 12 hours. We keep no history of where you've been. <a href="/privacy_policy/">Read our Privacy Policy</a>.</p>`,
+      },
+    ],
+  },
+  {
     id: 'privacy',
     title: 'Privacy and your data',
     items: [
@@ -102,7 +136,8 @@ export const faqGroups: FaqGroup[] = [
       {
         id: 'delete-data',
         question: 'Can I see or delete my data?',
-        answer: `<p>Yes. Under UK GDPR you can ask to see, correct or delete the personal data we hold about you. Email <a href="mailto:legal@lockstep.uk">legal@lockstep.uk</a>.</p>
+        answer: `<p>Yes. You can download a copy of everything Lockstep holds about you at any time, using "Download My Data" in the app's Settings, and you can delete your account there too.</p>
+<p>Under UK GDPR you can also ask to see, correct or delete the personal data we hold about you. Email <a href="mailto:legal@lockstep.uk">legal@lockstep.uk</a>.</p>
 <p>Our <a href="/privacy_policy/">Privacy Policy</a> explains exactly what we collect and why.</p>`,
       },
     ],
