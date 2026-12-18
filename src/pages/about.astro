@@ -1,48 +1,91 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
 import { about, principles } from '../data/product';
+import aboutScript from '../scripts/about.js?raw';
+import MeetingCarousel from '../components/MeetingCarousel.astro';
 // Copy from the original lockstep.uk site. Founder story written by Andrew.
+// Layout revamped 2026-12-18 (premium, animated, like How it works but with its own opening); the wording is unchanged,
+// except "freely" added to the end of the second story paragraph (Andrew, 2026-12-18).
+
+const [intro, ...approach] = about.paragraphs;
+const title = ['What', 'is', 'Lockstep'];
 ---
 
 <BaseLayout
   title="About"
   description="Lockstep is designed for people who want to stay in control of gambling without being told what that control must look like."
 >
-  <PageHero eyebrow="About Lockstep" title="What is Lockstep">
-    {about.paragraphs.map((text) => <p>{text}</p>)}
-  </PageHero>
+  <!-- Opening: full-width green. The page pins here while you scroll through four
+       "slides": the title with the first paragraph, then each paragraph after it.
+       The new text zooms in from the distance while the old text grows past you and
+       fades. After the last one the green scrolls away to the principles.
+       Without scroll-linked animation support (or with reduced motion), the
+       paragraphs simply sit one after another on the green. -->
+  <section class="talk" aria-labelledby="about-title">
+    <div class="talk__pin">
+      <i class="talk__light talk__light--a" aria-hidden="true"></i>
+      <i class="talk__light talk__light--b" aria-hidden="true"></i>
+      <div class="talk__slide talk__slide--first">
+        <div class="container">
+          <h1 id="about-title" class="talk__title">
+            {title.map((word, i) => (
+              <><span class="word"><span style={`--i: ${i}`}>{word}</span></span>{' '}</>
+            ))}
+          </h1>
+          <p class="talk__lead">{intro}</p>
+        </div>
+      </div>
+      {approach.map((text, i) => (
+        <div class:list={['talk__slide', `talk__slide--${i + 2}`, i === approach.length - 1 && 'talk__slide--last']}>
+          <div class:list={['container', text.includes('meetings') && 'talk__pair']}>
+            <p class="talk__big">{text}</p>
+            {text.includes('meetings') && <MeetingCarousel />}
+          </div>
+        </div>
+      ))}
+    </div>
+    <!-- One swipe moves one slide (approved by Andrew, 2026-12-18) -->
+    <script is:inline set:html={aboutScript} />
+  </section>
 
-  <section class="section section--surface" id="philosophy" aria-labelledby="principles-heading">
+  <!-- Principles: full-width cards that stack on top of each other as you scroll -->
+  <section class="section principles" id="philosophy" aria-labelledby="principles-heading">
     <div class="container">
-      <div class="stack reveal principles-head">
+      <div class="stack principles__head reveal">
         <h2 id="principles-heading">Philosophy &amp; principles</h2>
         <p class="lead">
           Lockstep is built around a small set of principles that guide every design decision.
           They keep us focused on what matters most: real support, real progress, and real choice.
         </p>
       </div>
-      <ol class="principles">
+      <ol class="cards">
         {principles.map((item, i) => (
-          <li class="principle reveal">
-            <span class="principle__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{item.title}</h3>
-            <p class="principle__text">{item.text}</p>
-            <p>{item.detail}</p>
+          <li class="pcard" style={`--n: ${i + 1}`}>
+            <div class="pcard__inner reveal">
+              <span class="pcard__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div class="pcard__body">
+                <h3>{item.title}</h3>
+                <p class="pcard__lead">{item.text}</p>
+                <p>{item.detail}</p>
+              </div>
+            </div>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="founder-heading">
-    <div class="container reveal">
-      <div class="stack founder-head">
+  <!-- Founder: name and a line from the story stay beside the story as it scrolls -->
+  <section class="section section--dark founder" aria-labelledby="founder-heading">
+    <div class="container founder__grid">
+      <div class="founder__aside reveal">
         <h2 id="founder-heading">Meet the founder</h2>
-        <p><strong>Andrew Brink</strong>, Founder</p>
+        <p class="founder__name"><strong>Andrew Brink</strong>, Founder</p>
+        <!-- A line repeated from the story below, so hidden from screen readers -->
+        <p class="founder__quote" aria-hidden="true">“Lockstep is the support I wish I’d had back then.”</p>
       </div>
-      <div class="founder-story">
-        <p>
+      <div class="founder__story">
+        <p class="reveal">
           Like many students, I started gambling casually at university. It began with the
           occasional sports bet among friends or a late trip to the casino after a night out, but
           over time I noticed it was taking up more of my money, time and headspace than I
@@ -51,7 +94,7 @@ import { about, principles } from '../data/product';
           approach and asked for a commitment I wasn't ready to make: to see myself as someone in
           crisis and to never gamble again.
         </p>
-        <p>
+        <p class="reveal">
           At 19, I attended a virtual Gamblers Anonymous meeting and left feeling more out of
           place than when I arrived. The stories I heard were worlds away from my own; many of
           the people there had spent decades in recovery, and their experiences bore little
@@ -59,9 +102,9 @@ import { about, principles } from '../data/product';
           saying I had a gambling problem after losing £200 felt almost dishonest, and being told
           that the only answer was to stop altogether felt like an enormous leap. What I needed
           wasn't a dramatic intervention but something relevant, private and practical, along
-          with people in similar circumstances I could talk to.
+          with people in similar circumstances I could talk to freely.
         </p>
-        <p>
+        <p class="reveal">
           Lockstep is the support I wish I'd had back then: free, private and judgement-free,
           meeting you wherever you are. Rather than prescribing a single path, it lets you decide
           what control looks like for you, offering practical tools, genuine alternatives and a
@@ -74,69 +117,425 @@ import { about, principles } from '../data/product';
 </BaseLayout>
 
 <style>
-  .principles-head {
-    margin-bottom: var(--space-lg);
+  /* ---------- Opening ---------- */
+  .talk {
+    position: relative;
+    background: var(--color-green);
+    color: var(--color-on-dark-muted);
   }
 
-  .principles {
+  .talk__pin {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
     display: grid;
-    gap: var(--space-md);
+    gap: var(--space-2xl);
+    padding-block: var(--space-2xl) var(--space-3xl);
+  }
+
+  /* Two soft pools of light in the brand colours, drifting slowly */
+  .talk__light {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+  }
+
+  .talk__light--a {
+    top: -20%;
+    right: -10%;
+    width: 70vmax;
+    height: 70vmax;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--color-emerald) 90%, transparent), transparent);
+  }
+
+  .talk__light--b {
+    bottom: -35%;
+    left: -15%;
+    width: 55vmax;
+    height: 55vmax;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--color-sage-strong) 22%, transparent), transparent);
+  }
+
+  .talk__title {
+    color: var(--color-cream);
+    font-size: clamp(3rem, 1rem + 9vw, 9.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+
+  /* Each word sits in its own window, so it can slide up from behind a line */
+  .word {
+    display: inline-block;
+    overflow: clip;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+    vertical-align: top;
+  }
+
+  .word > span {
+    display: inline-block;
+  }
+
+  .talk__lead {
+    max-width: 38ch;
+    margin-top: var(--space-lg);
+    color: var(--color-cream);
+    font-size: var(--text-xl);
+    line-height: 1.45;
+  }
+
+  .talk__big {
+    max-width: 24ch;
+    color: var(--color-cream);
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3.75rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  /* The meetings paragraph, with the rotating meeting cards beside it */
+  .talk__pair {
+    display: grid;
+    gap: var(--space-lg);
+    align-items: center;
+  }
+
+  @media (min-width: 56rem) {
+    .talk__pair {
+      grid-template-columns: 1.1fr 1fr;
+      gap: var(--space-2xl);
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .talk__pin {
+      padding-block: var(--space-3xl);
+    }
+  }
+
+  /* ---------- Principles ---------- */
+  .principles__head {
+    max-width: 44rem;
+    margin-bottom: var(--space-xl);
+  }
+
+  .cards {
+    display: grid;
+    gap: var(--space-sm);
     padding: 0;
     list-style: none;
   }
 
-  @media (min-width: 48rem) {
-    .principles {
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--space-lg) var(--space-xl);
-    }
-  }
-
-  .principle {
+  .pcard {
     max-width: none;
-    padding-top: var(--space-sm);
-    border-top: 2px solid var(--color-green);
   }
 
-  .principle__num {
-    display: block;
-    margin-bottom: var(--space-2xs);
+  .pcard__inner {
+    display: grid;
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-md);
+    border-radius: var(--radius-xl);
+    background: var(--color-green);
+    color: var(--color-on-dark-muted);
+    box-shadow: 0 -1px 0 color-mix(in srgb, var(--color-cream) 20%, transparent), 0 24px 48px -28px rgb(30 61 54 / 0.45);
+  }
+
+  .pcard:nth-child(2) .pcard__inner {
+    background: var(--color-emerald);
+    color: var(--color-on-emerald-muted);
+  }
+
+  .pcard:nth-child(3) .pcard__inner {
+    background: var(--color-sage-strong);
+    color: var(--color-text);
+  }
+
+  .pcard:nth-child(4) .pcard__inner {
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: inset 0 0 0 1px var(--color-border), 0 24px 48px -28px rgb(30 61 54 / 0.35);
+  }
+
+  .pcard:nth-child(-n + 2) :is(h3, .pcard__num, .pcard__lead) {
+    color: var(--color-cream);
+  }
+
+  .pcard__num {
     color: var(--color-emerald);
     font-family: var(--font-heading);
-    font-size: var(--text-2xl);
-    font-weight: 600;
+    font-size: clamp(3rem, 2rem + 5vw, 6rem);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
     font-variant-numeric: tabular-nums;
   }
 
-  .principle p {
-    margin-top: var(--space-2xs);
+  .pcard h3 {
+    font-size: var(--text-2xl);
   }
 
-  .founder-head {
-    padding-bottom: var(--space-md);
-    margin-bottom: var(--space-md);
-    border-bottom: 2px solid var(--color-green);
+  .pcard__body p {
+    max-width: 52ch;
+    margin-top: var(--space-xs);
   }
 
-  .founder-story p {
-    max-width: none;
+  .pcard__lead {
+    color: var(--color-green);
+    font-size: var(--text-lg);
+    font-weight: 600;
   }
 
-  .founder-story p + p {
-    margin-top: var(--space-sm);
-  }
-
-  /* Wider screens: the story reads in two newspaper-style columns */
   @media (min-width: 48rem) {
-    .founder-story {
-      columns: 2;
-      column-gap: var(--space-xl);
-      column-rule: 1px solid var(--color-border);
+    .cards {
+      gap: var(--space-md);
+    }
+
+    .pcard__inner {
+      grid-template-columns: minmax(10rem, 1fr) 2fr;
+      align-items: start;
+      min-height: 22rem;
+      padding: var(--space-xl);
+    }
+
+    .pcard h3 {
+      font-size: var(--text-3xl);
     }
   }
 
-  .principle__text {
-    color: var(--color-green);
-    font-weight: 600;
+  /* ---------- Founder ---------- */
+  .founder__grid {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .founder__name {
+    margin-top: var(--space-2xs);
+    color: var(--color-cream);
+  }
+
+  .founder__quote {
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: 1px solid color-mix(in srgb, var(--color-cream) 25%, transparent);
+    color: var(--color-cream);
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .founder__story p {
+    max-width: 62ch;
+    font-size: var(--text-lg);
+    line-height: 1.65;
+  }
+
+  .founder__story p + p {
+    margin-top: var(--space-md);
+  }
+
+  /* The story opens with a large first letter, like a magazine feature */
+  .founder__story p:first-child::first-letter {
+    float: left;
+    margin: 0.08em 0.12em 0 0;
+    color: var(--color-cream);
+    font-family: var(--font-heading);
+    font-size: 3.6em;
+    font-weight: 500;
+    line-height: 0.8;
+  }
+
+  @media (min-width: 56rem) {
+    .founder {
+      padding-block: var(--space-3xl);
+    }
+
+    .founder__grid {
+      grid-template-columns: 1fr 1.6fr;
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    .founder__aside {
+      position: sticky;
+      top: var(--space-xl);
+    }
+  }
+
+  /* ---------- Motion ---------- */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    /* The title's words slide up from behind their line, then the paragraph lifts in */
+    .word > span {
+      animation: word-up 1000ms cubic-bezier(0.22, 1, 0.36, 1) calc(150ms + var(--i) * 110ms) backwards;
+    }
+
+    .talk__lead {
+      animation: lift-in 1000ms var(--ease-out) 600ms backwards;
+    }
+
+    .talk__light--a {
+      animation: drift-a 18s ease-in-out infinite alternate;
+    }
+
+    .talk__light--b {
+      animation: drift-b 22s ease-in-out infinite alternate;
+    }
+
+    /* The scroll-through: the section is four screens of scrolling tall and the
+       green screen stays pinned while you go through it. Its progress (0% when
+       its top meets the top of the screen, 100% when its bottom meets the
+       bottom) runs the slides: each change takes 20%, with a pause on each
+       slide in between so it can be read. */
+    @supports (animation-timeline: view()) {
+      .talk {
+        height: calc(100svh + 300svh);
+        view-timeline: --talk block;
+      }
+
+      .talk__pin {
+        position: sticky;
+        top: 0;
+        display: grid;
+        height: 100svh;
+        padding: 0;
+      }
+
+      /* Slides stack in the same spot, centred on the screen */
+      .talk__slide {
+        grid-area: 1 / 1;
+        align-self: center;
+        transform-origin: 50% 45%;
+        animation-timeline: --talk;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+      }
+
+      .talk__slide--first {
+        animation-name: zoom-past;
+        animation-range: contain 10% contain 30%;
+      }
+
+      .talk__slide:not(.talk__slide--first, .talk__slide--last) {
+        animation-name: zoom-through;
+      }
+
+      .talk__slide--2 { animation-range: contain 10% contain 60%; }
+      .talk__slide--3 { animation-range: contain 40% contain 90%; }
+
+      .talk__slide--last {
+        animation-name: zoom-in;
+        animation-range: contain 70% contain 90%;
+      }
+
+      /* With the swipe script (about.js), the slides change on a timer instead of
+         following the scroll, so every change plays at the same unhurried pace
+         however fast the swipe. The script marks the slide showing .is-current and
+         the ones before it .is-past. */
+      :global(html.talk-timed) .talk__slide {
+        animation: none;
+        opacity: 0;
+        transform: scale(0.55);
+        transition:
+          transform 0.85s cubic-bezier(0.65, 0, 0.35, 1),
+          opacity 0.35s ease;
+      }
+
+      :global(html.talk-timed) .talk__slide.is-past {
+        transform: scale(2.2);
+      }
+
+      /* The new text fades in once the old has mostly gone */
+      :global(html.talk-timed) .talk__slide.is-current {
+        opacity: 1;
+        transform: none;
+        transition:
+          transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.5s ease 0.2s;
+      }
+    }
+  }
+
+  /* The cards stack only where one fits comfortably on screen, so nothing is
+     ever covered before it can be read. Each card pins a little lower than the
+     one before, and the card underneath eases back as the next arrives. */
+  @media (min-width: 48rem) and (min-height: 40rem) {
+    .cards {
+      gap: var(--space-xl);
+      padding-bottom: var(--space-lg);
+    }
+
+    .pcard {
+      position: sticky;
+      top: calc(var(--space-xl) + (var(--n) - 1) * var(--space-md));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        .cards {
+          timeline-scope: --pcard-2, --pcard-3, --pcard-4;
+        }
+
+        .pcard:nth-child(2) { view-timeline: --pcard-2 block; }
+        .pcard:nth-child(3) { view-timeline: --pcard-3 block; }
+        .pcard:nth-child(4) { view-timeline: --pcard-4 block; }
+
+        /* Recede on the outer card so the inner card's reveal still runs */
+        .pcard:not(:last-child) {
+          transform-origin: 50% 0;
+          animation: recede linear both;
+          animation-range: entry 0% entry 100%;
+        }
+
+        .pcard:nth-child(1) { animation-timeline: --pcard-2; }
+        .pcard:nth-child(2) { animation-timeline: --pcard-3; }
+        .pcard:nth-child(3) { animation-timeline: --pcard-4; }
+      }
+    }
+  }
+
+  @keyframes word-up {
+    from { transform: translateY(105%); }
+  }
+
+  @keyframes lift-in {
+    from { opacity: 0; transform: translateY(1.25rem); }
+  }
+
+  @keyframes drift-a {
+    to { transform: translate(-12%, 10%) scale(1.15); }
+  }
+
+  @keyframes drift-b {
+    to { transform: translate(14%, -8%) scale(1.1); }
+  }
+
+  /* Old text grows past you and fades; new text comes in from the distance.
+     The old has mostly gone before the new appears, so the two barely overlap. */
+  @keyframes zoom-past {
+    55% { opacity: 0; }
+    to { opacity: 0; transform: scale(2.2); }
+  }
+
+  @keyframes zoom-in {
+    from { opacity: 0; transform: scale(0.55); }
+    35% { opacity: 0; }
+  }
+
+  /* In over the first 40% of its range, held, then out over the last 40% */
+  @keyframes zoom-through {
+    0% { opacity: 0; transform: scale(0.55); }
+    14% { opacity: 0; }
+    40%, 60% { opacity: 1; transform: none; }
+    82% { opacity: 0; }
+    100% { opacity: 0; transform: scale(2.2); }
+  }
+
+  @keyframes recede {
+    to { transform: scale(0.94); }
   }
 </style>
