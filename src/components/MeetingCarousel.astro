@@ -1,0 +1,176 @@
+---
+// A slowly rotating stack of example meeting cards, drawn in HTML and CSS (no images,
+// no script). Used beside the meetings paragraph on the About page. Decorative only:
+// the paragraph next to it says what it shows, so this is aria-hidden.
+// TODO: Andrew to approve the example meeting details on these cards (added 2026-12-18).
+const meetings = [
+  { day: 'Tue', date: '16', title: 'Weekly check-in', where: 'Online · 19:00', match: 94, going: 8 },
+  { day: 'Wed', date: '17', title: 'Students’ support circle', where: 'Online · 18:30', match: 91, going: 12 },
+  { day: 'Sat', date: '20', title: 'Walk and talk', where: 'In person · 10:00', match: 87, going: 6 },
+  { day: 'Thu', date: '18', title: 'Evening support group', where: 'Online · 20:00', match: 78, going: 10 },
+];
+const count = meetings.length;
+---
+
+<div class="carousel" aria-hidden="true" style={`--count: ${count}`}>
+  {meetings.map((m, k) => (
+    // Card 0 starts in front, card 1 just below it, the last just above
+    <div class="meet" style={`--phase: ${((count + 1 - k) % count) / count}`}>
+      <span class="meet__date"><small>{m.day}</small><b>{m.date}</b></span>
+      <span class="meet__main">
+        <b>{m.title}</b>
+        <small>{m.where}</small>
+        <span class="meet__faces"><i></i><i></i><i></i><em>{m.going} going</em></span>
+      </span>
+      <span class="meet__match"><b>{m.match}%</b><small>relevant</small></span>
+    </div>
+  ))}
+</div>
+
+<style>
+  .carousel {
+    --cycle: 12s;
+    /* The cards above and below the front one are dimmed with a solid, muted
+       background rather than see-through, so their text keeps enough contrast */
+    --peek: color-mix(in srgb, var(--color-cream) 72%, var(--color-green));
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 24rem;
+    height: 17rem;
+    margin-inline: auto;
+  }
+
+  /* Larger screens: the whole set a little bigger */
+  @media (min-width: 56rem) {
+    .carousel {
+      height: 22rem;
+      scale: 1.2;
+    }
+  }
+
+  .meet {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    width: 100%;
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    color: var(--color-text);
+    box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.45);
+    font-size: 0.9rem;
+    line-height: 1.3;
+    /* Without motion: the front card, with the next peeking below and the last above */
+    opacity: 0;
+  }
+
+  .meet:nth-child(1) { opacity: 1; z-index: 2; }
+  .meet:nth-child(2) { opacity: 1; background: var(--peek); transform: translateY(92%) scale(0.88); }
+  .meet:last-child { opacity: 1; background: var(--peek); transform: translateY(-92%) scale(0.88); }
+
+  .meet__date {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.1rem;
+    height: 3.3rem;
+    border-radius: var(--radius-md);
+    background: var(--color-sage-strong);
+    color: var(--color-green);
+    line-height: 1.1;
+  }
+
+  .meet__date small {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .meet__date b {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .meet__main {
+    display: grid;
+    flex: 1;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .meet__main b {
+    color: var(--color-green);
+    font-size: 1rem;
+  }
+
+  .meet__main small {
+    font-size: 0.8rem;
+  }
+
+  .meet__faces {
+    display: flex;
+    align-items: center;
+    margin-top: 0.3rem;
+  }
+
+  .meet__faces i {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: -0.35rem;
+    border: 2px solid var(--color-white);
+    border-radius: 50%;
+    background: var(--color-emerald);
+  }
+
+  .meet__faces i:nth-child(2) { background: var(--color-sage-strong); }
+  .meet__faces i:nth-child(3) { background: var(--color-green); }
+
+  .meet__faces em {
+    margin-left: 0.7rem;
+    font-size: 0.75rem;
+    font-style: normal;
+  }
+
+  .meet__match {
+    display: grid;
+    flex: none;
+    justify-items: center;
+    padding: 0.45rem 0.6rem;
+    border-radius: var(--radius-md);
+    background: var(--color-green);
+    color: var(--color-cream);
+    line-height: 1.1;
+  }
+
+  .meet__match b {
+    font-size: 1rem;
+  }
+
+  .meet__match small {
+    font-size: 0.65rem;
+  }
+
+  /* Each card takes its turn at the front: it rises from below, holds, moves up
+     to peek above, then fades away and comes round to the bottom again */
+  @media (prefers-reduced-motion: no-preference) {
+    .meet {
+      opacity: 0;
+      animation: turn var(--cycle) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+      animation-delay: calc(var(--phase) * var(--cycle) * -1);
+    }
+  }
+
+  @keyframes turn {
+    0%, 20% { opacity: 1; background: var(--peek); transform: translateY(92%) scale(0.88); z-index: 1; }
+    25%, 45% { opacity: 1; background: var(--color-white); transform: none; z-index: 2; }
+    50%, 70% { opacity: 1; background: var(--peek); transform: translateY(-92%) scale(0.88); z-index: 1; }
+    75% { opacity: 0; background: var(--peek); transform: translateY(-150%) scale(0.76); z-index: 0; }
+    76%, 95% { opacity: 0; background: var(--peek); transform: translateY(150%) scale(0.76); z-index: 0; }
+    100% { opacity: 1; background: var(--peek); transform: translateY(92%) scale(0.88); z-index: 1; }
+  }
+</style>
