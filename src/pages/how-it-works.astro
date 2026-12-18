@@ -1,8 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
 import Staircase from '../components/Staircase.astro';
-import { chromeExtension, ethics, features, steps } from '../data/product';
+import FeatureDemo from '../components/FeatureDemo.astro';
+import openingScript from '../scripts/opening.js?raw';
+import { chromeExtension, ethics, featureGroups, features, steps } from '../data/product';
+
+// The three scenes in "Inside the app": each has a title, a list of features and a demo for each.
+const scenes = [
+  ...featureGroups.map((group) => ({
+    id: group.id,
+    title: group.title,
+    items: features.cards.filter((card) => card.group === group.id).map((card) => ({ title: card.title, text: card.text, demo: card.demo })),
+  })),
+  { id: 'more', title: 'Also in the app', items: features.more.map((item) => ({ title: undefined, text: item.text, demo: item.demo })) },
+];
 // Search description: "reduce gambling" added for search engines (approved by Andrew, 2026-10-11).
 ---
 
@@ -10,44 +21,85 @@ import { chromeExtension, ethics, features, steps } from '../data/product';
   title="How it works"
   description="How Lockstep helps you reduce gambling: interrupt urges, grow daily, connect with others and keep your progress going."
 >
-  <PageHero title="How Lockstep works">
-    <p>
-      Lockstep helps you navigate different situations, with practical support that goes beyond
-      high-risk moments.
-    </p>
-  </PageHero>
-
-  <section class="section section--surface" aria-labelledby="steps-heading">
-    <div class="container stack-lg">
-      <h2 id="steps-heading" class="reveal">Four steps, at your own pace</h2>
-      <Staircase steps={steps} />
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="tools-heading">
-    <div class="container stack-lg">
-      <h2 id="tools-heading" class="reveal">Inside the app</h2>
-      <!-- Screenshots left out for now. To add them later, put the images in
-           src/assets/images/, add an image to each card in src/data/product.ts and
-           show it with <Figure src={...} alt="..."> above the <h3>. -->
-      <div class="grid grid--2">
-        {features.cards.map((card) => (
-          <article class="card stack reveal">
-            <h3>{card.title}</h3>
-            <p>{card.text}</p>
-          </article>
-        ))}
+  <!-- Opening, Revolut-style: a phone sits under the title; scrolling down it grows to
+       fill the screen and the four steps rise inside it. Scroll snapping settles on
+       either the first screen or the steps, never halfway. CSS only; without support
+       (or with reduced motion) it is a plain hero then the steps. -->
+  <section class="opening" aria-labelledby="opening-title">
+    <i class="opening__top" aria-hidden="true"></i>
+    <div class="opening__pin">
+      <div class="opening__head container">
+        <h1 id="opening-title" class="enter" style="--i: 1">How Lockstep works</h1>
+        <p class="enter" style="--i: 2">
+          Lockstep helps you navigate different situations, with practical support that goes beyond
+          high-risk moments.
+        </p>
       </div>
-      <div class="stack reveal">
-        <h3 id="more-heading">Also in the app</h3>
-        <ul class="feature-list" aria-labelledby="more-heading">
-          {features.more.map((item) => <li>{item}</li>)}
-        </ul>
+      <div class="opening__device" aria-hidden="true">
+        <div class="opening__phone"></div>
+        <div class="opening__ui">
+          <i class="opening__island"></i>
+          <div class="opening__mini">
+            {steps.map((_, i) => (
+              <i style={`--n: ${i + 1}`}><b>{String(i + 1).padStart(2, '0')}</b></i>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
+    <div class="opening__steps">
+      <div class="container stack-lg">
+        <h2 id="steps-heading">Four steps, at your own pace</h2>
+        <Staircase steps={steps} />
+      </div>
+    </div>
+    <!-- One swipe, one stop (approved by Andrew, 2026-12-18): src/scripts/opening.js -->
+    <script is:inline set:html={openingScript} />
   </section>
 
-  <section class="section section--surface" aria-labelledby="extension-heading">
+  <section class="section tools" aria-labelledby="tools-heading">
+    <!-- Three full-screen scenes. Where a scene fits on screen it sticks under the header
+         and the next slides up over it as you scroll (CSS sticky + scroll-driven
+         animation, no script). Beside each list, a demo of each feature takes its turn;
+         hovering a feature shows its demo. -->
+    <h2 id="tools-heading" class="visually-hidden">Inside the app</h2>
+    <div class="scenes">
+      <!-- Where the second and third cards would be if they didn't stick: the scroll
+           animations between cards measure from these, not from the cards themselves,
+           since a card peeking at the bottom would otherwise count as arriving -->
+      <i class="scenes__mark scenes__mark--2" aria-hidden="true"></i>
+      <i class="scenes__mark scenes__mark--3" aria-hidden="true"></i>
+      {scenes.map((scene) => (
+        <div class:list={['scene', `scene--${scene.id}`]} role="group" aria-labelledby={`group-${scene.id}`}>
+          <div class="scene__inner container">
+            <div class="scene__head">
+              <h3 id={`group-${scene.id}`} class="scene__title">{scene.title}</h3>
+            </div>
+            <ul class:list={['scene__list', { 'scene__list--compact': !scene.items[0].title }]} role="list" style={`--n: ${scene.items.length}`}>
+              {scene.items.map((item, k) => (
+                <li class="feat" data-k={k} style={`--k: ${k}`}>
+                  <div class="feat__body">
+                    {item.title && <h4>{item.title}</h4>}
+                    <p>{item.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div class="scene__side">
+              <div class="stage" style={`--n: ${scene.items.length}`}>
+                {scene.items.map((item, k) => (
+                  <div class="stage__slide" data-k={k} style={`--k: ${k}`}>
+                    <FeatureDemo kind={item.demo} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="section section--surface snap-stop" aria-labelledby="extension-heading">
     <div class="container stack reveal">
       <div>
         <p class="kicker">Chrome extension</p>
@@ -58,7 +110,7 @@ import { chromeExtension, ethics, features, steps } from '../data/product';
     </div>
   </section>
 
-  <section class="section section--dark" aria-labelledby="ethics-heading">
+  <section class="section section--dark snap-stop" aria-labelledby="ethics-heading">
     <div class="container stack-lg">
       <div class="stack reveal">
         <h2 id="ethics-heading">Ethics &amp; transparency</h2>
@@ -83,35 +135,727 @@ import { chromeExtension, ethics, features, steps } from '../data/product';
 </BaseLayout>
 
 <style>
-  .feature-list {
-    display: grid;
-    gap: var(--space-xs) var(--space-lg);
-    padding: 0;
-    list-style: none;
+  /* Opening, Revolut-style: a white phone under the title. Scroll down and it grows,
+     keeping its phone shape, until it covers the screen; the four steps then rise on
+     the white. Snapping means the page only ever rests on the first screen or the steps. */
+  .opening {
+    --phone-w: min(19rem, 74vw);
+    --phone-top: 50svh;
+    /* How far the page scrolls between the two screens (the scroll-linked version
+       needs room; the timed version below only needs a nudge) */
+    --travel: 36svh;
+    --grow: 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+    --steps-pad: clamp(var(--space-lg), 8svh, var(--space-2xl));
+    /* The grown white card sits this far inside the screen, like the scenes below */
+    --card-m: var(--space-2xs);
+    position: relative;
   }
-
   @media (min-width: 48rem) {
-    .feature-list {
-      grid-template-columns: repeat(2, 1fr);
+    .opening {
+      --phone-w: 20rem;
+      --phone-top: 44svh;
+      --travel: 50svh;
+    }
+  }
+  @media (min-width: 64rem) {
+    .opening {
+      --card-m: var(--space-sm);
+    }
+  }
+  .opening__head {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-md);
+    padding-block: var(--space-2xl) var(--space-xl);
+    text-align: center;
+  }
+  .opening__head h1 {
+    max-width: 14ch;
+    font-size: var(--text-4xl);
+    line-height: 1.02;
+  }
+  @media (min-width: 48rem) {
+    .opening__head h1 {
+      max-width: none;
+    }
+  }
+  .opening__head p {
+    max-width: 44ch;
+    font-size: var(--text-lg);
+  }
+  /* Without the animation: a plain hero, then the steps on white */
+  .opening__device {
+    display: none;
+  }
+  .opening__steps {
+    padding-block: var(--space-2xl);
+    background: var(--color-white);
+  }
+  @media (min-width: 64rem) {
+    .opening__steps {
+      padding-block: var(--space-3xl);
     }
   }
 
-  .feature-list li {
-    position: relative;
-    padding-left: 1.75em;
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      /* The title and phone stay put while the steps come in over them */
+      .opening__pin {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        overflow: hidden;
+      }
+      .opening__head {
+        position: relative;
+        padding-block: var(--space-lg) 0;
+      }
+      @media (min-width: 48rem) {
+        .opening__head {
+          padding-top: var(--space-xl);
+        }
+      }
+      .opening__device {
+        display: block;
+        position: absolute;
+        inset: 0;
+      }
+      /* The phone: one white device with a green body, which grows into a white card */
+      .opening__phone {
+        position: absolute;
+        left: 50%;
+        top: calc(var(--phone-top) + var(--phone-w) * 1.05);
+        width: var(--phone-w);
+        height: calc(var(--phone-w) * 2.1);
+        translate: -50% -50%;
+        border: 0.6rem solid var(--color-green);
+        border-radius: 3rem;
+        background: var(--color-white);
+      }
+      /* What's on the phone: a small staircase */
+      .opening__ui {
+        position: absolute;
+        top: var(--phone-top);
+        left: 50%;
+        display: grid;
+        justify-items: center;
+        gap: var(--space-md);
+        width: var(--phone-w);
+        padding: var(--space-md) var(--space-lg);
+        translate: -50% 0;
+        transform-origin: 50% 0;
+      }
+      .opening__island {
+        width: 32%;
+        height: 1.6rem;
+        border-radius: var(--radius-pill);
+        background: var(--color-green);
+      }
+      .opening__mini {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        align-items: end;
+        width: 100%;
+        height: 13rem;
+        margin-top: var(--space-lg);
+      }
+      .opening__mini i {
+        display: grid;
+        place-items: start center;
+        height: calc(var(--n) * 25%);
+        padding-top: var(--space-2xs);
+        border-top-left-radius: var(--radius-md);
+        background: var(--color-green);
+        color: var(--color-cream);
+        font-family: var(--font-heading);
+        font-style: normal;
+        font-size: 0.875rem;
+        font-weight: 600;
+        transform-origin: 50% 100%;
+        animation: mini-rise 900ms var(--ease-out) backwards;
+        animation-delay: calc(400ms + var(--n) * 140ms);
+      }
+      .opening__mini i:nth-child(even) {
+        background: var(--color-emerald);
+      }
+      .opening__mini i:first-child {
+        border-bottom-left-radius: var(--radius-md);
+      }
+      .opening__mini i:last-child {
+        border-top-right-radius: var(--radius-md);
+      }
+      .opening__mini b {
+        font-weight: inherit;
+      }
+      /* Strict snapping, so each swipe, however hard, moves one stop: top, steps,
+         "Inside the app", the extension, ethics, the footer. Anything taller than the
+         screen ("Inside the app") still scrolls freely inside. The menu bar hides on
+         the way down, so the page's usual room for it is dropped here. */
+      :global(html:has(.opening)) {
+        scroll-snap-type: y mandatory;
+        scroll-padding-top: 0;
+      }
+      .tools,
+      .snap-stop {
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      :global(html:has(.opening) .site-footer) {
+        scroll-snap-align: end;
+      }
+      /* The top of the page as a stop: a small marker (a snap area taller than the
+         screen would let the page rest anywhere inside it), whose scroll margin is
+         bigger than the menu bar so it lands on the very top */
+      .opening__top {
+        position: absolute;
+        top: 0;
+        width: 1px;
+        height: 1px;
+        scroll-snap-align: start;
+        scroll-margin-top: 10rem;
+      }
+      /* The steps fill one screen on the white of the grown phone, in the upper part
+         of it. They overlap the pinned screen and come in once the phone has grown. */
+      .opening__steps {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        align-content: start;
+        min-height: 100svh;
+        margin-top: calc(var(--travel) - 100svh);
+        padding-block: var(--steps-pad) var(--space-xl);
+        background: none;
+        scroll-snap-align: start;
+        /* However hard the swipe, it stops here rather than running on past */
+        scroll-snap-stop: always;
+      }
+
+      /* Scroll-linked version (if the script below is not running) */
+      .opening__head {
+        animation: opening-head linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 calc(var(--travel) * 0.36);
+      }
+      .opening__phone {
+        animation: opening-phone linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 calc(var(--travel) * 0.64);
+      }
+      .opening__ui {
+        animation: opening-ui linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 calc(var(--travel) * 0.4);
+      }
+      .opening__steps > .container {
+        animation: opening-steps linear both;
+        animation-timeline: scroll(root);
+        animation-range: calc(var(--travel) * 0.38) var(--travel);
+      }
+
+      /* Timed version, run by src/scripts/opening.js: it adds .opening-timed to <html>,
+         then .opening-open the moment a swipe heads for the steps (and takes it off the
+         moment one heads back), so the opening plays at its own pace however fast the
+         swipe, with no scrolling of the card first. The page itself only moves the
+         height of the menu bar between the two screens. Without the script, the
+         scroll-linked version above runs instead. */
+      :global(html.opening-timed) .opening {
+        --travel: 0px;
+      }
+      :global(html.opening-timed) .opening__head,
+      :global(html.opening-timed) .opening__phone,
+      :global(html.opening-timed) .opening__ui,
+      :global(html.opening-timed) .opening__steps > .container {
+        animation: none;
+      }
+      /* The real staircase starts out small inside the phone (so the small one is only
+         for the scroll-linked version) and grows into place with the white */
+      :global(html.opening-timed) .opening__mini {
+        display: none;
+      }
+      :global(html.opening-timed) .opening__steps :global(.stairs) {
+        /* How much smaller the staircase is inside the phone */
+        --s: calc((var(--phone-w) - 4rem) / (min(100vw, var(--container-max)) - 2 * var(--gutter)));
+        --sx: 0px;
+        transform-origin: 50% 0;
+        transform:
+          translate(var(--sx), calc(var(--phone-top) + 6rem - var(--travel) - var(--steps-pad) - 4rem))
+          scale(var(--s));
+        transition: transform var(--grow);
+      }
+      /* Where the steps are a list (narrower screens), the column of numbers is centred
+         in the phone */
+      @media (max-width: 55.99rem) {
+        :global(html.opening-timed) .opening__steps :global(.stairs) {
+          --s: 0.72;
+          --sx: calc((50vw - var(--gutter) - 2.4rem) * var(--s));
+        }
+      }
+      /* The staircase's own entrance for the words would show them inside the phone;
+         here they come in once the phone has grown instead */
+      :global(html.opening-timed.js-motion) .opening__steps :global(.stairs.is-visible .stair__text) {
+        animation: none;
+      }
+      :global(html.opening-timed) .opening__steps h2,
+      :global(html.opening-timed) .opening__steps :global(.stair__text) {
+        opacity: 0;
+        transform: translateY(0.75rem);
+        transition: opacity 0.2s ease-in, transform 0s linear 0.2s;
+      }
+      /* Closing: straight away. The phone's body comes back once it's phone-sized. */
+      :global(html.opening-timed) .opening__phone {
+        transition: width var(--grow), height var(--grow), top var(--grow), border-radius var(--grow), border-color 0.3s ease-out 0.6s;
+      }
+      :global(html.opening-timed) .opening__head {
+        transition: opacity 0.45s ease-out 0.45s, transform 0.6s var(--ease-out) 0.4s;
+      }
+      :global(html.opening-timed) .opening__ui {
+        transition: opacity 0.4s ease-out 0.3s, transform 0.6s var(--ease-out) 0.25s;
+      }
+      /* Opening */
+      :global(html.opening-timed.opening-open) .opening__head {
+        opacity: 0;
+        transform: translateY(-3rem) scale(0.96);
+        transition: opacity 0.35s ease-in, transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+      }
+      :global(html.opening-timed.opening-open) .opening__ui {
+        opacity: 0;
+        transform: translateY(-3rem) scale(1.1);
+        transition: opacity 0.3s ease-in, transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+      }
+      /* The body disappears at once; only the white grows, into a card just inside the
+         screen's edges */
+      :global(html.opening-timed.opening-open) .opening__phone {
+        width: calc(100% - 2 * var(--card-m));
+        height: calc(100% - 2 * var(--card-m));
+        top: 50%;
+        border-color: transparent;
+        border-radius: var(--radius-xl);
+        transition: width var(--grow), height var(--grow), top var(--grow), border-radius var(--grow), border-color 0.25s ease-out;
+      }
+      :global(html.opening-timed.opening-open) .opening__steps :global(.stairs) {
+        transform: none;
+      }
+      /* The menu bar steps aside while the card is open (keyboard focus brings it back) */
+      :global(html.opening-timed.opening-open .site-header:not(:focus-within)) {
+        transform: translateY(calc(-100% - 1.5rem));
+      }
+      /* Then the heading and each step's words come in, in turn */
+      :global(html.opening-timed.opening-open) .opening__steps h2,
+      :global(html.opening-timed.opening-open) .opening__steps :global(.stair__text) {
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.5s ease-out 0.65s, transform 0.6s var(--ease-out) 0.65s;
+      }
+      :global(html.opening-timed.opening-open) .opening__steps :global(.stair__text) {
+        transition-delay: calc(0.75s + (var(--n) - 1) * 0.09s);
+      }
+    }
+  }
+  @keyframes opening-steps {
+    from { opacity: 0; transform: translateY(40svh); }
+    40% { opacity: 1; }
+  }
+  @keyframes opening-head {
+    to { opacity: 0; transform: translateY(-3rem) scale(0.96); }
+  }
+  @keyframes opening-phone {
+    25%, to { border-color: transparent; }
+    to {
+      width: calc(100% - 2 * var(--card-m));
+      height: calc(100% - 2 * var(--card-m));
+      top: 50%;
+      border-radius: var(--radius-xl);
+    }
+  }
+  @keyframes opening-ui {
+    to { opacity: 0; transform: translateY(-4rem) scale(1.15); }
+  }
+  @keyframes mini-rise {
+    from { transform: scaleY(0); }
   }
 
-  /* Tick drawn in CSS, so screen readers just hear the list */
-  .feature-list li::before {
-    content: '';
+  /* "Inside the app": three full-screen scenes, Revolut-style. All three share one
+     layout: a big title, the list of features, and a stage beside them where a demo
+     of each feature takes its turn. Where a scene fits on screen it sticks to the top
+     and the next slides up over it while the one
+     underneath sinks back; where it doesn't, scenes scroll normally so nothing is
+     ever hidden. */
+  .tools {
+    --slot: 4s; /* how long each feature's demo shows */
+    --grow: 1.08; /* how much the feature being shown grows */
+    padding-top: var(--space-lg);
+  }
+  @media (min-width: 48rem) {
+    .tools {
+      --grow: 1.16;
+    }
+  }
+  .scenes {
+    display: grid;
+    gap: var(--space-sm);
+    padding-inline: var(--space-2xs);
+    timeline-scope: --scene-2, --scene-3;
+  }
+  /* Only used where the cards stack (below) */
+  .scenes__mark {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .scenes {
+      padding-inline: var(--space-sm);
+    }
+  }
+  .scene {
+    display: grid;
+    border-radius: var(--radius-xl);
+    overflow: clip;
+  }
+  .scene__inner {
+    display: grid;
+    grid-template-areas: 'head' 'side' 'list';
+    align-content: center;
+    gap: var(--space-lg);
+    padding-block: var(--space-xl);
+  }
+  @media (min-width: 48rem) {
+    .scene__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+      grid-template-areas: 'head side' 'list side';
+      grid-template-rows: auto 1fr;
+      column-gap: var(--space-xl);
+      align-items: start;
+    }
+  }
+  @media (min-width: 64rem) {
+    .scene__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+      column-gap: var(--space-2xl);
+      row-gap: var(--space-lg);
+      padding-block: var(--space-xl);
+    }
+  }
+  .scene__head {
+    grid-area: head;
+    display: grid;
+    gap: var(--space-xs);
+  }
+  .scene__list {
+    grid-area: list;
+  }
+  .scene__side {
+    grid-area: side;
+    display: grid;
+    gap: var(--space-md);
+    align-self: center;
+  }
+
+
+  .scene--own {
+    background: var(--color-sage-strong);
+  }
+  .scene--others {
+    background: var(--color-green);
+    color: var(--color-on-dark-muted);
+  }
+  .scene--more {
+    background: var(--color-emerald);
+    color: var(--color-on-emerald-muted);
+  }
+  :is(.scene--others, .scene--more) :is(h3, h4, a) {
+    color: var(--color-cream);
+  }
+  :is(.scene--others, .scene--more) :focus-visible {
+    outline-color: var(--color-cream);
+  }
+
+  .scene__title {
+    font-size: clamp(2.75rem, 1.4rem + 5vw, 6rem);
+    font-weight: 500;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+  }
+
+  /* The feature list: the same rhythm in every scene. A thin line above each feature
+     doubles as a progress bar while its demo is showing. */
+  .scene__list {
+    display: grid;
+    padding: 0;
+    list-style: none;
+  }
+  .feat {
+    position: relative;
+    display: grid;
+    gap: var(--space-3xs);
+    max-width: 40rem;
+    padding-block: var(--space-sm);
+    border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  }
+  .scene--own .feat {
+    border-color: color-mix(in srgb, var(--color-green) 22%, transparent);
+  }
+  .scene__list--compact .feat {
+    padding-block: var(--space-xs);
+  }
+  @media (min-width: 64rem) {
+    .scene__list--compact {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-lg);
+    }
+  }
+  /* Room above and below each feature for it to grow into without touching the lines */
+  @media (min-width: 64rem) {
+    .feat {
+      padding-block: var(--space-md);
+    }
+    .scene__list--compact .feat {
+      padding-block: var(--space-sm);
+    }
+  }
+  /* The feature whose demo is showing grows; the others stay at rest */
+  .feat__body {
+    display: grid;
+    gap: var(--space-3xs);
+    /* Leaves room to grow, so enlarged text never runs past the edge */
+    max-width: calc(100% / var(--grow));
+    transform-origin: left center;
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+  .feat h4 {
+    font-size: var(--text-xl);
+    font-weight: 500;
+  }
+  .feat p {
+    max-width: 52ch;
+  }
+  .scene__list--compact .feat p {
+    color: var(--color-cream);
+  }
+
+  /* The stage: one demo per feature, stacked; each takes its turn */
+  .stage {
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    max-width: 20rem;
+    aspect-ratio: 1;
+    justify-self: center;
+  }
+  /* The same large stage in every scene */
+  .stage {
+    max-width: 21rem;
+    aspect-ratio: 4 / 5;
+  }
+  @media (min-width: 48rem) {
+    .scene__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    }
+    .stage {
+      max-width: 24rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .scene__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    }
+    .stage {
+      max-width: 28rem;
+      aspect-ratio: 1;
+    }
+  }
+  .stage__slide {
     position: absolute;
-    left: 0.2em;
-    top: 0.35em;
-    width: 0.45em;
-    height: 0.8em;
-    border: solid var(--color-emerald);
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
+    inset: 0;
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.97);
+  }
+  .stage__slide[data-k="0"] {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .stage__slide,
+    .stage__slide[data-k="0"] {
+      opacity: 0;
+      animation: slot-3 calc(var(--n) * var(--slot)) ease-in-out infinite both;
+      animation-delay: calc(var(--k) * var(--slot));
+    }
+    .feat__body {
+      animation: grow-3 calc(var(--n) * var(--slot)) ease-in-out infinite both;
+      animation-delay: calc(var(--k) * var(--slot));
+    }
+    /* Smooth hand-overs when a feature is hovered, too */
+    .stage__slide {
+      transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+    }
+    .feat__body {
+      transition: transform 0.6s ease-in-out;
+    }
+    .scene--more .stage__slide { animation-name: slot-8; }
+    .scene--more .feat__body { animation-name: grow-8; }
+  }
+  /* Hovering a feature shows its demo and holds the rotation */
+  .scene:has(.feat:hover) .stage__slide {
+    animation: none;
+    opacity: 0;
+  }
+  .scene:has(.feat:hover) .feat__body {
+    animation: none;
+  }
+  @media (hover: hover) {
+    .feat {
+      cursor: default;
+    }
+  }
+  .scene:has(.feat[data-k="0"]:hover) .stage__slide[data-k="0"] { opacity: 1; transform: none; }
+  .scene .feat[data-k="0"]:hover .feat__body { transform: scale(var(--grow)); }
+  .scene:has(.feat[data-k="1"]:hover) .stage__slide[data-k="1"] { opacity: 1; transform: none; }
+  .scene .feat[data-k="1"]:hover .feat__body { transform: scale(var(--grow)); }
+  .scene:has(.feat[data-k="2"]:hover) .stage__slide[data-k="2"] { opacity: 1; transform: none; }
+  .scene .feat[data-k="2"]:hover .feat__body { transform: scale(var(--grow)); }
+  .scene:has(.feat[data-k="3"]:hover) .stage__slide[data-k="3"] { opacity: 1; transform: none; }
+  .scene .feat[data-k="3"]:hover .feat__body { transform: scale(var(--grow)); }
+  .scene:has(.feat[data-k="4"]:hover) .stage__slide[data-k="4"] { opacity: 1; transform: none; }
+  .scene .feat[data-k="4"]:hover .feat__body { transform: scale(var(--grow)); }
+  .scene:has(.feat[data-k="5"]:hover) .stage__slide[data-k="5"] { opacity: 1; transform: none; }
+  .scene .feat[data-k="5"]:hover .feat__body { transform: scale(var(--grow)); }
+  .scene:has(.feat[data-k="6"]:hover) .stage__slide[data-k="6"] { opacity: 1; transform: none; }
+  .scene .feat[data-k="6"]:hover .feat__body { transform: scale(var(--grow)); }
+  .scene:has(.feat[data-k="7"]:hover) .stage__slide[data-k="7"] { opacity: 1; transform: none; }
+  .scene .feat[data-k="7"]:hover .feat__body { transform: scale(var(--grow)); }
+
+  /* Each feature's turn: it eases in over the first fifth of its slot, and eases out
+     across the hand-over, overlapping the next one easing in, so the change is a
+     smooth cross-fade rather than a cut. */
+  @keyframes slot-3 {
+    0% { opacity: 0; transform: translateY(0.75rem) scale(0.97); }
+    6.667%, 31.667% { opacity: 1; transform: none; }
+    38.333%, 100% { opacity: 0; transform: translateY(-0.5rem) scale(0.98); }
+  }
+  @keyframes slot-8 {
+    0% { opacity: 0; transform: translateY(0.75rem) scale(0.97); }
+    2.5%, 11.875% { opacity: 1; transform: none; }
+    14.375%, 100% { opacity: 0; transform: translateY(-0.5rem) scale(0.98); }
+  }
+  @keyframes grow-3 {
+    0% { transform: none; }
+    6.667%, 31.667% { transform: scale(var(--grow)); }
+    38.333%, 100% { transform: none; }
+  }
+  @keyframes grow-8 {
+    0% { transform: none; }
+    2.5%, 11.875% { transform: scale(var(--grow)); }
+    14.375%, 100% { transform: none; }
+  }
+
+  /* Stacking: each scene sticks under the header, only where every scene fits on screen
+     (measured December 2026: up to about 790px tall at 1024px wide, 730px from 1152px).
+     The menu bar hides while scrolling down, so a scene has the whole screen. */
+  @media ((min-width: 48rem) and (min-height: 59rem)) or ((min-width: 64rem) and (min-height: 51rem)) or ((min-width: 72rem) and (min-height: 46rem)) {
+    .scenes {
+      gap: 0;
+    }
+    /* The menu bar hides while scrolling down, so each scene fills the whole screen */
+    .scene {
+      position: sticky;
+      top: 0;
+      min-height: 100svh;
+    }
+    .scene--others,
+    .scene--more {
+      margin-top: var(--space-xl);
+      box-shadow: 0 -24px 48px -24px rgb(0 0 0 / 0.35);
+    }
+    /* The cards still to come peek up from the bottom of the screen, just their tops,
+       so it's clear there's more: a scene sticks at the top, and each later one also
+       sticks a strip's height above the bottom until a swipe brings it up. Each scene
+       keeps clear of the strips below it. (Measured December 2026: every scene still
+       fits with two strips under it at the sizes above.) */
+    .scenes {
+      --peek: 2.75rem;
+      position: relative;
+    }
+    .scenes__mark {
+      display: block;
+      position: absolute;
+      left: 0;
+      width: 1px;
+      height: 100svh;
+      pointer-events: none;
+    }
+    .scenes__mark--2 {
+      top: calc(100svh + var(--space-xl));
+      view-timeline: --scene-2 block;
+    }
+    .scenes__mark--3 {
+      top: calc(2 * (100svh + var(--space-xl)));
+      view-timeline: --scene-3 block;
+    }
+    .scene--own {
+      padding-bottom: calc(2 * var(--peek));
+    }
+    .scene--others {
+      padding-bottom: var(--peek);
+      bottom: calc(2 * var(--peek) - 100svh);
+    }
+    .scene--more {
+      bottom: calc(var(--peek) - 100svh);
+    }
+  }
+
+  /* The movement between scenes: scroll-driven, transform and opacity only */
+  @media ((min-width: 48rem) and (min-height: 59rem)) or ((min-width: 64rem) and (min-height: 51rem)) or ((min-width: 72rem) and (min-height: 46rem)) {
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        .scene--own,
+        .scene--others {
+          transform-origin: 50% 0;
+          animation: scene-recede linear both;
+          animation-range: entry 0% entry 100%;
+        }
+        .scene--own { animation-timeline: --scene-2; }
+        .scene--others { animation-timeline: --scene-3; }
+        .scene--own > .scene__inner,
+        .scene--others > .scene__inner {
+          animation: scene-dim linear both;
+          animation-range: entry 20% entry 100%;
+        }
+        .scene--own > .scene__inner { animation-timeline: --scene-2; }
+        .scene--others > .scene__inner { animation-timeline: --scene-3; }
+        :is(.scene--others, .scene--more) :is(.scene__head, .scene__list, .scene__side) {
+          animation: scene-rise linear both;
+          animation-range: entry 30% entry 90%;
+        }
+        .scene--others :is(.scene__head, .scene__list, .scene__side) { animation-timeline: --scene-2; }
+        .scene--more :is(.scene__head, .scene__list, .scene__side) { animation-timeline: --scene-3; }
+        :is(.scene--others, .scene--more) .scene__list { animation-range: entry 40% entry 95%; }
+        :is(.scene--others, .scene--more) .scene__side { animation-range: entry 45% entry 100%; }
+      }
+    }
+  }
+  /* Everywhere else the scenes scroll normally; each one rises gently into place */
+  @media not (((min-width: 48rem) and (min-height: 59rem)) or ((min-width: 64rem) and (min-height: 51rem)) or ((min-width: 72rem) and (min-height: 46rem))) {
+    @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .scene {
+        animation: scene-enter linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+    }
+    }
+  }
+  @keyframes scene-recede {
+    to { transform: scale(0.93); }
+  }
+  @keyframes scene-dim {
+    to { opacity: 0.3; }
+  }
+  @keyframes scene-rise {
+    from { opacity: 0; transform: translateY(2.5rem); }
+  }
+  @keyframes scene-enter {
+    from { opacity: 0.4; transform: translateY(3rem) scale(0.96); }
   }
 
   .ethics {

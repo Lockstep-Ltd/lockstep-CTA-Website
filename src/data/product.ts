@@ -113,34 +113,73 @@ export const status = {
 };
 
 // "Inside the app" on the How it works page. Swap the Night and Relevant Meetings are the
-// original site cards. The rest is from the App Store description (October 2026), word for
-// word apart from capitalisation and dropping "with" / " - " where a feature name became a title.
-export const features = {
+// original site cards. Recovery Toolbox and Hold Your Reward are from the App Store description
+// (October 2026), word for word apart from capitalisation and dropping "with" / " - " where a
+// feature name became a title.
+// 2026-12-18, Andrew's request: cards split into "On your own" and "With others", and the Events and
+// Messages cards added (wording from Andrew; "event's" is as he wrote it). "Also in the app": comments
+// and reactions, share links and Download My Data added (approved by Andrew, 2026-12-18).
+// "With others" renamed "Together" and "On your own" renamed "Privately" (Andrew, 2026-12-18).
+export const featureGroups = [
+  { id: 'own', title: 'Privately' },
+  { id: 'others', title: 'Together' },
+] as const;
+
+export const features: {
+  // `demo` picks the small animated example shown beside each feature (src/components/FeatureDemo.astro).
+  cards: { title: string; text: string; group: (typeof featureGroups)[number]['id']; demo: string }[];
+  more: { text: string; demo: string }[];
+} = {
   cards: [
     {
       title: 'Swap the Night',
-      text: "Tell us what you were planning to spend and the kind of night you're after, then swipe through real events and things to do from Skiddle and Ticketmaster that you could spend it on instead.",
-    },
-    {
-      title: 'Relevant Meetings',
-      text: 'Find support meetings with people in a similar situation to you. Lockstep matches meetings to you and your circumstances, and shows how relevant each one is as a percentage.',
+      group: 'own',
+      demo: 'swap',
+      // Shortened, and Skiddle and Ticketmaster no longer named (Andrew's request, 2026-12-18). Was: "Tell us what
+      // you were planning to spend and the kind of night you're after, then swipe through real events and things to
+      // do from Skiddle and Ticketmaster that you could spend it on instead."
+      text: "Tell us what you planned to spend and the night you\u2019re after, then swipe through real things to do instead.",
     },
     {
       title: 'Recovery Toolbox',
+      group: 'own',
+      demo: 'toolbox',
       text: 'Personal reminders, future self messages, photos and music links that help users reconnect with their long-term goals.',
     },
     {
       title: 'Hold Your Reward',
+      group: 'own',
+      demo: 'reward',
       text: 'Reframe gambling spend into tangible rewards, experiences and real-world value.',
+    },
+    {
+      title: 'Relevant Meetings',
+      group: 'others',
+      demo: 'meetings',
+      text: 'Find support meetings with people in a similar situation to you. Lockstep matches meetings to you and your circumstances, and shows how relevant each one is as a percentage.',
+    },
+    {
+      title: 'Events',
+      group: 'others',
+      demo: 'events',
+      text: 'Create or join events, in person or online.',
+    },
+    {
+      title: 'Messages',
+      group: 'others',
+      demo: 'messages',
+      text: "Message your connections and get to know event\u2019s details.",
     },
   ],
   more: [
-    'Daily challenges and intentional habit building',
-    'Financial blockers and self-exclusion tools',
-    'Gambling impact and true cost calculators',
-    'Reflection tools, milestones and progress tracking',
-    'Private or public community posting',
-    'Relevance-based recommendations tailored to your goals and interests',
+    { text: 'Daily challenges and intentional habit building', demo: 'challenges' },
+    { text: 'Financial blockers and self-exclusion tools', demo: 'blockers' },
+    { text: 'Gambling impact and true cost calculators', demo: 'calculator' },
+    { text: 'Reflection tools, milestones and progress tracking', demo: 'milestones' },
+    { text: 'Private or public community posting, with comments and reactions', demo: 'posting' },
+    { text: 'Relevance-based recommendations tailored to your goals and interests', demo: 'recommendations' },
+    { text: 'Share links to invite friends to events and meetings', demo: 'share' },
+    { text: 'Download your data at any time', demo: 'download' },
   ],
 };
 

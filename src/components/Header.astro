@@ -55,6 +55,19 @@ const isSection = (href: string) => href !== '/' && current.startsWith(href);
     border-bottom: 1px solid var(--color-border);
   }
 
+  /* Slides away while scrolling down, back on scrolling up (src/scripts/header.js).
+     Keyboard focus inside it always brings it back. */
+  :global(.header-hidden) .site-header:not(:focus-within) {
+    /* A little extra so its soft shadow goes too */
+    transform: translateY(calc(-100% - 1.5rem));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header {
+      transition: transform 0.35s var(--ease-out);
+    }
+  }
+
   /* Edge fades in once the page scrolls (CSS scroll-driven, no JS) */
   @supports (animation-timeline: scroll()) {
     .site-header {

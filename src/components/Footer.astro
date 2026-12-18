@@ -72,10 +72,10 @@ const helpline = supportServices.find((s) => s.phone)!;
 
     <div class="container">
       <div class="site-footer__legal">
-        <!-- As registered at Companies House (details in src/data/site.ts). -->
+        <!-- As registered at Companies House (details in src/data/site.ts). Registered office
+             removed from the footer at Andrew's request (2026-12-18); it's still in the legal pages. -->
         <p>
           © {year} {site.company.legalName}. Registered in England and Wales, company number {site.company.number}.
-          Registered office: {site.company.streetAddress}, {site.company.locality}, {site.company.postcode}.
         </p>
       </div>
     </div>
@@ -221,5 +221,10 @@ const helpline = supportServices.find((s) => s.phone)!;
     margin-top: var(--space-xl);
     padding-top: var(--space-md);
     border-top: 1px solid color-mix(in srgb, var(--color-cream) 18%, transparent);
+    text-align: center;
+  }
+
+  .site-footer__legal p {
+    margin-inline: auto;
   }
 </style>

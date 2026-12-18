@@ -1,6 +1,7 @@
 ---
-// Brand fonts: Newsreader (with optical sizing) for headings, Inter for body
-import '@fontsource-variable/newsreader/opsz.css';
+// Fonts: Geist for headings (since 2026-12-18; was Newsreader), Inter for body.
+// The articles pages keep Newsreader for their headings (see serifHeadings).
+import '@fontsource-variable/geist';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
@@ -8,6 +9,7 @@ import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 import { pageGraph } from '../lib/structured-data';
 import revealScript from '../scripts/reveal.js?raw';
+import headerScript from '../scripts/header.js?raw';
 
 interface Props {
   /** Page-specific title. The site name is added automatically. */
@@ -23,6 +25,10 @@ interface Props {
   ogType?: 'website' | 'article';
   /** Extra JSON-LD nodes for this page (see src/lib/structured-data.ts). */
   structuredData?: Record<string, unknown>[];
+  /** Newsreader serif headings in the page content, for the articles section
+      (FT-style, Andrew's request 2026-12-18). The page must also import
+      '@fontsource-variable/newsreader/opsz.css'. */
+  serifHeadings?: boolean;
 }
 
 const {
@@ -33,6 +39,7 @@ const {
   noindex = false,
   ogType = 'website',
   structuredData = [],
+  serifHeadings = false,
 } = Astro.props;
 
 const fullTitle = Astro.url.pathname === '/' ? `${site.name}: ${title}` : `${title} | ${site.name}`;
@@ -41,7 +48,7 @@ const ogImageUrl = new URL(ogImage, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" class:list={[{ 'serif-headings': serifHeadings }]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -94,6 +101,8 @@ const ogImageUrl = new URL(ogImage, Astro.site);
       JavaScript, or with reduced motion on, everything simply shows as normal.
     -->
     <script is:inline set:html={revealScript} />
+    <!-- Hides the menu bar while scrolling down, shows it on scrolling up (allowed by Andrew, 2026-12-18) -->
+    <script is:inline set:html={headerScript} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>

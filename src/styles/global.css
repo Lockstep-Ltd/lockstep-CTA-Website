@@ -56,16 +56,36 @@ h3,
 h4 {
   color: var(--color-heading);
   font-family: var(--font-heading);
-  font-weight: 600;
+  /* Medium weight and tight spacing, the way Revolut sets its headings */
+  font-weight: 500;
   line-height: var(--leading-tight);
-  letter-spacing: -0.005em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-h1 { font-size: var(--text-3xl); letter-spacing: -0.015em; }
+h1 { font-size: var(--text-3xl); }
 h2 { font-size: var(--text-2xl); }
 h3 { font-size: var(--text-xl); }
 h4 { font-size: var(--text-lg); }
+
+/* The articles section keeps the original Newsreader serif for its headings,
+   for a newspaper feel like the Financial Times (Andrew, 2026-12-18).
+   Only the page content: the menu bar and footer stay in Geist. A section on
+   another page (e.g. the articles on the home page) can opt in with .serif-section;
+   that page must also import '@fontsource-variable/newsreader/opsz.css'. */
+.serif-headings main,
+.serif-section {
+  --font-heading: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+}
+
+.serif-headings main :is(h1, h2, h3, h4),
+.serif-section :is(h1, h2, h3, h4) {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.serif-headings main h1,
+.serif-section h1 { letter-spacing: -0.015em; }
 
 p,
 li {

@@ -29,7 +29,7 @@ const cream: [number, number, number] = [251, 246, 232];
 
 export const { getStaticPaths, GET } = await OGImageRoute({
   pages,
-  getImageOptions: (_path, page: OGPage) => ({
+  getImageOptions: (path, page: OGPage) => ({
     title: page.title,
     description: page.description,
     logo: { path: './src/assets/brand/lockstep-icon.png', size: [96] },
@@ -37,10 +37,14 @@ export const { getStaticPaths, GET } = await OGImageRoute({
     border: { color: cream, width: 12, side: 'inline-start' },
     padding: 80,
     font: {
-      title: { families: ['Newsreader'], weight: 'SemiBold', size: 76, lineHeight: 1.05, color: cream },
+      // Article images use Newsreader, like the articles pages (2026-12-18); the rest use Geist
+      title: path.startsWith('articles/')
+        ? { families: ['Newsreader SemiBold'], weight: 'Normal', size: 76, lineHeight: 1.05, color: cream }
+        : { families: ['Geist'], weight: 'Medium', size: 76, lineHeight: 1.05, color: cream },
       description: { families: ['Inter'], weight: 'Normal', size: 34, lineHeight: 1.4, color: [214, 218, 205] },
     },
     fonts: [
+      './node_modules/@fontsource/geist/files/geist-latin-500-normal.woff',
       './node_modules/@fontsource/newsreader/files/newsreader-latin-600-normal.woff',
       './node_modules/@fontsource/inter/files/inter-latin-400-normal.woff',
     ],

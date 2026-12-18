@@ -2,10 +2,12 @@
 // "Suggest an article" form. Posts to /api/suggest-article, which emails the suggestion
 // to articles@lockstep.uk. No JavaScript needed; the browser checks required fields first.
 // Wording follows the original lockstep.uk suggestion box.
+// Newsreader for the headings in the articles section (see serifHeadings)
+import '@fontsource-variable/newsreader/opsz.css';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout
+<BaseLayout serifHeadings
   title="Suggest an article"
   description="Seen something worth sharing about gambling, habits or regaining control? Suggest it for a chance to be featured on Lockstep."
 >
