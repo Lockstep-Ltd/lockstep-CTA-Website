@@ -1,0 +1,294 @@
+/* Zoom slides (ZoomSlides.astro): a full-screen green section that stays pinned
+   while you go through four "slides". The new text zooms in from the distance
+   while the old grows past you and fades. Used by the About opening and by
+   "Ethics & transparency" on How it works. Global, because the slides are written
+   by the page that uses the component.
+   - With a mouse or trackpad, swipe.js moves one slide per swipe and the slides
+     change on a timer (html.talk-timed, .is-current, .is-past).
+   - On phones and tablets the zoom follows the scroll, and the browser's own
+     snapping (the .talk__mark markers) settles on each slide.
+   - Without scroll-linked animation (or with reduced motion), the slides simply
+     sit one after another on the green.
+   The animation ranges below are for four slides. */
+
+.talk {
+  position: relative;
+  background: var(--color-green);
+  color: var(--color-on-dark-muted);
+}
+
+.talk__pin {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  gap: var(--space-2xl);
+  padding-block: var(--space-2xl) var(--space-3xl);
+}
+
+/* Two soft pools of light in the brand colours, drifting slowly. No blur filter:
+   the gradients are soft already, and blurring something this large made iPhone
+   stutter as the page loaded. */
+.talk__light {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.talk__light--a {
+  top: -20%;
+  right: -10%;
+  width: 70vmax;
+  height: 70vmax;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-emerald) 80%, transparent),
+    color-mix(in srgb, var(--color-emerald) 30%, transparent) 55%,
+    transparent
+  );
+}
+
+.talk__light--b {
+  bottom: -35%;
+  left: -15%;
+  width: 55vmax;
+  height: 55vmax;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-sage-strong) 20%, transparent),
+    color-mix(in srgb, var(--color-sage-strong) 8%, transparent) 55%,
+    transparent
+  );
+}
+
+/* Snap points for phones, one per slide (turned on below) */
+.talk__mark {
+  display: none;
+}
+
+.talk__title {
+  color: var(--color-cream);
+  font-size: clamp(3rem, 1rem + 9vw, 9.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+/* A smaller title, for a section heading rather than the page's */
+.talk__title--section {
+  font-size: clamp(2.5rem, 1rem + 6vw, 6.5rem);
+}
+
+/* Each word sits in its own window, so it can slide up from behind a line */
+.talk__title .word {
+  display: inline-block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+
+.talk__title .word > span {
+  display: inline-block;
+}
+
+.talk__lead {
+  max-width: 38ch;
+  margin-top: var(--space-lg);
+  color: var(--color-cream);
+  font-size: var(--text-xl);
+  line-height: 1.45;
+}
+
+.talk__big {
+  max-width: 24ch;
+  color: var(--color-cream);
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Longer text (a paragraph rather than a line) at a size that still fits a screen */
+.talk__big--long {
+  max-width: 36ch;
+  font-size: clamp(1.25rem, 0.9rem + 1.5vw, 2.125rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+/* A subheading above a slide's text: a step up from the text beneath it */
+.talk__kicker {
+  margin-bottom: var(--space-md);
+  color: var(--color-cream);
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+/* A paragraph with something beside it (the rotating meeting cards on About) */
+.talk__pair {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+@media (min-width: 56rem) {
+  .talk__pair {
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--space-2xl);
+  }
+
+  .talk__pin {
+    padding-block: var(--space-3xl);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* The title's words slide up from behind their line, then the paragraph lifts in */
+  .talk__title .word > span {
+    animation: talk-word-up 1000ms cubic-bezier(0.22, 1, 0.36, 1) calc(150ms + var(--i) * 110ms) backwards;
+  }
+
+  .talk__title:has(.word) + .talk__lead {
+    animation: talk-lift-in 1000ms var(--ease-out) 600ms backwards;
+  }
+
+  .talk__light--a {
+    animation: talk-drift-a 18s ease-in-out infinite alternate;
+  }
+
+  .talk__light--b {
+    animation: talk-drift-b 22s ease-in-out infinite alternate;
+  }
+
+  /* The scroll-through: the section is four screens of scrolling tall and the
+     green screen stays pinned while you go through it. Its progress (0% when its
+     top meets the top of the screen, 100% when its bottom meets the bottom) runs
+     the slides: each change takes 20%, with a pause on each slide in between so
+     it can be read. */
+  @supports (animation-timeline: view()) {
+    .talk {
+      height: calc(100svh + 300svh);
+      view-timeline: --talk block;
+    }
+
+    .talk__pin {
+      position: sticky;
+      top: 0;
+      display: grid;
+      height: 100svh;
+      padding: 0;
+    }
+
+    /* A snap point where each slide is fully shown: the top of the section, then
+       one screen further for each slide after. "Always", so however hard the
+       swipe it stops at the next slide rather than running on. */
+    .talk__mark {
+      display: block;
+      position: absolute;
+      top: calc(var(--i) * 100svh);
+      left: 0;
+      width: 1px;
+      height: 1px;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      scroll-margin-top: 0;
+    }
+
+    /* Slides stack in the same spot, centred on the screen */
+    .talk__slide {
+      grid-area: 1 / 1;
+      align-self: center;
+      transform-origin: 50% 45%;
+      animation-timeline: --talk;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+
+    .talk__slide--first {
+      animation-name: talk-zoom-past;
+      animation-range: contain 10% contain 30%;
+    }
+
+    .talk__slide:not(.talk__slide--first, .talk__slide--last) {
+      animation-name: talk-zoom-through;
+    }
+
+    .talk__slide--2 { animation-range: contain 10% contain 60%; }
+    .talk__slide--3 { animation-range: contain 40% contain 90%; }
+
+    .talk__slide--last {
+      animation-name: talk-zoom-in;
+      animation-range: contain 70% contain 90%;
+    }
+
+    /* With the swipe script (swipe.js, mouse and trackpad only), the slides change
+       on a timer instead of following the scroll, so every change plays at the
+       same unhurried pace however fast the swipe. The script marks the slide
+       showing .is-current and the ones before it .is-past. */
+    html.talk-timed .talk__slide {
+      animation: none;
+      opacity: 0;
+      transform: scale(0.55);
+      transition:
+        transform 0.85s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 0.35s ease;
+    }
+
+    html.talk-timed .talk__slide.is-past {
+      transform: scale(2.2);
+    }
+
+    /* The new text fades in once the old has mostly gone */
+    html.talk-timed .talk__slide.is-current {
+      opacity: 1;
+      transform: none;
+      transition:
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.5s ease 0.2s;
+    }
+  }
+}
+
+@keyframes talk-word-up {
+  from { transform: translateY(105%); }
+}
+
+@keyframes talk-lift-in {
+  from { opacity: 0; transform: translateY(1.25rem); }
+}
+
+@keyframes talk-drift-a {
+  to { transform: translate(-12%, 10%) scale(1.15); }
+}
+
+@keyframes talk-drift-b {
+  to { transform: translate(14%, -8%) scale(1.1); }
+}
+
+/* Old text grows past you and fades; new text comes in from the distance.
+   The old has mostly gone before the new appears, so the two barely overlap. */
+@keyframes talk-zoom-past {
+  55% { opacity: 0; }
+  to { opacity: 0; transform: scale(2.2); }
+}
+
+@keyframes talk-zoom-in {
+  from { opacity: 0; transform: scale(0.55); }
+  35% { opacity: 0; }
+}
+
+/* In over the first 40% of its range, held, then out over the last 40% */
+@keyframes talk-zoom-through {
+  0% { opacity: 0; transform: scale(0.55); }
+  14% { opacity: 0; }
+  40%, 60% { opacity: 1; transform: none; }
+  82% { opacity: 0; }
+  100% { opacity: 0; transform: scale(2.2); }
+}

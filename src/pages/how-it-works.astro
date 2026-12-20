@@ -2,7 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Staircase from '../components/Staircase.astro';
 import FeatureDemo from '../components/FeatureDemo.astro';
-import openingScript from '../scripts/opening.js?raw';
+import swipeScript from '../scripts/swipe.js?raw';
+import ZoomSlides from '../components/ZoomSlides.astro';
+import extensionScript from '../scripts/extension.js?raw';
 import { chromeExtension, ethics, featureGroups, features, steps } from '../data/product';
 
 // The three scenes in "Inside the app": each has a title, a list of features and a demo for each.
@@ -53,8 +55,8 @@ const scenes = [
         <Staircase steps={steps} />
       </div>
     </div>
-    <!-- One swipe, one stop (approved by Andrew, 2026-12-18): src/scripts/opening.js -->
-    <script is:inline set:html={openingScript} />
+    <!-- One swipe, one stop (approved by Andrew, 2026-12-18): src/scripts/swipe.js -->
+    <script is:inline set:html={swipeScript} />
   </section>
 
   <section class="section tools" aria-labelledby="tools-heading">
@@ -99,7 +101,9 @@ const scenes = [
       ))}
     </div>
   </section>
-  <section class="section section--surface snap-stop" aria-labelledby="extension-heading">
+  <!-- Hidden where the extension can't be installed (approved by Andrew, 2026-12-19) -->
+  <script is:inline set:html={extensionScript} />
+  <section class="section section--surface snap-stop extension" aria-labelledby="extension-heading">
     <div class="container stack reveal">
       <div>
         <p class="kicker">Chrome extension</p>
@@ -110,28 +114,27 @@ const scenes = [
     </div>
   </section>
 
-  <section class="section section--dark snap-stop" aria-labelledby="ethics-heading">
-    <div class="container stack-lg">
-      <div class="stack reveal">
-        <h2 id="ethics-heading">Ethics &amp; transparency</h2>
-        <p class="lead">
+  <!-- Ethics & transparency: full-screen zoom slides, as on About (Andrew, 2026-12-19).
+       The privacy policy is linked from the footer. -->
+  <ZoomSlides labelledby="ethics-heading">
+    <div class="talk__slide talk__slide--first">
+      <div class="container">
+        <h2 id="ethics-heading" class="talk__title talk__title--section">Ethics &amp; transparency</h2>
+        <p class="talk__lead">
           We're committed to building every part of the app responsibly and transparently.
           Here's what that means in practice.
         </p>
       </div>
-      <dl class="ethics">
-        {ethics.map((item) => (
-          <div class="ethics__item reveal">
-            <dt>{item.title}</dt>
-            <dd>{item.text}</dd>
-          </div>
-        ))}
-      </dl>
-      <p class="reveal">
-        <a class="text-link" href="/privacy_policy/">Read the full privacy policy <span class="arrow" aria-hidden="true">→</span></a>
-      </p>
     </div>
-  </section>
+    {ethics.map((item, i) => (
+      <div class:list={['talk__slide', `talk__slide--${i + 2}`, i === ethics.length - 1 && 'talk__slide--last']}>
+        <div class="container">
+          <h3 class="talk__kicker">{item.title}</h3>
+          <p class="talk__big talk__big--long">{item.text}</p>
+        </div>
+      </div>
+    ))}
+  </ZoomSlides>
 </BaseLayout>
 
 <style>
@@ -352,7 +355,7 @@ const scenes = [
         animation-range: calc(var(--travel) * 0.38) var(--travel);
       }
 
-      /* Timed version, run by src/scripts/opening.js: it adds .opening-timed to <html>,
+      /* Timed version, run by src/scripts/swipe.js: it adds .opening-timed to <html>,
          then .opening-open the moment a swipe heads for the steps (and takes it off the
          moment one heads back), so the opening plays at its own pace however fast the
          swipe, with no scrolling of the card first. The page itself only moves the
@@ -482,12 +485,12 @@ const scenes = [
      ever hidden. */
   .tools {
     --slot: 4s; /* how long each feature's demo shows */
-    --grow: 1.08; /* how much the feature being shown grows */
+    --grow: 1.14; /* how much the feature being shown grows (more since 2026-12-20, in place of a ring) */
     padding-top: var(--space-lg);
   }
   @media (min-width: 48rem) {
     .tools {
-      --grow: 1.16;
+      --grow: 1.24;
     }
   }
   .scenes {
@@ -539,6 +542,17 @@ const scenes = [
     display: grid;
     gap: var(--space-xs);
   }
+  /* The Chrome extension can't be installed on phones or tablets, nor (desktop) in
+     browsers that aren't Chromium-based; extension.js marks those */
+  @media (pointer: coarse) {
+    .extension {
+      display: none;
+    }
+  }
+  :global(html.no-extensions) .extension {
+    display: none;
+  }
+
   .scene__list {
     grid-area: list;
   }
@@ -856,33 +870,5 @@ const scenes = [
   }
   @keyframes scene-enter {
     from { opacity: 0.4; transform: translateY(3rem) scale(0.96); }
-  }
-
-  .ethics {
-    display: grid;
-    gap: var(--space-md);
-  }
-
-  @media (min-width: 48rem) {
-    .ethics {
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-lg);
-    }
-  }
-
-  .ethics__item {
-    padding-top: var(--space-sm);
-    border-top: 2px solid color-mix(in srgb, var(--color-cream) 35%, transparent);
-  }
-
-  .ethics dt {
-    color: var(--color-cream);
-    font-family: var(--font-heading);
-    font-size: var(--text-xl);
-    font-weight: 600;
-  }
-
-  .ethics dd {
-    margin-top: var(--space-2xs);
   }
 </style>

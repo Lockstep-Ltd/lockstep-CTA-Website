@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { about, principles } from '../data/product';
-import aboutScript from '../scripts/about.js?raw';
+import swipeScript from '../scripts/swipe.js?raw';
 import MeetingCarousel from '../components/MeetingCarousel.astro';
+import ZoomSlides from '../components/ZoomSlides.astro';
 // Copy from the original lockstep.uk site. Founder story written by Andrew.
 // Layout revamped 2026-12-18 (premium, animated, like How it works but with its own opening); the wording is unchanged,
 // except "freely" added to the end of the second story paragraph (Andrew, 2026-12-18).
@@ -21,32 +22,28 @@ const title = ['What', 'is', 'Lockstep'];
        fades. After the last one the green scrolls away to the principles.
        Without scroll-linked animation support (or with reduced motion), the
        paragraphs simply sit one after another on the green. -->
-  <section class="talk" aria-labelledby="about-title">
-    <div class="talk__pin">
-      <i class="talk__light talk__light--a" aria-hidden="true"></i>
-      <i class="talk__light talk__light--b" aria-hidden="true"></i>
-      <div class="talk__slide talk__slide--first">
-        <div class="container">
-          <h1 id="about-title" class="talk__title">
-            {title.map((word, i) => (
-              <><span class="word"><span style={`--i: ${i}`}>{word}</span></span>{' '}</>
-            ))}
-          </h1>
-          <p class="talk__lead">{intro}</p>
+  <ZoomSlides labelledby="about-title">
+    <div class="talk__slide talk__slide--first">
+      <div class="container">
+        <h1 id="about-title" class="talk__title">
+          {title.map((word, i) => (
+            <><span class="word"><span style={`--i: ${i}`}>{word}</span></span>{' '}</>
+          ))}
+        </h1>
+        <p class="talk__lead">{intro}</p>
+      </div>
+    </div>
+    {approach.map((text, i) => (
+      <div class:list={['talk__slide', `talk__slide--${i + 2}`, i === approach.length - 1 && 'talk__slide--last']}>
+        <div class:list={['container', text.includes('meetings') && 'talk__pair']}>
+          <p class="talk__big">{text}</p>
+          {text.includes('meetings') && <MeetingCarousel />}
         </div>
       </div>
-      {approach.map((text, i) => (
-        <div class:list={['talk__slide', `talk__slide--${i + 2}`, i === approach.length - 1 && 'talk__slide--last']}>
-          <div class:list={['container', text.includes('meetings') && 'talk__pair']}>
-            <p class="talk__big">{text}</p>
-            {text.includes('meetings') && <MeetingCarousel />}
-          </div>
-        </div>
-      ))}
-    </div>
-    <!-- One swipe moves one slide (approved by Andrew, 2026-12-18) -->
-    <script is:inline set:html={aboutScript} />
-  </section>
+    ))}
+  </ZoomSlides>
+  <!-- With a mouse or trackpad, one swipe moves one slide (approved by Andrew, 2026-12-18) -->
+  <script is:inline set:html={swipeScript} />
 
   <!-- Principles: full-width cards that stack on top of each other as you scroll -->
   <section class="section principles" id="philosophy" aria-labelledby="principles-heading">
@@ -117,106 +114,6 @@ const title = ['What', 'is', 'Lockstep'];
 </BaseLayout>
 
 <style>
-  /* ---------- Opening ---------- */
-  .talk {
-    position: relative;
-    background: var(--color-green);
-    color: var(--color-on-dark-muted);
-  }
-
-  .talk__pin {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-    display: grid;
-    gap: var(--space-2xl);
-    padding-block: var(--space-2xl) var(--space-3xl);
-  }
-
-  /* Two soft pools of light in the brand colours, drifting slowly */
-  .talk__light {
-    position: absolute;
-    z-index: -1;
-    border-radius: 50%;
-    filter: blur(60px);
-    pointer-events: none;
-  }
-
-  .talk__light--a {
-    top: -20%;
-    right: -10%;
-    width: 70vmax;
-    height: 70vmax;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--color-emerald) 90%, transparent), transparent);
-  }
-
-  .talk__light--b {
-    bottom: -35%;
-    left: -15%;
-    width: 55vmax;
-    height: 55vmax;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--color-sage-strong) 22%, transparent), transparent);
-  }
-
-  .talk__title {
-    color: var(--color-cream);
-    font-size: clamp(3rem, 1rem + 9vw, 9.5rem);
-    line-height: 0.95;
-    letter-spacing: -0.045em;
-  }
-
-  /* Each word sits in its own window, so it can slide up from behind a line */
-  .word {
-    display: inline-block;
-    overflow: clip;
-    padding-bottom: 0.08em;
-    margin-bottom: -0.08em;
-    vertical-align: top;
-  }
-
-  .word > span {
-    display: inline-block;
-  }
-
-  .talk__lead {
-    max-width: 38ch;
-    margin-top: var(--space-lg);
-    color: var(--color-cream);
-    font-size: var(--text-xl);
-    line-height: 1.45;
-  }
-
-  .talk__big {
-    max-width: 24ch;
-    color: var(--color-cream);
-    font-family: var(--font-heading);
-    font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3.75rem);
-    font-weight: 500;
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-  }
-
-  /* The meetings paragraph, with the rotating meeting cards beside it */
-  .talk__pair {
-    display: grid;
-    gap: var(--space-lg);
-    align-items: center;
-  }
-
-  @media (min-width: 56rem) {
-    .talk__pair {
-      grid-template-columns: 1.1fr 1fr;
-      gap: var(--space-2xl);
-    }
-  }
-
-  @media (min-width: 56rem) {
-    .talk__pin {
-      padding-block: var(--space-3xl);
-    }
-  }
-
   /* ---------- Principles ---------- */
   .principles__head {
     max-width: 44rem;
@@ -367,99 +264,6 @@ const title = ['What', 'is', 'Lockstep'];
     }
   }
 
-  /* ---------- Motion ---------- */
-  @media screen and (prefers-reduced-motion: no-preference) {
-    /* The title's words slide up from behind their line, then the paragraph lifts in */
-    .word > span {
-      animation: word-up 1000ms cubic-bezier(0.22, 1, 0.36, 1) calc(150ms + var(--i) * 110ms) backwards;
-    }
-
-    .talk__lead {
-      animation: lift-in 1000ms var(--ease-out) 600ms backwards;
-    }
-
-    .talk__light--a {
-      animation: drift-a 18s ease-in-out infinite alternate;
-    }
-
-    .talk__light--b {
-      animation: drift-b 22s ease-in-out infinite alternate;
-    }
-
-    /* The scroll-through: the section is four screens of scrolling tall and the
-       green screen stays pinned while you go through it. Its progress (0% when
-       its top meets the top of the screen, 100% when its bottom meets the
-       bottom) runs the slides: each change takes 20%, with a pause on each
-       slide in between so it can be read. */
-    @supports (animation-timeline: view()) {
-      .talk {
-        height: calc(100svh + 300svh);
-        view-timeline: --talk block;
-      }
-
-      .talk__pin {
-        position: sticky;
-        top: 0;
-        display: grid;
-        height: 100svh;
-        padding: 0;
-      }
-
-      /* Slides stack in the same spot, centred on the screen */
-      .talk__slide {
-        grid-area: 1 / 1;
-        align-self: center;
-        transform-origin: 50% 45%;
-        animation-timeline: --talk;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-      }
-
-      .talk__slide--first {
-        animation-name: zoom-past;
-        animation-range: contain 10% contain 30%;
-      }
-
-      .talk__slide:not(.talk__slide--first, .talk__slide--last) {
-        animation-name: zoom-through;
-      }
-
-      .talk__slide--2 { animation-range: contain 10% contain 60%; }
-      .talk__slide--3 { animation-range: contain 40% contain 90%; }
-
-      .talk__slide--last {
-        animation-name: zoom-in;
-        animation-range: contain 70% contain 90%;
-      }
-
-      /* With the swipe script (about.js), the slides change on a timer instead of
-         following the scroll, so every change plays at the same unhurried pace
-         however fast the swipe. The script marks the slide showing .is-current and
-         the ones before it .is-past. */
-      :global(html.talk-timed) .talk__slide {
-        animation: none;
-        opacity: 0;
-        transform: scale(0.55);
-        transition:
-          transform 0.85s cubic-bezier(0.65, 0, 0.35, 1),
-          opacity 0.35s ease;
-      }
-
-      :global(html.talk-timed) .talk__slide.is-past {
-        transform: scale(2.2);
-      }
-
-      /* The new text fades in once the old has mostly gone */
-      :global(html.talk-timed) .talk__slide.is-current {
-        opacity: 1;
-        transform: none;
-        transition:
-          transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.5s ease 0.2s;
-      }
-    }
-  }
-
   /* The cards stack only where one fits comfortably on screen, so nothing is
      ever covered before it can be read. Each card pins a little lower than the
      one before, and the card underneath eases back as the next arrives. */
@@ -498,44 +302,31 @@ const title = ['What', 'is', 'Lockstep'];
     }
   }
 
-  @keyframes word-up {
-    from { transform: translateY(105%); }
-  }
-
-  @keyframes lift-in {
-    from { opacity: 0; transform: translateY(1.25rem); }
-  }
-
-  @keyframes drift-a {
-    to { transform: translate(-12%, 10%) scale(1.15); }
-  }
-
-  @keyframes drift-b {
-    to { transform: translate(14%, -8%) scale(1.1); }
-  }
-
-  /* Old text grows past you and fades; new text comes in from the distance.
-     The old has mostly gone before the new appears, so the two barely overlap. */
-  @keyframes zoom-past {
-    55% { opacity: 0; }
-    to { opacity: 0; transform: scale(2.2); }
-  }
-
-  @keyframes zoom-in {
-    from { opacity: 0; transform: scale(0.55); }
-    35% { opacity: 0; }
-  }
-
-  /* In over the first 40% of its range, held, then out over the last 40% */
-  @keyframes zoom-through {
-    0% { opacity: 0; transform: scale(0.55); }
-    14% { opacity: 0; }
-    40%, 60% { opacity: 1; transform: none; }
-    82% { opacity: 0; }
-    100% { opacity: 0; transform: scale(2.2); }
-  }
-
   @keyframes recede {
     to { transform: scale(0.94); }
+  }
+
+  /* Phones and tablets: the browser's own snapping settles on each slide of the
+     opening (markers in ZoomSlides), then on the principles and the founder. Both
+     are taller than the screen, so they still scroll freely inside. */
+  @media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      :global(html) {
+        scroll-snap-type: y mandatory;
+        scroll-padding-top: 0;
+      }
+      .principles,
+      .founder {
+        scroll-snap-align: start;
+      }
+      /* The first slide's stop is the very top of the page (above the menu bar),
+         so nothing jumps as the page loads */
+      :global(.talk__mark:first-child) {
+        scroll-margin-top: 10rem;
+      }
+      :global(.site-footer) {
+        scroll-snap-align: end;
+      }
+    }
   }
 </style>
