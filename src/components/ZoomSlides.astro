@@ -1,0 +1,25 @@
+---
+// Full-screen green "zoom slides" (styles in src/styles/talk.css). The page writes
+// the four slides itself, each a .talk__slide: the first also .talk__slide--first,
+// then .talk__slide--2, .talk__slide--3, and the last .talk__slide--last.
+// Used by the About opening and by "Ethics & transparency" on How it works.
+import '../styles/talk.css';
+
+interface Props {
+  /** id of the slides' heading */
+  labelledby: string;
+  /** How many slides (the animation in talk.css is set up for four) */
+  count?: number;
+}
+
+const { labelledby, count = 4 } = Astro.props;
+---
+
+<section class="talk" aria-labelledby={labelledby}>
+  {Array.from({ length: count }, (_, i) => <i class="talk__mark" style={`--i: ${i}`} aria-hidden="true"></i>)}
+  <div class="talk__pin">
+    <i class="talk__light talk__light--a" aria-hidden="true"></i>
+    <i class="talk__light talk__light--b" aria-hidden="true"></i>
+    <slot />
+  </div>
+</section>
