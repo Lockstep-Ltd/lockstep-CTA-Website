@@ -11,7 +11,7 @@
     const y = scrollY;
     const header = document.querySelector('.site-header');
     // Stay visible near the top, while the phone menu is open, or while using the keyboard in it
-    const keep = y < 80 || document.querySelector('#site-nav:popover-open') || header?.contains(document.activeElement);
+    const keep = y < 40 || document.querySelector('#site-nav:popover-open') || header?.contains(document.activeElement);
     if (keep || y < last - 4) root.classList.remove('header-hidden');
     else if (y > last + 4) root.classList.add('header-hidden');
     last = y;

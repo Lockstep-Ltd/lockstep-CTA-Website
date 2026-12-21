@@ -438,10 +438,6 @@ const scenes = [
       :global(html.opening-timed.opening-open) .opening__steps :global(.stairs) {
         transform: none;
       }
-      /* The menu bar steps aside while the card is open (keyboard focus brings it back) */
-      :global(html.opening-timed.opening-open .site-header:not(:focus-within)) {
-        transform: translateY(calc(-100% - 1.5rem));
-      }
       /* Then the heading and each step's words come in, in turn */
       :global(html.opening-timed.opening-open) .opening__steps h2,
       :global(html.opening-timed.opening-open) .opening__steps :global(.stair__text) {

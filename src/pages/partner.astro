@@ -1,12 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
 import PartnerIcon from '../components/PartnerIcon.astro';
 import { site } from '../data/site';
 
 const mailto = `mailto:${site.email}?subject=Partnering%20with%20Lockstep`;
 
-// The four audiences, in page order: used for the jump links and section numbers
+// Layout revamped again 2026-12-21 (Andrew: "completely revamp the partner page without
+// using the logo for now"); the wording is unchanged.
+
+// The four audiences, in page order: used for the opening tiles and section numbers
 const audiences = [
   { id: 'universities', icon: 'university', title: 'Universities and colleges' },
   { id: 'charities', icon: 'charity', title: 'Charities and support services' },
@@ -14,351 +16,533 @@ const audiences = [
   { id: 'international', icon: 'international', title: 'Organisations outside the UK' },
 ] as const;
 const [universities, charities, funders, international] = audiences;
+const num = (i: number) => String(i + 1).padStart(2, '0');
+
+const title = ["Let's", 'help', 'more', 'people', 'regain', 'control,', 'together'];
 ---
 
 <BaseLayout
   title="Partner with us"
   description="Universities, charities, support services and funders: work with Lockstep to help people reduce gambling and stay in control."
 >
-  <PageHero eyebrow="Partner with us" title="Let's help more people regain control, together">
-    <p>
-      We work with organisations that share our goal: helping people reduce gambling by
-      redirecting urges towards healthier, real-world alternatives.
-    </p>
-    <div class="button-row">
-      <a class="button" href={mailto}>
-        Email us about partnering
-      </a>
-    </div>
-  </PageHero>
-
-  <nav class="jump" aria-label="Jump to a section">
+  <!-- Opening: a large headline that rises in word by word, the message and button,
+       then four tiles, one for each kind of partner, that jump to their section -->
+  <section class="phero" aria-labelledby="partner-title">
     <div class="container">
-      <ul class="jump__list" role="list">
-        {audiences.map((item, i) => (
-          <li class="reveal">
-            <a class="jump__link" href={`#${item.id}`}>
-              <span class="jump__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <PartnerIcon name={item.icon} />
-              <span class="jump__title">{item.title}</span>
-              <span class="jump__arrow arrow" aria-hidden="true">↓</span>
-            </a>
-          </li>
+      <h1 id="partner-title" class="phero__title">
+        {title.map((word, i) => (
+          <><span class="word"><span style={`--i: ${i}`}>{word}</span></span>{' '}</>
         ))}
-      </ul>
-    </div>
-  </nav>
+      </h1>
+      <div class="phero__row">
+        <p class="phero__lead enter" style="--i: 5">
+          We work with organisations that share our goal: helping people reduce gambling by
+          redirecting urges towards healthier, real-world alternatives.
+        </p>
+        <div class="enter" style="--i: 6">
+          <a class="button" href={mailto}>
+            Email us about partnering
+          </a>
+        </div>
+      </div>
 
-  <section class="section section--surface" id={universities.id} aria-labelledby="universities-heading">
-    <div class="container audience">
-      <header class="audience__head reveal">
-        <span class="audience__num" aria-hidden="true">01</span>
-        <PartnerIcon name={universities.icon} />
-        <h2 id="universities-heading">{universities.title}</h2>
-      </header>
-      <div class="audience__body stack-lg">
-        <p class="lead reveal">
-          Offer students a practical, judgement-free tool that sits alongside your existing
-          wellbeing and student support services.
-        </p>
-        <p class="reveal">
-          For many people, gambling starts at university, alongside sport, nights out and group
-          chats. Lockstep gives students somewhere to turn early, long before things reach a
-          crisis. Working together could include:
-        </p>
-        <ul class="points" role="list">
-          <li class="reveal">Introducing Lockstep to students through your wellbeing team, students' union and welcome events</li>
-          <li class="reveal">Running a pilot with a group of students and learning from their feedback</li>
-          <li class="reveal">Connecting Lockstep with your existing support, so students who need more help know where to go</li>
+      <nav class="doors" aria-label="Who we work with">
+        <ul class="doors__list" role="list">
+          {audiences.map((item, i) => (
+            <li class="reveal" style={`--reveal-delay: ${200 + i * 90}ms`}>
+              <a class:list={['door', `door--${item.id}`]} href={`#${item.id}`}>
+                <span class="door__num" aria-hidden="true">{num(i)}</span>
+                <PartnerIcon name={item.icon} />
+                <span class="door__title">{item.title}</span>
+                <span class="door__arrow arrow" aria-hidden="true">↓</span>
+              </a>
+            </li>
+          ))}
         </ul>
-        <p class="assurance reveal">We never share information about individual students.</p>
-      </div>
+      </nav>
     </div>
   </section>
 
-  <section class="section" id={charities.id} aria-labelledby="charities-heading">
-    <div class="container audience">
-      <header class="audience__head reveal">
-        <span class="audience__num" aria-hidden="true">02</span>
-        <PartnerIcon name={charities.icon} />
-        <h2 id="charities-heading">{charities.title}</h2>
-      </header>
-      <div class="audience__body stack-lg">
-        <p class="lead reveal">
-          Prevention and treatment work best together. We want to help people find the right
-          support at the right time, and to learn from organisations already doing this work.
-        </p>
-        <p class="reveal">We'd like to work with you on:</p>
-        <ul class="points points--titled" role="list">
-          <li class="reveal">
-            <strong>Meetings<span class="visually-hidden">:</span></strong> listing your support groups in Lockstep, so people can find
-            meetings that fit their situation
-          </li>
-          <li class="reveal">
-            <strong>Referrals<span class="visually-hidden">:</span></strong> pointing people who need more help towards your services,
-            and offering a lighter-touch option to people who aren't ready for formal treatment
-          </li>
-          <li class="reveal">
-            <strong>Co-design and research<span class="visually-hidden">:</span></strong> shaping new features with the people you
-            support, and sharing what we learn
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--surface" id={funders.id} aria-labelledby="funders-heading">
-    <div class="container audience">
-      <header class="audience__head reveal">
-        <span class="audience__num" aria-hidden="true">03</span>
-        <PartnerIcon name={funders.icon} />
-        <h2 id="funders-heading">{funders.title}</h2>
-      </header>
-      <div class="audience__body stack-lg">
-        <p class="lead reveal">
-          Your support helps us build and test Lockstep with the people who use it, and measure
-          what really makes a difference.
-        </p>
-        <p class="reveal">Lockstep is at an early stage. Funding would help us:</p>
-        <ul class="points" role="list">
-          <li class="reveal">Develop and test new features with the people who use them</li>
-          <li class="reveal">Reach more people earlier, before gambling becomes a crisis</li>
-          <li class="reveal">Measure our impact properly, and share what we find</li>
-        </ul>
-        <p class="reveal">
-          If you'd like to hear more about our plans, we'd be glad to talk.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--dark world" id={international.id} aria-labelledby="international-heading">
-    <div class="container audience">
-      <header class="audience__head reveal">
-        <span class="audience__num" aria-hidden="true">04</span>
-        <PartnerIcon name={international.icon} />
-        <h2 id="international-heading">{international.title}</h2>
-      </header>
-      <div class="audience__body stack-lg">
-        <p class="lead reveal">
-          Gambling harm isn't only a UK problem. We're looking to bring Lockstep to new countries
-          by working with NGOs and public agencies that already know their communities.
-        </p>
-        <p class="reveal">
-          We provide the app and adapt it for each country, from language to local support
-          services and meetings. Our partners lead how it reaches people locally.
-        </p>
-      </div>
-    </div>
-    <div class="world__globe reveal" aria-hidden="true">
-      <PartnerIcon name="international" />
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="partner-cta-heading">
-    <div class="container">
-      <div class="cta-panel section--dark cta reveal">
-        <h2 id="partner-cta-heading">Start a conversation</h2>
-        <div class="cta__copy stack-lg">
-          <p class="lead">
-            Tell us a little about your organisation and what you have in mind. We'll get back to
-            you. You can also write to us directly at <a href={`mailto:${site.email}`}>{site.email}</a>.
+  <!-- The four audiences: full-width sheets in the brand colours, each sliding up over
+       the one before. On larger screens the number and heading stay in view beside
+       the text while you read. -->
+  <div class="sheets">
+    <section class="sheet sheet--universities" id={universities.id} aria-labelledby="universities-heading">
+      <div class="container sheet__grid">
+        <header class="sheet__head reveal">
+          <div class="sheet__mark" aria-hidden="true"><span class="sheet__num">01</span><PartnerIcon name={universities.icon} /></div>
+          <h2 id="universities-heading">{universities.title}</h2>
+        </header>
+        <div class="sheet__body stack-lg">
+          <p class="lead reveal">
+            Offer students a practical, judgement-free tool that sits alongside your existing
+            wellbeing and student support services.
           </p>
-          <p>
-            <a class="button button--light" href={mailto}>
-              Email us about partnering <span class="arrow" aria-hidden="true">→</span>
-            </a>
+          <p class="reveal">
+            For many people, gambling starts at university, alongside sport, nights out and group
+            chats. Lockstep gives students somewhere to turn early, long before things reach a
+            crisis. Working together could include:
+          </p>
+          <ul class="points" role="list">
+            <li class="reveal">Introducing Lockstep to students through your wellbeing team, students' union and welcome events</li>
+            <li class="reveal">Running a pilot with a group of students and learning from their feedback</li>
+            <li class="reveal">Connecting Lockstep with your existing support, so students who need more help know where to go</li>
+          </ul>
+          <p class="assurance reveal">We never share information about individual students.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet sheet--charities" id={charities.id} aria-labelledby="charities-heading">
+      <div class="container sheet__grid">
+        <header class="sheet__head reveal">
+          <div class="sheet__mark" aria-hidden="true"><span class="sheet__num">02</span><PartnerIcon name={charities.icon} /></div>
+          <h2 id="charities-heading">{charities.title}</h2>
+        </header>
+        <div class="sheet__body stack-lg">
+          <p class="lead reveal">
+            Prevention and treatment work best together. We want to help people find the right
+            support at the right time, and to learn from organisations already doing this work.
+          </p>
+          <p class="reveal">We'd like to work with you on:</p>
+          <ul class="tiles" role="list">
+            <li class="tile reveal">
+              <strong>Meetings<span class="visually-hidden">:</span></strong> listing your support groups in Lockstep, so people can find
+              meetings that fit their situation
+            </li>
+            <li class="tile reveal" style="--reveal-delay: 90ms">
+              <strong>Referrals<span class="visually-hidden">:</span></strong> pointing people who need more help towards your services,
+              and offering a lighter-touch option to people who aren't ready for formal treatment
+            </li>
+            <li class="tile reveal" style="--reveal-delay: 180ms">
+              <strong>Co-design and research<span class="visually-hidden">:</span></strong> shaping new features with the people you
+              support, and sharing what we learn
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet sheet--funders" id={funders.id} aria-labelledby="funders-heading">
+      <div class="container sheet__grid">
+        <header class="sheet__head reveal">
+          <div class="sheet__mark" aria-hidden="true"><span class="sheet__num">03</span><PartnerIcon name={funders.icon} /></div>
+          <h2 id="funders-heading">{funders.title}</h2>
+        </header>
+        <div class="sheet__body stack-lg">
+          <p class="lead reveal">
+            Your support helps us build and test Lockstep with the people who use it, and measure
+            what really makes a difference.
+          </p>
+          <p class="reveal">Lockstep is at an early stage. Funding would help us:</p>
+          <ul class="points" role="list">
+            <li class="reveal">Develop and test new features with the people who use them</li>
+            <li class="reveal">Reach more people earlier, before gambling becomes a crisis</li>
+            <li class="reveal">Measure our impact properly, and share what we find</li>
+          </ul>
+          <p class="reveal">
+            If you'd like to hear more about our plans, we'd be glad to talk.
           </p>
         </div>
+      </div>
+    </section>
+
+    <section class="sheet sheet--international" id={international.id} aria-labelledby="international-heading">
+      <div class="sheet__globe reveal" aria-hidden="true"><PartnerIcon name="international" /></div>
+      <div class="container sheet__grid">
+        <header class="sheet__head reveal">
+          <div class="sheet__mark" aria-hidden="true"><span class="sheet__num">04</span><PartnerIcon name={international.icon} /></div>
+          <h2 id="international-heading">{international.title}</h2>
+        </header>
+        <div class="sheet__body stack-lg">
+          <p class="lead reveal">
+            Gambling harm isn't only a UK problem. We're looking to bring Lockstep to new countries
+            by working with NGOs and public agencies that already know their communities.
+          </p>
+          <p class="reveal">
+            We provide the app and adapt it for each country, from language to local support
+            services and meetings. Our partners lead how it reaches people locally.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Closing: a large heading, with the message, address and button beside it -->
+  <section class="section close" aria-labelledby="partner-cta-heading">
+    <div class="container close__grid">
+      <h2 id="partner-cta-heading" class="close__title reveal">Start a conversation</h2>
+      <div class="close__copy stack-lg reveal" style="--reveal-delay: 120ms">
+        <p class="lead">
+          Tell us a little about your organisation and what you have in mind. We'll get back to
+          you. You can also write to us directly at <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+        <p>
+          <a class="button" href={mailto}>
+            Email us about partnering <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </p>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  /* Jump links to each audience, laid out as a ruled index rather than cards.
-     On phones it's a contents list; on wide screens, four columns. On hover a
-     deep-green fill rises behind the link and the text turns cream. */
-  .jump {
-    padding-bottom: var(--space-2xl);
+  /* ---------- Opening ---------- */
+  .phero {
+    padding-block: var(--space-2xl) var(--space-xl);
   }
 
-  .jump__list {
+  .phero__title {
+    max-width: 15ch;
+    font-size: clamp(2.75rem, 1.2rem + 6.4vw, 6.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+
+  /* Each word sits in its own window, so it can slide up from behind the line */
+  .phero__title .word {
+    display: inline-block;
+    overflow: clip;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+    vertical-align: top;
+  }
+
+  .phero__title .word > span {
+    display: inline-block;
+  }
+
+  .phero__row {
     display: grid;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+  }
+
+  .phero__lead {
+    max-width: 42ch;
+    color: var(--color-green);
+    font-size: var(--text-xl);
+    line-height: 1.45;
+  }
+
+  @media (min-width: 56rem) {
+    .phero {
+      padding-block: var(--space-3xl) var(--space-2xl);
+    }
+
+    .phero__row {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: var(--space-2xl);
+      margin-top: var(--space-xl);
+    }
+  }
+
+  /* Four tiles, one per kind of partner, each in the colour of its sheet below */
+  .doors {
+    margin-top: var(--space-xl);
+  }
+
+  .doors__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xs);
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--color-border);
   }
 
-  .jump__list li {
+  .doors__list li {
     max-width: none;
-    border-bottom: 1px solid var(--color-border);
   }
 
-  .jump__link {
+  .door {
     position: relative;
-    isolation: isolate;
-    overflow: clip;
     display: grid;
-    grid-template-columns: 2.25rem auto 1fr auto;
-    align-items: center;
+    grid-template-rows: auto 1fr auto;
     gap: var(--space-sm);
     height: 100%;
-    padding: var(--space-sm) var(--space-2xs);
+    min-height: 11rem;
+    padding: var(--space-sm);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    box-shadow: inset 0 0 0 1px var(--color-border);
     color: var(--color-green);
     text-decoration: none;
-    --icon-stroke: var(--color-emerald);
+    --icon-stroke: var(--color-green);
   }
 
-  .jump__link::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
+  .door--universities {
     background: var(--color-green);
-    transform: scaleY(0);
-    transform-origin: bottom;
-  }
-
-  .jump__link:is(:hover, :focus-visible) {
+    box-shadow: none;
     color: var(--color-cream);
     --icon-stroke: var(--color-cream);
   }
 
-  .jump__link:is(:hover, :focus-visible)::before {
-    transform: none;
+  .door--charities {
+    background: var(--color-white);
   }
 
-  .jump__link :global(.partner-icon) {
-    width: 2rem;
-    height: 2rem;
+  .door--funders {
+    background: var(--color-emerald);
+    box-shadow: none;
+    color: var(--color-cream);
+    --icon-stroke: var(--color-cream);
   }
 
-  .jump__num {
-    color: var(--color-emerald);
+  .door--international {
+    background: var(--color-sage-strong);
+    box-shadow: none;
+  }
+
+  .door:focus-visible {
+    outline: var(--focus-ring);
+    outline-color: var(--color-green);
+    outline-offset: var(--focus-offset);
+  }
+
+  .door__num {
     font-family: var(--font-heading);
-    font-size: var(--text-lg);
+    font-size: var(--text-sm);
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
-    font-weight: 500;
+    letter-spacing: 0.04em;
   }
 
-  .jump__link:is(:hover, :focus-visible) .jump__num {
-    color: var(--color-on-dark-muted);
+  .door :global(.partner-icon) {
+    align-self: center;
+    width: 2.75rem;
+    height: 2.75rem;
   }
 
-  .jump__title {
+  .door__title {
+    padding-right: 1.5rem;
     font-family: var(--font-heading);
     font-size: var(--text-lg);
     font-weight: 600;
     line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
+  }
+
+  .door__arrow {
+    position: absolute;
+    right: var(--space-sm);
+    bottom: var(--space-sm);
+    font-size: var(--text-lg);
   }
 
   @media (min-width: 56rem) {
-    .jump__list {
+    .doors {
+      margin-top: var(--space-2xl);
+    }
+
+    .doors__list {
       grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-sm);
     }
 
-    .jump__list li + li {
-      border-left: 1px solid var(--color-border);
-    }
-
-    .jump__link {
-      grid-template-columns: 1fr auto;
-      grid-template-rows: auto 1fr auto;
-      align-items: start;
-      gap: var(--space-lg) var(--space-sm);
+    .door {
+      min-height: 17rem;
       padding: var(--space-md);
+      border-radius: var(--radius-xl);
     }
 
-    .jump__link :global(.partner-icon) {
-      grid-area: 1 / 1;
-      width: 2.5rem;
-      height: 2.5rem;
+    .door :global(.partner-icon) {
+      width: 4rem;
+      height: 4rem;
     }
 
-    .jump__num {
-      grid-area: 1 / 2;
-    }
-
-    .jump__title {
-      grid-area: 3 / 1;
+    .door__title {
       font-size: var(--text-xl);
     }
 
-    .jump__arrow {
-      grid-area: 3 / 2;
-      align-self: end;
+    .door__arrow {
+      right: var(--space-md);
+      bottom: var(--space-md);
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .jump__link,
-    .jump__num {
-      transition: color var(--duration) var(--ease-out);
-    }
-
-    .jump__link::before {
-      transition: transform var(--duration) var(--ease-out);
-    }
-
-    /* Down arrows nudge down, not sideways */
-    .jump__link:is(:hover, :focus-visible) .arrow {
-      transform: translateY(0.2em);
-    }
+  /* ---------- Audience sheets ---------- */
+  .sheets {
+    padding-top: var(--space-md);
   }
 
-  /* One audience: heading on the left (it stays in view on wide screens), detail on the right */
-  .audience {
+  .sheet {
+    position: relative;
+    overflow: clip;
+    padding-block: var(--space-2xl) calc(var(--space-2xl) + var(--radius-xl));
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    scroll-margin-top: 0;
+  }
+
+  /* Each sheet slides up over the bottom of the one before */
+  .sheet + .sheet {
+    margin-top: calc(-1 * var(--radius-xl));
+  }
+
+  .sheet:last-child {
+    padding-bottom: var(--space-2xl);
+    border-radius: var(--radius-xl);
+  }
+
+  .sheet--universities {
+    background:
+      radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--color-emerald) 75%, transparent), transparent 55%),
+      var(--color-green);
+    color: var(--color-on-dark-muted);
+    --icon-stroke: var(--color-cream);
+  }
+
+  .sheet--charities {
+    background: var(--color-cream);
+    box-shadow: 0 -1px 0 var(--color-border);
+  }
+
+  .sheet--funders {
+    background:
+      radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--color-green) 55%, transparent), transparent 60%),
+      var(--color-emerald);
+    color: var(--color-on-emerald-muted);
+    --icon-stroke: var(--color-cream);
+  }
+
+  .sheet--international {
+    background: var(--color-sage-strong);
+    --icon-stroke: var(--color-green);
+  }
+
+  .sheet__grid {
+    position: relative;
+    z-index: 1;
     display: grid;
     gap: var(--space-lg);
   }
 
-  @media (min-width: 56rem) {
-    .audience {
+  .sheet__head {
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: start;
+    align-content: start;
+  }
+
+  /* The big number, with the icon beside it. The number rises from behind its
+     own baseline as the sheet arrives. */
+  .sheet__mark {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-sm);
+    overflow: clip;
+    padding-bottom: 0.1em;
+  }
+
+  .sheet__num {
+    display: block;
+    color: var(--color-emerald);
+    font-family: var(--font-heading);
+    font-size: clamp(4.5rem, 2.5rem + 9vw, 10rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+  }
+
+  .sheet__head :global(.partner-icon) {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .sheet__head h2 {
+    max-width: 14ch;
+    font-size: var(--text-3xl);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .sheet__body :is(p, li) {
+    max-width: 60ch;
+  }
+
+  .sheet__body .lead {
+    font-size: var(--text-xl);
+    line-height: 1.45;
+  }
+
+  /* Text on the two dark sheets */
+  :is(.sheet--universities, .sheet--funders) :is(h2, .lead, strong) {
+    color: var(--color-cream);
+  }
+
+  :is(.sheet--universities, .sheet--funders) .sheet__num {
+    color: var(--color-on-dark-muted);
+  }
+
+  .sheet--funders .sheet__num {
+    color: var(--color-on-emerald-muted);
+  }
+
+  .sheet--universities .assurance {
+    border-left-color: var(--color-cream);
+    color: var(--color-cream);
+  }
+
+  :is(.sheet--universities, .sheet--funders) .points,
+  :is(.sheet--universities, .sheet--funders) .points li::before {
+    border-color: color-mix(in srgb, var(--color-cream) 25%, transparent);
+  }
+
+  :is(.sheet--universities, .sheet--funders) .points li::before {
+    background: color-mix(in srgb, var(--color-cream) 25%, transparent);
+  }
+
+  :is(.sheet--universities, .sheet--funders) .points li::after {
+    border-color: var(--color-cream);
+  }
+
+  /* Outside the UK: a large, slowly turning globe behind the text */
+  .sheet__globe {
+    position: absolute;
+    z-index: 0;
+    right: -8rem;
+    bottom: -8rem;
+    width: 26rem;
+    opacity: 0.12;
+  }
+
+  .sheet__globe :global(.partner-icon) {
+    width: 100%;
+    height: auto;
+    stroke-width: 0.6;
+  }
+
+  @media (min-width: 64rem) {
+    .sheet {
+      padding-block: var(--space-3xl) calc(var(--space-3xl) + var(--radius-xl));
+    }
+
+    .sheet:last-child {
+      padding-bottom: var(--space-3xl);
+    }
+
+    .sheet__grid {
       grid-template-columns: 5fr 7fr;
       gap: var(--space-2xl);
       align-items: start;
     }
 
-    .audience__head {
+    /* The number and heading stay in view while you read the text beside them */
+    .sheet__head {
       position: sticky;
-      top: 7rem;
+      top: var(--space-xl);
+    }
+
+    .sheet__globe {
+      right: -6rem;
+      bottom: -10rem;
+      width: 38rem;
     }
   }
 
-  .audience__head {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: var(--space-sm);
-  }
-
-  .audience__head :global(.partner-icon) {
-    grid-area: 1 / 1;
-  }
-
-  .audience__head h2 {
-    grid-area: 2 / 1 / auto / -1;
-    font-size: var(--text-3xl);
-    line-height: 1.08;
-    letter-spacing: -0.015em;
-  }
-
-  .audience__num {
-    grid-area: 1 / 2;
-    justify-self: end;
-    color: var(--color-emerald);
-    font-family: var(--font-heading);
-    font-size: var(--text-2xl);
-    font-variant-numeric: tabular-nums;
-    font-weight: 500;
-  }
-
-  .audience__body {
-    padding-top: var(--space-2xs);
-  }
-
-  /* Points as ruled rows. Each rule draws across as the row arrives. */
+  /* Points as ruled rows with a check. Each rule draws across as the row arrives. */
   .points {
     padding: 0;
     list-style: none;
@@ -382,7 +566,6 @@ const [universities, charities, funders, international] = audiences;
     transform-origin: left;
   }
 
-  /* A small check, in the brand's emerald */
   .points li::after {
     content: '';
     position: absolute;
@@ -395,17 +578,31 @@ const [universities, charities, funders, international] = audiences;
     transform: rotate(-45deg);
   }
 
-  .points--titled li {
+  /* Charities: the three ways to work together as white tiles */
+  .tiles {
     display: grid;
-    gap: var(--space-3xs);
+    gap: var(--space-xs);
+    padding: 0;
+    list-style: none;
   }
 
-  .points--titled strong {
+  .tile {
+    display: grid;
+    gap: var(--space-3xs);
+    max-width: none;
+    padding: var(--space-md);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    box-shadow: inset 0 0 0 1px var(--color-border), 0 18px 36px -28px rgb(30 61 54 / 0.45);
+  }
+
+  .tile strong {
     color: var(--color-green);
     font-family: var(--font-heading);
-    font-size: var(--text-lg);
+    font-size: var(--text-xl);
     font-weight: 600;
     line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
   }
 
   .assurance {
@@ -415,7 +612,64 @@ const [universities, charities, funders, international] = audiences;
     font-weight: 600;
   }
 
+  /* ---------- Closing ---------- */
+  .close__grid {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .close__title {
+    max-width: 10ch;
+    font-size: clamp(2.75rem, 1.4rem + 5.6vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+
+  .close a:not(.button) {
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 56rem) {
+    .close__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2xl);
+      align-items: end;
+    }
+  }
+
+  /* ---------- Motion ---------- */
   @media screen and (prefers-reduced-motion: no-preference) {
+    /* The headline's words slide up into place, one after another */
+    .phero__title .word > span {
+      animation: word-up 900ms var(--ease-out) calc(120ms + var(--i) * 70ms) backwards;
+    }
+
+    /* Tiles lift on hover, and their icon grows a little */
+    .door {
+      transition: translate var(--duration) var(--ease-out), box-shadow var(--duration) var(--ease-out);
+    }
+
+    .door :global(.partner-icon) {
+      transition: scale var(--duration) var(--ease-out);
+    }
+
+    .door:hover {
+      translate: 0 -6px;
+      box-shadow: 0 24px 40px -24px rgb(30 61 54 / 0.55);
+    }
+
+    .door--charities:hover {
+      box-shadow: inset 0 0 0 1px var(--color-border), 0 24px 40px -24px rgb(30 61 54 / 0.55);
+    }
+
+    .door:hover :global(.partner-icon) {
+      scale: 1.12;
+    }
+
+    .door:hover .door__arrow {
+      translate: 0 4px;
+    }
+
     :global(.js-motion) .points li:not(:global(.is-visible))::before {
       transform: scaleX(0);
     }
@@ -431,6 +685,31 @@ const [universities, charities, funders, international] = audiences;
     :global(.js-motion) .points li:global(.is-visible)::after {
       animation: check-pop 500ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 300ms) backwards;
     }
+
+    .sheet__globe :global(.partner-icon) {
+      animation: turn 90s linear infinite;
+    }
+
+    @supports (animation-timeline: view()) {
+      /* Each sheet's big number drifts up and settles as the sheet arrives */
+      .sheet__num {
+        animation: num-in linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 35%;
+      }
+
+      /* Each sheet after the first eases up into place as it arrives
+         (movement only, so its text is always at full contrast) */
+      .sheet + .sheet {
+        animation: sheet-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 50%;
+      }
+    }
+  }
+
+  @keyframes word-up {
+    from { transform: translateY(105%); }
   }
 
   @keyframes rule-draw {
@@ -444,60 +723,15 @@ const [universities, charities, funders, international] = audiences;
     }
   }
 
-  /* Outside the UK: dark section with a large, slowly turning globe behind */
-  .world {
-    position: relative;
-    overflow: clip;
-    background:
-      radial-gradient(ellipse at 90% 100%, color-mix(in srgb, var(--color-emerald) 70%, transparent), transparent 60%),
-      var(--color-green);
-    --icon-stroke: color-mix(in srgb, var(--color-cream) 80%, var(--color-green));
+  @keyframes turn {
+    to { transform: rotate(360deg); }
   }
 
-  .world .audience {
-    position: relative;
-    z-index: 1;
+  @keyframes num-in {
+    from { transform: translateY(100%); }
   }
 
-  .world .audience__num {
-    color: var(--color-on-dark-muted);
-  }
-
-  .world__globe {
-    position: absolute;
-    right: -8rem;
-    bottom: -8rem;
-    width: 26rem;
-    opacity: 0.12;
-  }
-
-  .world__globe :global(.partner-icon) {
-    width: 100%;
-    height: auto;
-    stroke-width: 0.6;
-  }
-
-  /* Closing call to action: the heading on the left, the message and button on the right */
-  .cta {
-    display: grid;
-    gap: var(--space-md);
-  }
-
-  @media (min-width: 56rem) {
-    .cta {
-      grid-template-columns: 1fr 1.2fr;
-      gap: var(--space-2xl);
-      align-items: start;
-    }
-  }
-
-  .cta h2 {
-    font-size: var(--text-4xl);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-  }
-
-  .cta a:not(.button) {
-    overflow-wrap: anywhere;
+  @keyframes sheet-in {
+    from { transform: translateY(4rem); }
   }
 </style>
