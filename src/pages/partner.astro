@@ -1,15 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Image } from 'astro:assets';
-import icon from '../assets/brand/lockstep-icon.png';
 import PartnerIcon from '../components/PartnerIcon.astro';
 import { site } from '../data/site';
 
 const mailto = `mailto:${site.email}?subject=Partnering%20with%20Lockstep`;
 
-// Layout revamped 2026-12-18 (premium, animated); the wording is unchanged.
+// Layout revamped again 2026-12-21 (Andrew: "completely revamp the partner page without
+// using the logo for now"); the wording is unchanged.
 
-// The four audiences, in page order: used for the jump links and section numbers
+// The four audiences, in page order: used for the opening tiles and section numbers
 const audiences = [
   { id: 'universities', icon: 'university', title: 'Universities and colleges' },
   { id: 'charities', icon: 'charity', title: 'Charities and support services' },
@@ -17,79 +16,64 @@ const audiences = [
   { id: 'international', icon: 'international', title: 'Organisations outside the UK' },
 ] as const;
 const [universities, charities, funders, international] = audiences;
+const num = (i: number) => String(i + 1).padStart(2, '0');
+
+const title = ["Let's", 'help', 'more', 'people', 'regain', 'control,', 'together'];
 ---
 
 <BaseLayout
   title="Partner with us"
   description="Universities, charities, support services and funders: work with Lockstep to help people reduce gambling and stay in control."
 >
-  <!-- Opening: the message and button, with a network of the four kinds of partner
-       linked to Lockstep in the middle -->
-  <section class="phero">
-    <div class="container phero__grid">
-      <div class="phero__text">
-        <h1 class="enter">Let's help more people regain control, together</h1>
-        <p class="phero__lead enter" style="--i: 1">
+  <!-- Opening: a large headline that rises in word by word, the message and button,
+       then four tiles, one for each kind of partner, that jump to their section -->
+  <section class="phero" aria-labelledby="partner-title">
+    <div class="container">
+      <h1 id="partner-title" class="phero__title">
+        {title.map((word, i) => (
+          <><span class="word"><span style={`--i: ${i}`}>{word}</span></span>{' '}</>
+        ))}
+      </h1>
+      <div class="phero__row">
+        <p class="phero__lead enter" style="--i: 5">
           We work with organisations that share our goal: helping people reduce gambling by
           redirecting urges towards healthier, real-world alternatives.
         </p>
-        <div class="button-row enter" style="--i: 2">
+        <div class="enter" style="--i: 6">
           <a class="button" href={mailto}>
             Email us about partnering
           </a>
         </div>
       </div>
-      <div class="net reveal" aria-hidden="true">
-        <svg class="net__lines" viewBox="0 0 100 100" preserveAspectRatio="none">
-          {audiences.map((_, i) => {
-            const x = i % 2 ? 82 : 18;
-            const y = i < 2 ? 18 : 82;
-            return (
-              <g style={`--n: ${i}`}>
-                <path class="net__line" pathLength="1" d={`M${x} ${y} L50 50`} />
-                <path class="net__pulse" pathLength="1" d={`M${x} ${y} L50 50`} />
-              </g>
-            );
-          })}
-        </svg>
-        {audiences.map((item, i) => (
-          <span class:list={['net__node', `net__node--${i + 1}`]} style={`--n: ${i}`}>
-            <PartnerIcon name={item.icon} />
-          </span>
-        ))}
-        <span class="net__ring"></span>
-        <span class="net__hub">
-          <Image src={icon} alt="" width={160} />
-        </span>
-      </div>
-    </div>
-  </section>
 
-  <!-- The four audiences: an index that stays in view on larger screens and lights
-       up the section you're reading, beside a card for each -->
-  <section class="section aud" aria-label="Who we work with">
-    <div class="container aud__grid">
-      <nav class="aud__index" aria-label="Jump to a section">
-        <ul class="jump__list" role="list">
+      <nav class="doors" aria-label="Who we work with">
+        <ul class="doors__list" role="list">
           {audiences.map((item, i) => (
-            <li class="reveal">
-              <a class="jump__link" href={`#${item.id}`}>
-                <span class="jump__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <li class="reveal" style={`--reveal-delay: ${200 + i * 90}ms`}>
+              <a class:list={['door', `door--${item.id}`]} href={`#${item.id}`}>
+                <span class="door__num" aria-hidden="true">{num(i)}</span>
                 <PartnerIcon name={item.icon} />
-                <span class="jump__title">{item.title}</span>
+                <span class="door__title">{item.title}</span>
+                <span class="door__arrow arrow" aria-hidden="true">↓</span>
               </a>
             </li>
           ))}
         </ul>
       </nav>
-      <div class="aud__cards">
-        <section class="acard acard--universities" id={universities.id} aria-labelledby="universities-heading">
-          <header class="acard__head reveal">
-            <span class="acard__num" aria-hidden="true">01</span>
-            <PartnerIcon name={universities.icon} />
-            <h2 id="universities-heading">{universities.title}</h2>
-          </header>
-  <div class="acard__body stack-lg">
+    </div>
+  </section>
+
+  <!-- The four audiences: full-width sheets in the brand colours, each sliding up over
+       the one before. On larger screens the number and heading stay in view beside
+       the text while you read. -->
+  <div class="sheets">
+    <section class="sheet sheet--universities" id={universities.id} aria-labelledby="universities-heading">
+      <div class="container sheet__grid">
+        <header class="sheet__head reveal">
+          <div class="sheet__mark" aria-hidden="true"><span class="sheet__num">01</span><PartnerIcon name={universities.icon} /></div>
+          <h2 id="universities-heading">{universities.title}</h2>
+        </header>
+        <div class="sheet__body stack-lg">
           <p class="lead reveal">
             Offer students a practical, judgement-free tool that sits alongside your existing
             wellbeing and student support services.
@@ -105,43 +89,47 @@ const [universities, charities, funders, international] = audiences;
             <li class="reveal">Connecting Lockstep with your existing support, so students who need more help know where to go</li>
           </ul>
           <p class="assurance reveal">We never share information about individual students.</p>
+        </div>
       </div>
-        </section>
-        <section class="acard acard--charities" id={charities.id} aria-labelledby="charities-heading">
-          <header class="acard__head reveal">
-            <span class="acard__num" aria-hidden="true">02</span>
-            <PartnerIcon name={charities.icon} />
-            <h2 id="charities-heading">{charities.title}</h2>
-          </header>
-  <div class="acard__body stack-lg">
+    </section>
+
+    <section class="sheet sheet--charities" id={charities.id} aria-labelledby="charities-heading">
+      <div class="container sheet__grid">
+        <header class="sheet__head reveal">
+          <div class="sheet__mark" aria-hidden="true"><span class="sheet__num">02</span><PartnerIcon name={charities.icon} /></div>
+          <h2 id="charities-heading">{charities.title}</h2>
+        </header>
+        <div class="sheet__body stack-lg">
           <p class="lead reveal">
             Prevention and treatment work best together. We want to help people find the right
             support at the right time, and to learn from organisations already doing this work.
           </p>
           <p class="reveal">We'd like to work with you on:</p>
-          <ul class="points points--titled" role="list">
-            <li class="reveal">
+          <ul class="tiles" role="list">
+            <li class="tile reveal">
               <strong>Meetings<span class="visually-hidden">:</span></strong> listing your support groups in Lockstep, so people can find
               meetings that fit their situation
             </li>
-            <li class="reveal">
+            <li class="tile reveal" style="--reveal-delay: 90ms">
               <strong>Referrals<span class="visually-hidden">:</span></strong> pointing people who need more help towards your services,
               and offering a lighter-touch option to people who aren't ready for formal treatment
             </li>
-            <li class="reveal">
+            <li class="tile reveal" style="--reveal-delay: 180ms">
               <strong>Co-design and research<span class="visually-hidden">:</span></strong> shaping new features with the people you
               support, and sharing what we learn
             </li>
           </ul>
+        </div>
       </div>
-        </section>
-        <section class="acard acard--funders" id={funders.id} aria-labelledby="funders-heading">
-          <header class="acard__head reveal">
-            <span class="acard__num" aria-hidden="true">03</span>
-            <PartnerIcon name={funders.icon} />
-            <h2 id="funders-heading">{funders.title}</h2>
-          </header>
-  <div class="acard__body stack-lg">
+    </section>
+
+    <section class="sheet sheet--funders" id={funders.id} aria-labelledby="funders-heading">
+      <div class="container sheet__grid">
+        <header class="sheet__head reveal">
+          <div class="sheet__mark" aria-hidden="true"><span class="sheet__num">03</span><PartnerIcon name={funders.icon} /></div>
+          <h2 id="funders-heading">{funders.title}</h2>
+        </header>
+        <div class="sheet__body stack-lg">
           <p class="lead reveal">
             Your support helps us build and test Lockstep with the people who use it, and measure
             what really makes a difference.
@@ -155,15 +143,18 @@ const [universities, charities, funders, international] = audiences;
           <p class="reveal">
             If you'd like to hear more about our plans, we'd be glad to talk.
           </p>
+        </div>
       </div>
-        </section>
-        <section class="acard acard--international" id={international.id} aria-labelledby="international-heading">
-          <header class="acard__head reveal">
-            <span class="acard__num" aria-hidden="true">04</span>
-            <PartnerIcon name={international.icon} />
-            <h2 id="international-heading">{international.title}</h2>
-          </header>
-  <div class="acard__body stack-lg">
+    </section>
+
+    <section class="sheet sheet--international" id={international.id} aria-labelledby="international-heading">
+      <div class="sheet__globe reveal" aria-hidden="true"><PartnerIcon name="international" /></div>
+      <div class="container sheet__grid">
+        <header class="sheet__head reveal">
+          <div class="sheet__mark" aria-hidden="true"><span class="sheet__num">04</span><PartnerIcon name={international.icon} /></div>
+          <h2 id="international-heading">{international.title}</h2>
+        </header>
+        <div class="sheet__body stack-lg">
           <p class="lead reveal">
             Gambling harm isn't only a UK problem. We're looking to bring Lockstep to new countries
             by working with NGOs and public agencies that already know their communities.
@@ -172,29 +163,25 @@ const [universities, charities, funders, international] = audiences;
             We provide the app and adapt it for each country, from language to local support
             services and meetings. Our partners lead how it reaches people locally.
           </p>
-      </div>
-
-          <div class="acard__globe reveal" aria-hidden="true"><PartnerIcon name="international" /></div>
-        </section>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="partner-cta-heading">
-    <div class="container">
-      <div class="cta-panel section--dark cta reveal">
-        <h2 id="partner-cta-heading">Start a conversation</h2>
-        <div class="cta__copy stack-lg">
-          <p class="lead">
-            Tell us a little about your organisation and what you have in mind. We'll get back to
-            you. You can also write to us directly at <a href={`mailto:${site.email}`}>{site.email}</a>.
-          </p>
-          <p>
-            <a class="button button--light" href={mailto}>
-              Email us about partnering <span class="arrow" aria-hidden="true">→</span>
-            </a>
-          </p>
         </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Closing: a large heading, with the message, address and button beside it -->
+  <section class="section close" aria-labelledby="partner-cta-heading">
+    <div class="container close__grid">
+      <h2 id="partner-cta-heading" class="close__title reveal">Start a conversation</h2>
+      <div class="close__copy stack-lg reveal" style="--reveal-delay: 120ms">
+        <p class="lead">
+          Tell us a little about your organisation and what you have in mind. We'll get back to
+          you. You can also write to us directly at <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+        <p>
+          <a class="button" href={mailto}>
+            Email us about partnering <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </p>
       </div>
     </div>
   </section>
@@ -206,255 +193,115 @@ const [universities, charities, funders, international] = audiences;
     padding-block: var(--space-2xl) var(--space-xl);
   }
 
-  .phero__grid {
+  .phero__title {
+    max-width: 15ch;
+    font-size: clamp(2.75rem, 1.2rem + 6.4vw, 6.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+
+  /* Each word sits in its own window, so it can slide up from behind the line */
+  .phero__title .word {
+    display: inline-block;
+    overflow: clip;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+    vertical-align: top;
+  }
+
+  .phero__title .word > span {
+    display: inline-block;
+  }
+
+  .phero__row {
     display: grid;
-    gap: var(--space-xl);
-    align-items: center;
-  }
-
-  .phero__text > * + * {
-    margin-top: var(--space-md);
-  }
-
-  .phero h1 {
-    max-width: 14ch;
-    font-size: clamp(2.5rem, 1.4rem + 4.6vw, 5.25rem);
-    line-height: 1;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
   }
 
   .phero__lead {
-    max-width: 40ch;
+    max-width: 42ch;
     color: var(--color-green);
     font-size: var(--text-xl);
     line-height: 1.45;
   }
 
-  /* The network: four partner icons in circles, linked to Lockstep in the middle */
-  .net {
-    position: relative;
-    width: min(100%, 22rem);
-    aspect-ratio: 1;
-    margin-inline: auto;
-  }
-
-  .net__lines {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-
-  .net__line,
-  .net__pulse {
-    fill: none;
-    vector-effect: non-scaling-stroke;
-    stroke-linecap: round;
-  }
-
-  .net__line {
-    stroke: color-mix(in srgb, var(--color-green) 22%, transparent);
-    stroke-width: 1.5;
-  }
-
-  /* A short, soft light that runs along a line towards Lockstep */
-  .net__pulse {
-    stroke: var(--color-emerald);
-    stroke-width: 4;
-    stroke-dasharray: 0.08 1;
-    stroke-dashoffset: 0.08;
-    opacity: 0;
-    filter: drop-shadow(0 0 3px color-mix(in srgb, var(--color-emerald) 60%, transparent));
-  }
-
-  .net__node,
-  .net__hub {
-    position: absolute;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    translate: -50% -50%;
-  }
-
-  .net__node {
-    width: 26%;
-    aspect-ratio: 1;
-    background: var(--color-white);
-    box-shadow: inset 0 0 0 1px var(--color-border), 0 18px 40px -22px rgb(30 61 54 / 0.5);
-  }
-
-  .net__node :global(.partner-icon) {
-    width: 48%;
-    height: auto;
-  }
-
-  /* Each circle takes the colour of its card below */
-  .net__node--1 { left: 18%; top: 18%; background: var(--color-green); --icon-stroke: var(--color-cream); }
-  .net__node--2 { left: 82%; top: 18%; background: var(--color-sage-strong); }
-  .net__node--3 { left: 18%; top: 82%; background: var(--color-emerald); --icon-stroke: var(--color-cream); }
-  .net__node--4 { left: 82%; top: 82%; }
-
-  /* Lockstep in the middle: the app icon, only resized. Its own cream background
-     sits straight on the cream page, so it needs no frame. */
-  .net__hub {
-    left: 50%;
-    top: 50%;
-    width: 25%;
-    border-radius: 0;
-  }
-
-  /* A ripple that spreads from Lockstep each time a light arrives */
-  .net__ring {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 34%;
-    aspect-ratio: 1;
-    border: 2px solid var(--color-emerald);
-    border-radius: 50%;
-    translate: -50% -50%;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .net__hub img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
   @media (min-width: 56rem) {
-    .net {
-      width: min(100%, 30rem);
-    }
-
     .phero {
       padding-block: var(--space-3xl) var(--space-2xl);
     }
 
-    .phero__grid {
-      grid-template-columns: 1.15fr 1fr;
+    .phero__row {
+      grid-template-columns: 1fr auto;
+      align-items: end;
       gap: var(--space-2xl);
+      margin-top: var(--space-xl);
     }
   }
 
-  /* ---------- Audiences ---------- */
-  .aud {
-    padding-top: var(--space-lg);
+  /* Four tiles, one per kind of partner, each in the colour of its sheet below */
+  .doors {
+    margin-top: var(--space-xl);
   }
 
-  .aud__grid {
+  .doors__list {
     display: grid;
-    gap: var(--space-xl);
-  }
-
-  /* Index: a ruled contents list. On hover, or for the section being read, a
-     deep-green fill sits behind the link and the text turns cream. */
-  .jump__list {
-    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xs);
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--color-border);
   }
 
-  .jump__list li {
+  .doors__list li {
     max-width: none;
-    border-bottom: 1px solid var(--color-border);
   }
 
-  .jump__link {
+  .door {
     position: relative;
-    isolation: isolate;
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    min-height: 3.25rem;
-    padding: var(--space-xs) var(--space-sm);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--space-sm);
+    height: 100%;
+    min-height: 11rem;
+    padding: var(--space-sm);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    box-shadow: inset 0 0 0 1px var(--color-border);
     color: var(--color-green);
-    font-weight: 600;
     text-decoration: none;
-    border-radius: var(--radius-md);
-    transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+    --icon-stroke: var(--color-green);
   }
 
-  .jump__link:is(:hover, :focus-visible) {
+  .door--universities {
     background: var(--color-green);
+    box-shadow: none;
     color: var(--color-cream);
     --icon-stroke: var(--color-cream);
   }
 
-  .jump__link :global(.partner-icon) {
-    flex: none;
-    width: 1.6rem;
-    height: 1.6rem;
-  }
-
-  /* Follows the link's colour, so it stays readable when the row lights up */
-  .jump__num {
-    font-size: var(--text-sm);
-    font-variant-numeric: tabular-nums;
-    opacity: 0.8;
-  }
-
-  .aud__cards {
-    display: grid;
-    gap: var(--space-md);
-  }
-
-  /* Each audience is a large rounded card in its own brand colour */
-  .acard {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-    display: grid;
-    gap: var(--space-lg);
-    padding: var(--space-lg) var(--space-md);
-    border-radius: var(--radius-xl);
+  .door--charities {
     background: var(--color-white);
-    box-shadow: inset 0 0 0 1px var(--color-border), 0 24px 48px -32px rgb(30 61 54 / 0.4);
-    scroll-margin-top: var(--space-lg);
   }
 
-  .acard--universities {
-    background:
-      radial-gradient(ellipse at 90% 100%, color-mix(in srgb, var(--color-emerald) 70%, transparent), transparent 60%),
-      var(--color-green);
-    color: var(--color-on-dark-muted);
-    --icon-stroke: color-mix(in srgb, var(--color-cream) 80%, var(--color-green));
-  }
-
-  .acard--charities {
-    background: var(--color-sage-strong);
-  }
-
-  .acard--funders {
+  .door--funders {
     background: var(--color-emerald);
-    color: var(--color-on-emerald-muted);
+    box-shadow: none;
+    color: var(--color-cream);
     --icon-stroke: var(--color-cream);
   }
 
-  /* Outside the UK: white, with its icon and turning globe in the dark green */
-  .acard--international {
-    --icon-stroke: var(--color-green);
+  .door--international {
+    background: var(--color-sage-strong);
+    box-shadow: none;
   }
 
-  .acard__head {
-    display: grid;
-    gap: var(--space-sm);
-    justify-items: start;
+  .door:focus-visible {
+    outline: var(--focus-ring);
+    outline-color: var(--color-green);
+    outline-offset: var(--focus-offset);
   }
 
-  .acard__head :global(.partner-icon) {
-    width: 3rem;
-    height: 3rem;
-  }
-
-  .acard__head h2 {
-    font-size: var(--text-3xl);
-  }
-
-  .acard__num {
-    color: var(--color-emerald);
+  .door__num {
     font-family: var(--font-heading);
     font-size: var(--text-sm);
     font-weight: 600;
@@ -462,82 +309,240 @@ const [universities, charities, funders, international] = audiences;
     letter-spacing: 0.04em;
   }
 
-  .acard__body {
-    position: relative;
-    z-index: 1;
+  .door :global(.partner-icon) {
+    align-self: center;
+    width: 2.75rem;
+    height: 2.75rem;
   }
 
-  .acard__body :is(p, li) {
+  .door__title {
+    padding-right: 1.5rem;
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
+  }
+
+  .door__arrow {
+    position: absolute;
+    right: var(--space-sm);
+    bottom: var(--space-sm);
+    font-size: var(--text-lg);
+  }
+
+  @media (min-width: 56rem) {
+    .doors {
+      margin-top: var(--space-2xl);
+    }
+
+    .doors__list {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .door {
+      min-height: 17rem;
+      padding: var(--space-md);
+      border-radius: var(--radius-xl);
+    }
+
+    .door :global(.partner-icon) {
+      width: 4rem;
+      height: 4rem;
+    }
+
+    .door__title {
+      font-size: var(--text-xl);
+    }
+
+    .door__arrow {
+      right: var(--space-md);
+      bottom: var(--space-md);
+    }
+  }
+
+  /* ---------- Audience sheets ---------- */
+  .sheets {
+    padding-top: var(--space-md);
+  }
+
+  .sheet {
+    position: relative;
+    overflow: clip;
+    padding-block: var(--space-2xl) calc(var(--space-2xl) + var(--radius-xl));
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    scroll-margin-top: 0;
+  }
+
+  /* Each sheet slides up over the bottom of the one before */
+  .sheet + .sheet {
+    margin-top: calc(-1 * var(--radius-xl));
+  }
+
+  .sheet:last-child {
+    padding-bottom: var(--space-2xl);
+    border-radius: var(--radius-xl);
+  }
+
+  .sheet--universities {
+    background:
+      radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--color-emerald) 75%, transparent), transparent 55%),
+      var(--color-green);
+    color: var(--color-on-dark-muted);
+    --icon-stroke: var(--color-cream);
+  }
+
+  .sheet--charities {
+    background: var(--color-cream);
+    box-shadow: 0 -1px 0 var(--color-border);
+  }
+
+  .sheet--funders {
+    background:
+      radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--color-green) 55%, transparent), transparent 60%),
+      var(--color-emerald);
+    color: var(--color-on-emerald-muted);
+    --icon-stroke: var(--color-cream);
+  }
+
+  .sheet--international {
+    background: var(--color-sage-strong);
+    --icon-stroke: var(--color-green);
+  }
+
+  .sheet__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .sheet__head {
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: start;
+    align-content: start;
+  }
+
+  /* The big number, with the icon beside it. The number rises from behind its
+     own baseline as the sheet arrives. */
+  .sheet__mark {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-sm);
+    overflow: clip;
+    padding-bottom: 0.1em;
+  }
+
+  .sheet__num {
+    display: block;
+    color: var(--color-emerald);
+    font-family: var(--font-heading);
+    font-size: clamp(4.5rem, 2.5rem + 9vw, 10rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+  }
+
+  .sheet__head :global(.partner-icon) {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .sheet__head h2 {
+    max-width: 14ch;
+    font-size: var(--text-3xl);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .sheet__body :is(p, li) {
     max-width: 60ch;
   }
 
-  /* Text on the two dark cards */
-  .acard--universities .assurance {
+  .sheet__body .lead {
+    font-size: var(--text-xl);
+    line-height: 1.45;
+  }
+
+  /* Text on the two dark sheets */
+  :is(.sheet--universities, .sheet--funders) :is(h2, .lead, strong) {
+    color: var(--color-cream);
+  }
+
+  :is(.sheet--universities, .sheet--funders) .sheet__num {
+    color: var(--color-on-dark-muted);
+  }
+
+  .sheet--funders .sheet__num {
+    color: var(--color-on-emerald-muted);
+  }
+
+  .sheet--universities .assurance {
     border-left-color: var(--color-cream);
     color: var(--color-cream);
   }
 
-  :is(.acard--universities, .acard--funders) :is(h2, .lead, strong) {
-    color: var(--color-cream);
-  }
-
-  :is(.acard--universities, .acard--funders) .acard__num {
-    color: var(--color-on-dark-muted);
-  }
-
-  :is(.acard--universities, .acard--funders) .points,
-  :is(.acard--universities, .acard--funders) .points li::before {
+  :is(.sheet--universities, .sheet--funders) .points,
+  :is(.sheet--universities, .sheet--funders) .points li::before {
     border-color: color-mix(in srgb, var(--color-cream) 25%, transparent);
   }
 
-  :is(.acard--universities, .acard--funders) .points li::before {
+  :is(.sheet--universities, .sheet--funders) .points li::before {
     background: color-mix(in srgb, var(--color-cream) 25%, transparent);
   }
 
-  :is(.acard--universities, .acard--funders) .points li::after {
+  :is(.sheet--universities, .sheet--funders) .points li::after {
     border-color: var(--color-cream);
   }
 
   /* Outside the UK: a large, slowly turning globe behind the text */
-  .acard__globe {
+  .sheet__globe {
     position: absolute;
     z-index: 0;
-    right: -6rem;
-    bottom: -6rem;
-    width: 22rem;
-    opacity: 0.14;
+    right: -8rem;
+    bottom: -8rem;
+    width: 26rem;
+    opacity: 0.12;
   }
 
-  .acard__globe :global(.partner-icon) {
+  .sheet__globe :global(.partner-icon) {
     width: 100%;
     height: auto;
     stroke-width: 0.6;
   }
 
-  @media (min-width: 48rem) {
-    .acard {
-      padding: var(--space-xl);
-    }
-  }
-
   @media (min-width: 64rem) {
-    .aud__grid {
-      grid-template-columns: 17rem 1fr;
+    .sheet {
+      padding-block: var(--space-3xl) calc(var(--space-3xl) + var(--radius-xl));
+    }
+
+    .sheet:last-child {
+      padding-bottom: var(--space-3xl);
+    }
+
+    .sheet__grid {
+      grid-template-columns: 5fr 7fr;
       gap: var(--space-2xl);
       align-items: start;
     }
 
-    .aud__index {
+    /* The number and heading stay in view while you read the text beside them */
+    .sheet__head {
       position: sticky;
       top: var(--space-xl);
     }
 
-    .aud__cards {
-      gap: var(--space-lg);
+    .sheet__globe {
+      right: -6rem;
+      bottom: -10rem;
+      width: 38rem;
     }
   }
 
-  /* Points as ruled rows. Each rule draws across as the row arrives. */
+  /* Points as ruled rows with a check. Each rule draws across as the row arrives. */
   .points {
     padding: 0;
     list-style: none;
@@ -561,7 +566,6 @@ const [universities, charities, funders, international] = audiences;
     transform-origin: left;
   }
 
-  /* A small check, in the brand's emerald */
   .points li::after {
     content: '';
     position: absolute;
@@ -574,17 +578,31 @@ const [universities, charities, funders, international] = audiences;
     transform: rotate(-45deg);
   }
 
-  .points--titled li {
+  /* Charities: the three ways to work together as white tiles */
+  .tiles {
     display: grid;
-    gap: var(--space-3xs);
+    gap: var(--space-xs);
+    padding: 0;
+    list-style: none;
   }
 
-  .points--titled strong {
+  .tile {
+    display: grid;
+    gap: var(--space-3xs);
+    max-width: none;
+    padding: var(--space-md);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    box-shadow: inset 0 0 0 1px var(--color-border), 0 18px 36px -28px rgb(30 61 54 / 0.45);
+  }
+
+  .tile strong {
     color: var(--color-green);
     font-family: var(--font-heading);
-    font-size: var(--text-lg);
+    font-size: var(--text-xl);
     font-weight: 600;
     line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
   }
 
   .assurance {
@@ -594,7 +612,64 @@ const [universities, charities, funders, international] = audiences;
     font-weight: 600;
   }
 
+  /* ---------- Closing ---------- */
+  .close__grid {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .close__title {
+    max-width: 10ch;
+    font-size: clamp(2.75rem, 1.4rem + 5.6vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+
+  .close a:not(.button) {
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 56rem) {
+    .close__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2xl);
+      align-items: end;
+    }
+  }
+
+  /* ---------- Motion ---------- */
   @media screen and (prefers-reduced-motion: no-preference) {
+    /* The headline's words slide up into place, one after another */
+    .phero__title .word > span {
+      animation: word-up 900ms var(--ease-out) calc(120ms + var(--i) * 70ms) backwards;
+    }
+
+    /* Tiles lift on hover, and their icon grows a little */
+    .door {
+      transition: translate var(--duration) var(--ease-out), box-shadow var(--duration) var(--ease-out);
+    }
+
+    .door :global(.partner-icon) {
+      transition: scale var(--duration) var(--ease-out);
+    }
+
+    .door:hover {
+      translate: 0 -6px;
+      box-shadow: 0 24px 40px -24px rgb(30 61 54 / 0.55);
+    }
+
+    .door--charities:hover {
+      box-shadow: inset 0 0 0 1px var(--color-border), 0 24px 40px -24px rgb(30 61 54 / 0.55);
+    }
+
+    .door:hover :global(.partner-icon) {
+      scale: 1.12;
+    }
+
+    .door:hover .door__arrow {
+      translate: 0 4px;
+    }
+
     :global(.js-motion) .points li:not(:global(.is-visible))::before {
       transform: scaleX(0);
     }
@@ -610,6 +685,31 @@ const [universities, charities, funders, international] = audiences;
     :global(.js-motion) .points li:global(.is-visible)::after {
       animation: check-pop 500ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 300ms) backwards;
     }
+
+    .sheet__globe :global(.partner-icon) {
+      animation: turn 90s linear infinite;
+    }
+
+    @supports (animation-timeline: view()) {
+      /* Each sheet's big number drifts up and settles as the sheet arrives */
+      .sheet__num {
+        animation: num-in linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 35%;
+      }
+
+      /* Each sheet after the first eases up into place as it arrives
+         (movement only, so its text is always at full contrast) */
+      .sheet + .sheet {
+        animation: sheet-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 50%;
+      }
+    }
+  }
+
+  @keyframes word-up {
+    from { transform: translateY(105%); }
   }
 
   @keyframes rule-draw {
@@ -623,146 +723,15 @@ const [universities, charities, funders, international] = audiences;
     }
   }
 
-  /* ---------- Motion ---------- */
-  @media (prefers-reduced-motion: no-preference) {
-    /* The links draw out from each partner to Lockstep, then a light keeps
-       travelling along each one towards the middle, in turn */
-    :global(.js-motion) .net:not(:global(.is-visible)) .net__line {
-      stroke-dashoffset: 1;
-      stroke-dasharray: 1 1;
-    }
-
-    :global(.js-motion) .net:global(.is-visible) .net__line {
-      animation: line-draw 900ms var(--ease-out) calc(300ms + var(--n) * 150ms) backwards;
-    }
-
-    /* One light every second, each from the next partner round, arriving with a ripple */
-    :global(.js-motion) .net:global(.is-visible) .net__pulse {
-      animation: pulse-run 4s cubic-bezier(0.45, 0, 0.55, 1) calc(1.6s + var(--n) * 1s) infinite;
-    }
-
-    :global(.js-motion) .net:global(.is-visible) .net__ring {
-      animation: ripple 1s var(--ease-out) 2.6s infinite;
-    }
-
-    :global(.js-motion) .net:not(:global(.is-visible)) :is(.net__node, .net__hub) {
-      opacity: 0;
-    }
-
-    :global(.js-motion) .net:global(.is-visible) .net__hub {
-      animation: pop-in 700ms var(--ease-out) 100ms backwards;
-    }
-
-    :global(.js-motion) .net:global(.is-visible) .net__node {
-      animation:
-        pop-in 700ms var(--ease-out) calc(250ms + var(--n) * 150ms) backwards,
-        bob 6s ease-in-out calc(1.2s + var(--n) * -1.5s) infinite;
-    }
-
-    .acard__globe :global(.partner-icon) {
-      animation: turn 90s linear infinite;
-    }
-
-    /* Each card eases up into place as it arrives (movement only, so its text is
-       always at full contrast) */
-    @supports (animation-timeline: view()) {
-      .acard {
-        animation: card-in linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 60%;
-      }
-    }
-
-    /* The index lights up the section being read: from when the card's top
-       reaches the middle of the screen until its bottom passes it */
-    @supports (animation-timeline: view()) {
-      @media (min-width: 64rem) {
-        .aud__grid {
-          timeline-scope: --aud-1, --aud-2, --aud-3, --aud-4;
-        }
-
-        .acard:nth-child(1) { view-timeline: --aud-1 block; }
-        .acard:nth-child(2) { view-timeline: --aud-2 block; }
-        .acard:nth-child(3) { view-timeline: --aud-3 block; }
-        .acard:nth-child(4) { view-timeline: --aud-4 block; }
-
-        .jump__link {
-          animation-name: spy;
-          animation-timing-function: linear;
-          animation-range: cover 50vh cover calc(100% - 50vh);
-        }
-
-        .jump__list li:nth-child(1) .jump__link { animation-timeline: --aud-1; }
-        .jump__list li:nth-child(2) .jump__link { animation-timeline: --aud-2; }
-        .jump__list li:nth-child(3) .jump__link { animation-timeline: --aud-3; }
-        .jump__list li:nth-child(4) .jump__link { animation-timeline: --aud-4; }
-      }
-    }
-  }
-
-  @keyframes line-draw {
-    from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-    to { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
-  }
-
-  @keyframes pulse-run {
-    0% { stroke-dashoffset: 0.08; opacity: 0; }
-    8% { opacity: 1; }
-    40% { stroke-dashoffset: -0.92; opacity: 1; }
-    45%, 100% { stroke-dashoffset: -0.92; opacity: 0; }
-  }
-
-  @keyframes ripple {
-    0% { opacity: 0.5; transform: scale(0.85); }
-    100% { opacity: 0; transform: scale(1.5); }
-  }
-
-  @keyframes card-in {
-    from { transform: translateY(3rem) scale(0.96); }
-  }
-
-  @keyframes pop-in {
-    from { opacity: 0; transform: scale(0.6); }
-  }
-
-  @keyframes bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-  }
-
   @keyframes turn {
     to { transform: rotate(360deg); }
   }
 
-  @keyframes spy {
-    from, to {
-      background: var(--color-green);
-      color: var(--color-cream);
-      --icon-stroke: var(--color-cream);
-    }
+  @keyframes num-in {
+    from { transform: translateY(100%); }
   }
 
-  /* Closing call to action: the heading on the left, the message and button on the right */
-  .cta {
-    display: grid;
-    gap: var(--space-md);
-  }
-
-  @media (min-width: 56rem) {
-    .cta {
-      grid-template-columns: 1fr 1.2fr;
-      gap: var(--space-2xl);
-      align-items: start;
-    }
-  }
-
-  .cta h2 {
-    font-size: var(--text-4xl);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-  }
-
-  .cta a:not(.button) {
-    overflow-wrap: anywhere;
+  @keyframes sheet-in {
+    from { transform: translateY(4rem); }
   }
 </style>
