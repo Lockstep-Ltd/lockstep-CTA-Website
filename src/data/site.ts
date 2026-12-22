@@ -12,7 +12,9 @@ export const site = {
   ogImageAlt: 'Lockstep: Regain control. Redirect the urge.',
   locale: 'en_GB',
   // The "Download" link on the original site (Lockstep: Habit Management App, iOS).
-  appStoreUrl: 'https://apps.apple.com/app/id6772143111',
+  // UK store link: the app is only in the UK store, and a link with no country sends
+  // desktop browsers to the US store, which shows "not found" (fixed 2026-12-21).
+  appStoreUrl: 'https://apps.apple.com/gb/app/id6772143111',
   appStoreId: '6772143111',
   // TODO: change to 'Lockstep UK' once Apple approves the app's rename (requested by Andrew, 2026-10-16).
   appStoreName: 'Lockstep: Habit Management',

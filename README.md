@@ -222,7 +222,7 @@ The Lockstep app lists articles from `https://lockstep.uk/articles.json` and ope
 
 [vercel.json](vercel.json) redirects the old site's addresses so saved and shared links keep working:
 
-- **Home page sections:** `/?section=…` links go to the matching page. `philosophy` goes to `/about/#philosophy` and `status` goes to `/#status`.
+- **Home page sections:** `/?section=…` links go to the matching page. `philosophy` goes to `/about/#philosophy` and `status` goes to `/index.html#status` (the home page under another address: Vercel keeps the query on a redirect, so sending it to `/` would match this rule again and loop).
 - **Old pages:** `/index` and `/mobile_index` go to the home page.
 - **Legal pages:** these keep their exact old URLs, so they need no redirects.
 
