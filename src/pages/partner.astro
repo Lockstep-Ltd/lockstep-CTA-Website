@@ -331,6 +331,38 @@ const title = ["Let's", 'help', 'more', 'people', 'regain', 'control,', 'togethe
     font-size: var(--text-lg);
   }
 
+  /* The narrowest phones (iPhone SE): two tiles side by side leave no room for
+     "Organisations", so each tile becomes a full-width row instead */
+  @media (max-width: 23.99rem) {
+    .doors__list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xs);
+    }
+
+    .door {
+      grid-template-columns: auto auto 1fr auto;
+      grid-template-rows: none;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 4rem;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .door :global(.partner-icon) {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    .door__title {
+      padding-right: 0;
+      font-size: var(--text-base);
+    }
+
+    .door__arrow {
+      position: static;
+    }
+  }
+
   @media (min-width: 56rem) {
     .doors {
       margin-top: var(--space-2xl);
