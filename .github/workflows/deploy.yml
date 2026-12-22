@@ -8,6 +8,10 @@
 #     VERCEL_PROJECT_ID  - from the same file
 #   In Vercel, turn off the automatic Git integration for this project so
 #   the site isn't deployed twice.
+#
+# Actions are pinned to a commit SHA, with the version in a comment, so a tag moved upstream
+# can't change what runs here. To update one, look up the commit its tag points to, e.g.
+#   gh api repos/actions/checkout/git/ref/tags/v7 --jq .object.sha
 
 name: Build and deploy
 
@@ -27,8 +31,6 @@ permissions:
   contents: read
 
 env:
-  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
   VERCEL_CLI_VERSION: 62.4.0
 
 jobs:
@@ -37,8 +39,8 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -49,19 +51,26 @@ jobs:
 
   deploy:
     name: Deploy to Vercel (production)
-    if: github.event_name != 'pull_request'
+    # Production only ever comes from main: a manual run on any other branch skips this job.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
+    # The Vercel secrets are only given to this job, never to pull request builds.
+    # The CLI reads the token from VERCEL_TOKEN, so it isn't on the command line.
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - name: Pull Vercel project settings
-        run: npx --yes vercel@${{ env.VERCEL_CLI_VERSION }} pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+        run: npx --yes vercel@${{ env.VERCEL_CLI_VERSION }} pull --yes --environment=production
       - name: Build
-        run: npx --yes vercel@${{ env.VERCEL_CLI_VERSION }} build --prod --token=${{ secrets.VERCEL_TOKEN }}
+        run: npx --yes vercel@${{ env.VERCEL_CLI_VERSION }} build --prod
       - name: Deploy
-        run: npx --yes vercel@${{ env.VERCEL_CLI_VERSION }} deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+        run: npx --yes vercel@${{ env.VERCEL_CLI_VERSION }} deploy --prebuilt --prod
