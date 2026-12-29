@@ -32,7 +32,7 @@ All text/background pairings used on the site pass WCAG AAA contrast (7:1 or hig
 
 ### Logo
 
-The logo (a padlock with steps, plus the "Lockstep" wordmark) and the app icon are Lockstep's original artwork, kept in [src/assets/brand/](src/assets/brand/README.md). **Never redraw, recolour or retype them.** Only resizing is allowed. On dark green areas the logo sits on a cream tile instead of being recoloured. The favicon, Apple touch icon and social sharing images are all resized from the original icon.
+The logo (a padlock with steps, plus the "Lockstep" wordmark) and the app icon are Lockstep's official artwork (updated at Andrew's request on 2026-12-29), kept in [src/assets/brand/](src/assets/brand/README.md). **Never redraw, recolour or retype them.** Only resizing is allowed. On dark green areas the logo sits on a cream tile instead of being recoloured. The favicon, Apple touch icon and social sharing images all use the same lock.
 
 ### Typography
 
@@ -100,9 +100,9 @@ The site has no logins, accounts or database. Every page is static except one sm
 .
 ├── .github/workflows/deploy.yml   # Build check on PRs; deploy to Vercel on push to main
 ├── public/                        # Files served as-is
-│   ├── favicon.ico                # 16, 32 and 48px, resized from the original app icon
-│   ├── icon-192.png               # Resized from the original app icon (search results, Android)
-│   ├── apple-touch-icon.png       # Resized from the original app icon
+│   ├── favicon.ico                # 16, 32 and 48px, made from the official logo
+│   ├── icon-192.png               # Made from the official logo (search results, Android)
+│   ├── apple-touch-icon.png       # Made from the official logo
 │   └── robots.txt
 ├── scripts/
 │   └── check-launch.mjs           # Lists remaining placeholders/TODOs (npm run check:launch)
@@ -117,7 +117,7 @@ The site has no logins, accounts or database. Every page is static except one sm
 │   │   ├── Figure.astro           # Image slot: placeholder until a photo is supplied
 │   │   ├── SupportSignpost.astro  # Full UK support services list (Contact page)
 │   │   └── PageHero.astro         # Page title + intro block
-│   ├── assets/brand/              # Original logo, icon and lock artwork (do not modify)
+│   ├── assets/brand/              # Official logo, icon and lock artwork (do not modify)
 │   ├── assets/images/             # Photos and screenshots, optimised at build
 │   ├── content/articles/          # One Markdown file per article
 │   ├── content/legal/             # Privacy policy, terms, community guidelines, affiliate disclosure
@@ -246,7 +246,7 @@ Put photos and screenshots in `src/assets/images/` and pass them to `<Figure src
 - **App facts:** the app and the Chrome extension are both free (confirmed by Andrew, 2026-10-16), so the search engine data includes a free `Offer` and the app's feature list. The extension's full name is "Lockstep: Gambling Content Blocker" (as on the Chrome Web Store); use it rather than just "Lockstep".
 - **AI assistants:** `/llms.txt` (built by `src/pages/llms.txt.ts`) is a plain-text summary of the site and a list of its pages and articles, following [llmstxt.org](https://llmstxt.org). New articles appear in it automatically; it reuses wording already on the site. `robots.txt` allows all crawlers, AI ones included (checked 2026-10-16: GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and others all get through).
 - **Article dates:** the publish date is `date`. If you change an article in a meaningful way, set `updated` (the "Last updated" field in Keystatic). It isn't shown on the page; it goes into the sitemap and the search engine data.
-- **Icons:** Google shows the site icon next to search results and needs one that's a multiple of 48px, so `favicon.ico` includes a 48px size and there's a 192px PNG. Both are resized from the original icon, centred on cream like the Apple touch icon (the original isn't square).
+- **Icons:** Google shows the site icon next to search results and needs one that's a multiple of 48px, so `favicon.ico` includes a 48px size and there's a 192px PNG. The favicon is the cream lock on a green tile, so it stays readable at small sizes; the 192px PNG and Apple touch icon are the green lock centred on cream.
 - **App banner:** an `apple-itunes-app` meta tag makes Safari on iPhone show a "Get the app" banner linking to the App Store. It's built into Safari: no script, nothing tracked. Check changes with Google's [Rich Results Test](https://search.google.com/test/rich-results).
 - **Sharing images:** generated at build time by `src/pages/og/[...route].ts`.
 

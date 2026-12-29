@@ -1,13 +1,13 @@
 # Brand artwork
 
-These are Lockstep's own logo files, taken from the original lockstep.uk site.
+These are Lockstep's official logo files. The logo was updated at Andrew's request on 2026-12-29: the small step outside the lock is gone, and the steps now start inside the lock. The earlier artwork is in the git history.
 **Do not redraw, recolour or modify them.** Only resizing is allowed.
 
 | File | What it is |
 |---|---|
-| `lockstep-logo.png` | Full logo (padlock-and-steps mark + "Lockstep" wordmark). Original artwork, with the empty margin around it cropped off; the logo itself is unchanged. |
+| `lockstep-logo.png` | Full logo (padlock-and-steps mark + "Lockstep" wordmark), 1600px wide, transparent background. Exported from `lockstep-logo.svg`. |
+| `lockstep-logo.svg` | The same logo as vector artwork: the master file. Lock `#2D5B4F`, wordmark `#283538`. |
 | `lockstep-icon.png` | The app icon (mark only, on cream). Used for the favicon, Apple touch icon and social sharing images. |
-| `lockstep-icon-proposed.png` | **Proposal, not yet agreed:** `lockstep-icon.png` with the small step outside the lock removed and the steps starting flat from the lock's left edge, and its green matched to the main logo (`lockstep-logo.png`), at Andrew's request (2026-12-21). Not used on the site yet. |
 | `lock-steps.webp` | Lock-and-steps illustration from the old home page (first frame of the original animation, resized). |
 
 The logo is dark green on a transparent background, so on dark green areas (e.g. the footer)

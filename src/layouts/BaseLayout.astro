@@ -56,7 +56,7 @@ const ogImageUrl = new URL(ogImage, Astro.site);
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
-    <!-- Favicons are resized copies of the original app icon (src/assets/brand/lockstep-icon.png) -->
+    <!-- Favicons are made from the official logo (see src/assets/brand/README.md) -->
     <!-- Google shows the icon in search results and needs one at least 48px square -->
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
