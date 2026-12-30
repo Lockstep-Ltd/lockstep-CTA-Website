@@ -58,8 +58,9 @@ const ogImageUrl = new URL(ogImage, Astro.site);
 
     <!-- Favicons are made from the official logo (see src/assets/brand/README.md) -->
     <!-- Google shows the icon in search results and needs one at least 48px square -->
-    <!-- ?v=2 makes browsers and Google fetch the new logo's icons (2026-12-30). Bump it when the icons change again. -->
-    <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48" />
+    <!-- ?v= makes browsers and Google fetch the new logo's icons (2026-12-30). Bump it when an icon changes again.
+         The favicon is on v=3: v=2 briefly served a colour-reversed version. -->
+    <link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/icon-192.png?v=2" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <!-- Safari on iPhone shows a "Get the app" banner for the Lockstep app. No script, nothing tracked. -->
