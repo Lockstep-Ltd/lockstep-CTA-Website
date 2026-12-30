@@ -26,7 +26,7 @@ const organization = {
   legalName: site.company.legalName,
   url: `${site.url}/`,
   // Resized copy of the original app icon (180×180)
-  logo: abs('/apple-touch-icon.png'),
+  logo: abs('/apple-touch-icon.png?v=2'),
   email: site.email,
   founder: { '@id': founderId },
   description: site.defaultDescription,
