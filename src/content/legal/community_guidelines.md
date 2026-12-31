@@ -6,9 +6,11 @@
 # the automatic crisis-language report, and restrictions on messaging and events.
 # Updated 2026-12-18 at Andrew's request: the screenshot rule approved; event cost rule clarified (honest, transparent,
 # not for profit, and what ticket sellers or venues charge is their own business).
+# Updated 2026-12-31 at Andrew's request: grammar and punctuation pass; list items start with a capital and end
+# with a full stop; no change to meaning.
 title: "Community Guidelines"
 description: "How we expect people to treat each other and the platform in the Lockstep community, and how moderation works."
-updated: "18/12/2026"
+updated: "31/12/2026"
 ---
 
 Lockstep exists to help people manage their relationship with gambling in a healthier and more positive manner.
@@ -23,7 +25,7 @@ Alongside this, Lockstep places a strong emphasis on helping users understand ga
 
 The aim is not to overwhelm, but to provide clarity. Better decisions come from seeing things as they are.
 
-Everything on Lockstep - the tools, the content, and the community - is built around one outcome: helping users move forward, consistently, and with greater awareness.
+Everything on Lockstep – the tools, the content, and the community – is built around one outcome: helping users move forward, consistently, and with greater awareness.
 
 ## Respect Each Other
 
@@ -59,14 +61,14 @@ Members can create events, in person or online, for others to join. Events exist
 
 Events must not involve gambling in any form. This includes betting, sweepstakes, card or dice games played for money, games of chance for money, and “friendly” bets, even small ones. Events must not be held at gambling venues, such as betting shops, casinos, bingo halls or adult gaming centres, and must not be about watching or following anything in order to bet on it.
 
-If you host an event, you must:
+If you host an event, you must follow these rules:
 
-- describe it honestly, including where and when it is, what it costs, and anything people should know before they go, such as whether alcohol is likely to be involved;
-- keep its details up to date, and cancel it in the app if it is not going ahead;
-- be honest and open about what it costs, and never run it for profit: only ask people to pay genuine costs, such as tickets, food or venue hire, at what you actually pay. What a ticket seller or venue charges is up to them, but you must not add anything on top;
-- not use it to advertise, sell or promote any business, product or service, or to recruit people for anything;
-- use a photo you have the right to use, which follows these guidelines;
-- look out for the people going, and take anyone off the event whose behaviour makes others unsafe or uncomfortable.
+- Describe it honestly, including where and when it is, what it costs, and anything people should know before they go, such as whether alcohol is likely to be involved.
+- Keep its details up to date, and cancel it in the app if it is not going ahead.
+- Be honest and open about what it costs, and never run it for profit. Only ask people to pay genuine costs, such as tickets, food or venue hire, at what you actually pay. What a ticket seller or venue charges is up to them, but you must not add anything on top.
+- Do not use it to advertise, sell or promote any business, product or service, or to recruit people for anything.
+- Use a photo you have the right to use, which follows these guidelines.
+- Look out for the people going, and take anyone off the event whose behaviour makes others unsafe or uncomfortable.
 
 If you go to an event, treat the host and everyone else with respect, follow the host’s reasonable requests, and leave if you are asked to.
 
@@ -127,6 +129,6 @@ We prioritise safety and fairness in all moderation decisions. This means that a
 
 If you believe a moderation decision has been made in error, you can contact us at [moderation@lockstep.uk](mailto:moderation@lockstep.uk). We will review the case, but we are not obligated to reverse decisions.
 
-In order to ensure a frictionless experience users also have access to tools such as blocking, which allow them to limit or prevent interaction with other users without initiating a formal report. Blocking is a private action and does not automatically trigger moderation review.
+To ensure a frictionless experience, users also have access to tools such as blocking, which allow them to limit or prevent interaction with other users without initiating a formal report. Blocking is a private action and does not automatically trigger moderation review.
 
 Lockstep’s moderation approach will continue to evolve as the platform develops. We may take action in situations that are not explicitly outlined in these guidelines where it is necessary to protect users and maintain a safe environment.
