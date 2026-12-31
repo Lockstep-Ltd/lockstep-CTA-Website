@@ -36,6 +36,8 @@
 # they are about, meetings a member hosted are kept without them, and event photo files are deleted separately.
 # Agreement & Consent no longer says that using the Service is consent, since the lawful bases are set out below.
 # Also 2026-12-31: grammar and punctuation pass; list items start with a capital and end with a full stop.
+# Also 2026-12-31: event photos no event uses (replaced, turned down, never saved) are deleted within a few days, by
+# LockstepUK PR #209's nightly clean-up.
 # Also 2026-12-31 at Andrew's request: processors described by category instead of by name (UK GDPR Art. 13(1)(e)
 # allows categories); names are given on request. Apple, Google, Firebase, Skiddle and Ticketmaster stay named.
 # TODO: confirm the video calling provider's data processing addendum (available on request) covers UK transfers,
@@ -244,6 +246,7 @@ Lockstep is responsible for how personal data is used within the application, in
 
 - **Live locations** on a group Bar Route are deleted within 12 hours of the route starting at the latest, as described above.
 - **Events you host**, including past and cancelled ones, their invites, share links and group chats, are kept until you delete your account or the event is deleted.
+- **Event photos** stay for as long as their event does. A photo you replace, one in an edit that was turned down, and one uploaded for an event you didn’t save are deleted within a few days.
 - **Messages, comments and reactions** are kept until you delete them, where the app lets you, or delete your account. Deleting your account deletes the messages you have sent, including from other people’s conversations.
 - **Reports**, including any copies of messages, posts or comments in them, and the moderation records about an account, are kept for as long as we need them to deal with the report and to protect users from repeated behaviour. They are deleted when the account of the member who made the report, or of the member it is about, is deleted.
 - **Meetings you have hosted** are kept for the members who joined them when you delete your account, but no longer show you as their host.
