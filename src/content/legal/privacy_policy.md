@@ -1,20 +1,20 @@
 ---
 # Migrated verbatim from lockstep.uk/privacy_policy on 2026-10-06. Headings changed to sentence case only.
-# Updated 2026-10-13 at Andrew's request: Bubble removed, providers named (Supabase, Vercel, Resend, Daily,
-# Mapbox, postcodes.io, Skiddle, Ticketmaster, with ticket links marked as affiliate links), Lockstep Ltd named as controller, website form,
+# Updated 2026-10-13 at Andrew's request: Bubble removed, providers named (database, hosting, email, video,
+# mapping, Skiddle, Ticketmaster, with ticket links marked as affiliate links), Lockstep Ltd named as controller, website form,
 # cookies, international transfers and ICO complaint right added.
 # Updated 2026-10-16 at Andrew's request, checked against the app's code: explicit consent for gambling
 # (health) data, 18+, profile details, check-ins and reminders, community and moderation, pilot evaluation
-# and email opt-ins, account deletion, Cloudflare and Google Fonts added; only Skiddle links marked as
-# affiliate links; transfer safeguards named per provider. Meetings confirmed not recorded (Daily rooms
+# and email opt-ins, account deletion, app hosting and Google Fonts added; only Skiddle links marked as
+# affiliate links; transfer safeguards named per provider. Meetings confirmed not recorded (video rooms
 # have recording off).
 # Updated 2026-10-20 for app changes in LockstepUK PR #65 (push notifications) and PR #66 (onboarding): profile
 # details now ask for the part of the UK you live in instead of nationality, and contact preferences are gone; Sign
 # in with Apple and Google is live, so the out-of-date "if, in future" sentence is replaced; new "Emails and
 # Notifications" subsection (meeting invite emails, opt-in update emails, iPhone push notifications); Apple Push
-# Notification service and Sentry (error reporting, on in the live app) added to the providers. Follow-ups the
+# Notification service and error reporting (on in the live app) added to the providers. Follow-ups the
 # same day: the meeting relevance score uses UK region instead of nationality (PR #66); Group Meetings points to
-# the new subsection instead of contact preferences; transfers name Sentry (DPF UK Extension, EU data region) and
+# the new subsection instead of contact preferences; transfers name the error-reporting provider (DPF UK Extension, EU data region) and
 # Apple (standard contractual clauses, per Apple's privacy policy).
 # Updated 2026-12-17 at Andrew's request, checked against the LockstepUK code (main at PR #187): events members
 # create (visibility, admin review, attendees, invites, prices, photos); share links and their previews; direct
@@ -22,8 +22,8 @@
 # crisis-language safety net on posts and comments; group Bar Routes and live location (opt-in, deleted within 12
 # hours); device location; the Bar Route safeguard using triggers, stage and urge levels; push notifications for
 # events and messages; lawful bases and retention set out per activity; Download My Data; Google (Places, Routes,
-# Maps) and Spotify added to the providers, and Mapbox's venue search. Also includes the 2026-10-20 follow-up
-# (region in the relevance score, invite emails, Sentry and Apple transfers), which missed PR #20's merge.
+# Maps) and music search added to the providers, and venue search. Also includes the 2026-10-20 follow-up
+# (region in the relevance score, invite emails, error-reporting and Apple transfers), which missed PR #20's merge.
 # Updated 2026-12-31 at Andrew's request, for the Android app's launch and other changes since 2026-12-17 (checked
 # against the LockstepUK code, main at PR #206, and the Android wrapper): the iPhone, iPad and Android apps named;
 # Android push notifications through Firebase Cloud Messaging; Google and Apple sign-in in a browser tab on Android,
@@ -31,12 +31,15 @@
 # microphone, notifications); what the app keeps on the device (recent search areas, a pending invite link,
 # getting-started progress); Apple and Google as app stores and sign-in providers. The Pilot Evaluation section is
 # removed: the UK app has never asked for this consent and has no setting for it. "No analytics" now names
-# Sentry's performance timings, which the Play data safety form declares. Retention and account deletion now
+# the error-reporting provider's performance timings, which the Play data safety form declares. Retention and account deletion now
 # match the code: reports and moderation records are deleted with the account of the member who made them or whom
 # they are about, meetings a member hosted are kept without them, and event photo files are deleted separately.
 # Agreement & Consent no longer says that using the Service is consent, since the lawful bases are set out below.
 # Also 2026-12-31: grammar and punctuation pass; list items start with a capital and end with a full stop.
-# TODO: confirm Daily's data processing addendum (available from Daily on request) covers UK transfers.
+# Also 2026-12-31 at Andrew's request: processors described by category instead of by name (UK GDPR Art. 13(1)(e)
+# allows categories); names are given on request. Apple, Google, Firebase, Skiddle and Ticketmaster stay named.
+# TODO: confirm the video calling provider's data processing addendum (available on request) covers UK transfers,
+# and add its transfer safeguard to the transfers paragraph.
 title: "Privacy Policy"
 description: "What information Lockstep collects, how it is used, and the choices available to you."
 updated: "31/12/2026"
@@ -64,7 +67,7 @@ We may collect limited information about how the platform is used, such as inter
 
 ### Information About Your Gambling
 
-To provide the Service, the app stores information you give it about your gambling. This includes your current relationship with gambling (your “stage”), daily check-ins (such as your urge level, mood, triggers and a short journal note), your answers to the self-check and its result, figures you enter into money calculators, and the personal reminders you save, such as images, videos and links. If you search for a song or podcast to add to a personal reminder, only the words you search for are sent to Spotify, to find it. Information about gambling can be health information, which UK data protection law treats as special category data. We therefore only store it with your explicit consent, which you give when you create your account. This consent is needed to use the app. You can withdraw it at any time by deleting your account in the app’s Settings, which permanently deletes your account and the information you have shared.
+To provide the Service, the app stores information you give it about your gambling. This includes your current relationship with gambling (your “stage”), daily check-ins (such as your urge level, mood, triggers and a short journal note), your answers to the self-check and its result, figures you enter into money calculators, and the personal reminders you save, such as images, videos and links. If you search for a song or podcast to add to a personal reminder, only the words you search for are sent to a music and podcast search service, to find it. Information about gambling can be health information, which UK data protection law treats as special category data. We therefore only store it with your explicit consent, which you give when you create your account. This consent is needed to use the app. You can withdraw it at any time by deleting your account in the app’s Settings, which permanently deletes your account and the information you have shared.
 
 We also use some of this information to protect you. If alcohol is one of your triggers, if your stage is one where nights out at bars aren’t suggested, or if you logged an urge of 7 or more today or yesterday, the app hides Bar Route and group bar routes from you. This check happens automatically inside Lockstep. Nobody else is told, and the result isn’t stored or shared.
 
@@ -78,13 +81,13 @@ Lockstep may maintain a presence on social media platforms such as Instagram, Li
 
 ### Website Forms
 
-If you suggest an article through the form on the Lockstep website, we collect the article title and link, your email address, and any note you choose to add. Your suggestion is sent to the Lockstep team by email using Resend, an email delivery service, so that we can review it and reply to you. The website itself does not store your suggestion. We keep the email only for as long as we need it to consider your suggestion and respond.
+If you suggest an article through the form on the Lockstep website, we collect the article title and link, your email address, and any note you choose to add. Your suggestion is sent to the Lockstep team by email using an email delivery service, so that we can review it and reply to you. The website itself does not store your suggestion. We keep the email only for as long as we need it to consider your suggestion and respond.
 
 ### Location and Event Searches
 
-When you search for events or real-world alternatives in the app, such as through Swap the Night, you may enter a postcode or place name. This is converted into approximate map coordinates using postcodes.io or Mapbox. The coordinates, together with your chosen search radius, dates, and type of event, are then sent to Skiddle and Ticketmaster to find events near you. Your name, email address, and account details are not sent to these services. If you choose to follow a link to buy tickets, your purchase is handled by that provider under its own terms and privacy policy. Links to buy tickets from Skiddle are affiliate links, and Lockstep may earn a commission on purchases, as explained in our [Affiliate Disclosure](/affiliate_disclosure/).
+When you search for events or real-world alternatives in the app, such as through Swap the Night, you may enter a postcode or place name. This is converted into approximate map coordinates using a mapping service. The coordinates, together with your chosen search radius, dates, and type of event, are then sent to Skiddle and Ticketmaster to find events near you. Your name, email address, and account details are not sent to these services. If you choose to follow a link to buy tickets, your purchase is handled by that provider under its own terms and privacy policy. Links to buy tickets from Skiddle are affiliate links, and Lockstep may earn a commission on purchases, as explained in our [Affiliate Disclosure](/affiliate_disclosure/).
 
-When you search for a venue for an event you’re creating, the words you type and an approximate point to search near (your location, if you have allowed it, or the area you last searched) are sent to Mapbox. When you plan a Bar Route, the point you search from is sent to Google Places to find bars nearby, and the map points of the stops you choose are sent to Google’s Routes service to work out the walking route. The Bar Route map is shown using Google Maps, which loads in the app, so Google receives your device’s IP address and the area of the map you view. None of these services receive your name, email address or account details.
+When you search for a venue for an event you’re creating, the words you type and an approximate point to search near (your location, if you have allowed it, or the area you last searched) are sent to a mapping service. When you plan a Bar Route, the point you search from is sent to Google Places to find bars nearby, and the map points of the stops you choose are sent to Google’s Routes service to work out the walking route. The Bar Route map is shown using Google Maps, which loads in the app, so Google receives your device’s IP address and the area of the map you view. None of these services receive your name, email address or account details.
 
 ### Your Device’s Location
 
@@ -96,7 +99,7 @@ In the iPhone, iPad and Android apps, your phone asks your permission before Loc
 
 ### Group Meetings
 
-Video and audio for Lockstep meetings are provided by Daily, a video calling service. When you join a meeting, your display name, an account identifier, and the audio and video you choose to share are processed by Daily so that other participants can see and hear you. Lockstep does not record meetings. The app asks to use your camera and microphone when you join a meeting, and you can turn either off during the meeting. If another member invites you to a private meeting, we may email you using Resend, as explained under “Emails and Notifications” below.
+Video and audio for Lockstep meetings are provided by a video calling service. When you join a meeting, your display name, an account identifier, and the audio and video you choose to share are processed by that service so that other participants can see and hear you. Lockstep does not record meetings. The app asks to use your camera and microphone when you join a meeting, and you can turn either off during the meeting. If another member invites you to a private meeting, we may email you, as explained under “Emails and Notifications” below.
 
 ### Events You Create or Join
 
@@ -150,7 +153,7 @@ Live locations are deleted as soon as they are no longer needed: when you turn s
 
 ### Cookies & Analytics
 
-The Lockstep website does not use cookies, analytics, or tracking technologies of any kind. The Lockstep app uses only cookies and similar storage on your device that are strictly necessary for the operation and security of the Service, or to provide something you have asked for. These include keeping you signed in, remembering your language choice, remembering up to three areas you searched recently so that you can choose them again, remembering an invite link you opened before signing up (for up to 7 days) so that it can be accepted once you have joined, remembering whether you are sharing your live location on a group Bar Route, and remembering which notices you have seen and your progress through the getting-started cards new members see in their first week. This information is kept on your device and is not sent to Lockstep. You can remove it by clearing your browser’s data or removing the app. These essential technologies enable core functionality and are not used for advertising, marketing, or cross-site tracking. The app loads its fonts from Google Fonts, so Google receives your device’s IP address when the app opens. Apart from the error reports and performance timings sent to Sentry, described under “Service Providers and Vendors” below, Lockstep does not use analytics tools. If this changes, we will update this policy and ask for your consent where the law requires it.
+The Lockstep website does not use cookies, analytics, or tracking technologies of any kind. The Lockstep app uses only cookies and similar storage on your device that are strictly necessary for the operation and security of the Service, or to provide something you have asked for. These include keeping you signed in, remembering your language choice, remembering up to three areas you searched recently so that you can choose them again, remembering an invite link you opened before signing up (for up to 7 days) so that it can be accepted once you have joined, remembering whether you are sharing your live location on a group Bar Route, and remembering which notices you have seen and your progress through the getting-started cards new members see in their first week. This information is kept on your device and is not sent to Lockstep. You can remove it by clearing your browser’s data or removing the app. These essential technologies enable core functionality and are not used for advertising, marketing, or cross-site tracking. The app loads its fonts from Google Fonts, so Google receives your device’s IP address when the app opens. Apart from the error reports and performance timings sent to our error-reporting service, described under “Service Providers and Vendors” below, Lockstep does not use analytics tools. If this changes, we will update this policy and ask for your consent where the law requires it.
 
 For more information about cookies, please visit <https://allaboutcookies.org/>.
 
@@ -198,21 +201,22 @@ Lockstep does not sell personal data. We share personal data only in limited cir
 
 We may share personal data with trusted third-party service providers who perform services on our behalf and under our instructions. These may include providers of cloud hosting and infrastructure, database and storage services, email delivery or messaging services, and security or monitoring services. Service providers are authorised to access, process, or store personal data only as necessary to perform their services for Lockstep and are required to maintain appropriate safeguards to protect personal data.
 
-The service providers we currently use are:
+The kinds of service provider we currently use are:
 
-- **Supabase**: account sign-in, database storage, and the server functions that run the app.
-- **Vercel**: hosting for the Lockstep website.
-- **Cloudflare**: hosting for the Lockstep app.
-- **Resend**: delivery of emails, such as meeting invitations and article suggestions sent through the website.
-- **Daily**: video and audio for group meetings.
-- **Mapbox** and **postcodes.io**: converting a postcode or place name into approximate map coordinates for event searches, and Mapbox for finding venues when you create an event. They receive only what you type and map coordinates.
+- **Database, sign-in and server provider**: account sign-in, database and file storage, and the server functions that run the app.
+- **Hosting providers**: hosting for the Lockstep website and the Lockstep app.
+- **Email delivery provider**: delivery of emails, such as meeting invitations and article suggestions sent through the website.
+- **Video calling provider**: video and audio for group meetings.
+- **Mapping providers**: converting a postcode or place name into approximate map coordinates for event searches, and finding venues when you create an event. They receive only what you type and map coordinates.
 - **Google Places**, **Google Routes** and **Google Maps**: finding bars, working out walking routes and showing the map for Bar Route. Google receives map coordinates, and your device’s IP address when the map loads.
 - **Skiddle** and **Ticketmaster**: finding events near a location you search for. These services receive search details only, not your account details.
 - **Google Fonts**: the fonts used in the app. Google receives your device’s IP address when the app loads them.
-- **Spotify**: finding a song or podcast you search for to add to a personal reminder. Spotify receives only the words you search for.
+- **Music and podcast search provider**: finding a song or podcast you search for to add to a personal reminder. It receives only the words you search for.
 - **Apple Push Notification service**: delivering notifications to iPhones and iPads. Apple receives the device token and the notification text.
 - **Firebase Cloud Messaging** (Google): delivering notifications to Android phones. Google receives the device token, an identifier for the app on your phone that Firebase creates, and the notification text. Lockstep does not use Firebase for analytics or advertising.
-- **Sentry**: error and crash reporting for the app. When something goes wrong, Sentry receives a technical report of the error, and it also receives performance timings from a sample of page loads. Reports identify you only by your account ID. They leave out your IP address, cookies, the content of requests and anything shown in the app’s console, and Sentry does not record your screen.
+- **Error-reporting provider**: error and crash reporting for the app. When something goes wrong, it receives a technical report of the error, and it also receives performance timings from a sample of page loads. Reports identify you only by your account ID. They leave out your IP address, cookies, the content of requests and anything shown in the app’s console, and your screen is not recorded.
+
+We will tell you the names of our service providers if you ask us, using the contact details below.
 
 ### Apple and Google
 
@@ -234,7 +238,7 @@ We may disclose personal data where required to do so by law or where we reasona
 
 ## Data storage and security
 
-Lockstep takes reasonable steps to protect personal data against unauthorised access, loss, misuse, or alteration. Data is stored and processed using reputable third-party infrastructure providers that apply industry-standard security measures. App data, including account details, is stored by Supabase, which provides the database, sign-in, and server infrastructure for the Lockstep app. The website is hosted by Vercel, and the app by Cloudflare. These providers are responsible for maintaining the underlying technical, physical, and network security of their platforms.
+Lockstep takes reasonable steps to protect personal data against unauthorised access, loss, misuse, or alteration. Data is stored and processed using reputable third-party infrastructure providers that apply industry-standard security measures. App data, including account details, is stored by our database, sign-in and server provider, and the website and the app are hosted by our hosting providers. These providers are responsible for maintaining the underlying technical, physical, and network security of their platforms.
 
 Lockstep is responsible for how personal data is used within the application, including access controls, configuration, and internal handling. Access to administrative systems is restricted to authorised individuals only, and reasonable measures are taken to ensure that personal data is accessed solely where necessary for legitimate operational purposes. Personal data is retained only for as long as necessary to provide the Service and to meet legitimate operational, legal, or compliance requirements. Retention periods vary depending on the type of data and the purpose for which it is used. Data may be deleted or anonymised when it is no longer required, or upon user request, subject to applicable obligations. In particular:
 
@@ -246,7 +250,7 @@ Lockstep is responsible for how personal data is used within the application, in
 
 No method of transmission or storage is completely secure. While Lockstep works to protect personal data, absolute security cannot be guaranteed. Users are encouraged to take appropriate steps to protect their own devices and account credentials.
 
-Some of our service providers are based in, or process data in, countries outside the UK, including the United States. Where personal data is transferred outside the UK, we rely on appropriate safeguards recognised under UK data protection law, such as the UK International Data Transfer Addendum or the UK Extension to the EU-US Data Privacy Framework. Vercel, Cloudflare, Resend, Mapbox, Google and Sentry are certified under the UK Extension to the EU-US Data Privacy Framework, and Sentry stores Lockstep’s error reports in the EU. Apple’s transfers of personal data from the UK are governed by standard contractual clauses. Supabase’s data processing terms include the UK International Data Transfer Addendum to the EU standard contractual clauses. Spotify is based in Sweden, and the UK recognises the European Economic Area as providing adequate protection for personal data.
+Some of our service providers are based in, or process data in, countries outside the UK, including the United States. Where personal data is transferred outside the UK, we rely on appropriate safeguards recognised under UK data protection law, such as the UK International Data Transfer Addendum or the UK Extension to the EU-US Data Privacy Framework. Where our hosting, email delivery, mapping and error-reporting providers, or Google, transfer personal data to the United States, they are certified under the UK Extension to the EU-US Data Privacy Framework, and our error-reporting provider stores Lockstep’s error reports in the EU. Apple’s transfers of personal data from the UK are governed by standard contractual clauses. Our database provider’s data processing terms include the UK International Data Transfer Addendum to the EU standard contractual clauses. Our music and podcast search provider is based in the European Economic Area, which the UK recognises as providing adequate protection for personal data.
 
 ## Your rights
 
@@ -254,7 +258,7 @@ Under applicable data protection laws, including UK GDPR, you have certain right
 
 You can download a copy of everything Lockstep holds about you at any time, using “Download My Data” in the app’s Settings. You can delete your account at any time in the app’s Settings. This permanently deletes your account and the information you have shared, except as described below, and cannot be undone.
 
-To delete your Lockstep account, open the Lockstep app on your phone, or sign in at lockstepapp.com, and go to Profile, then Settings, then Delete Account. This immediately deletes your account, your profile and profile photo, your check-ins, self-check answers and personal reminders (including their photos and videos), your posts, comments and reactions, the messages you have sent, the events you host and their invites, share links and group chats, your connections and blocks, your device tokens, and the reports you have made or that were made about you. If you signed in with Apple, we also tell Apple to remove Lockstep’s access to your Apple ID. Photos you added to events are removed from the events straight away, and the image files are deleted from our storage within one month. Meetings you hosted are kept without your name, as described under “Data storage and security” above. Error reports already sent to Sentry identify you only by your account ID and are deleted automatically by Sentry after a limited period. Copies of deleted data in our database provider’s backups are overwritten in the normal course of its backup cycle. If you can’t sign in, email [legal@lockstep.uk](mailto:legal@lockstep.uk) from the email address on your account, and we will delete your account within one month.
+To delete your Lockstep account, open the Lockstep app on your phone, or sign in at lockstepapp.com, and go to Profile, then Settings, then Delete Account. This immediately deletes your account, your profile and profile photo, your check-ins, self-check answers and personal reminders (including their photos and videos), your posts, comments and reactions, the messages you have sent, the events you host and their invites, share links and group chats, your connections and blocks, your device tokens, and the reports you have made or that were made about you. If you signed in with Apple, we also tell Apple to remove Lockstep’s access to your Apple ID. Photos you added to events are removed from the events straight away, and the image files are deleted from our storage within one month. Meetings you hosted are kept without your name, as described under “Data storage and security” above. Error reports already sent to our error-reporting provider identify you only by your account ID and are deleted automatically after a limited period. Copies of deleted data in our database provider’s backups are overwritten in the normal course of its backup cycle. If you can’t sign in, email [legal@lockstep.uk](mailto:legal@lockstep.uk) from the email address on your account, and we will delete your account within one month.
 
 Other requests can be made by contacting Lockstep using the contact details provided in this policy. We may need to verify your identity before responding. We will respond to requests in accordance with applicable legal requirements.
 
